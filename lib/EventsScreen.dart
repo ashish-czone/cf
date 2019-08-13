@@ -50,54 +50,70 @@ class _EventTileState extends State<EventTile> {
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
-    return Row(
-      children: <Widget>[
-        Column(
-          children: <Widget>[
-            Text("Today"),
-            Text("3:00 pm"),
-            Text("8/5")
-          ],
-        ),
-        Column(
-          children: <Widget>[
-            Text("Play Time - Monday afternoons"),
-            Row(
+    return Padding(
+      padding: EdgeInsets.all(15.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: EdgeInsets.only(right: 10.0),
+            child: Column(
               children: <Widget>[
-                Text("Paula Pound (org)"),
-                Text("723 S Vine St")
+                Padding(
+                  padding: EdgeInsets.only(top: 5.0, bottom: 10.0),
+                  child: Text("Today", style: TextStyle(
+                    fontSize: 24.0,
+                    fontWeight: FontWeight.w600,
+                  ),),
+                ),
+                Text("3:00 pm"),
+                Text("8/5")
               ],
             ),
-            Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)"),
-            Row(
-              children: <Widget>[
-                Text("Recurring"),
-                Row(
-                  children: <Widget>[
-                    Text("RSVP:"),
-                    DropdownButton<String>(
-                      value: dropdownValue,
-                      onChanged: (String newValue) {
-                        setState(() {
-                          dropdownValue = newValue;
-                        });
-                      },
-                      items: <String>['One', 'Two', 'Free', 'Four']
-                          .map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(value),
-                        );
-                      })
-                          .toList(),
-                    ),
-                  ],
-                )
-              ],
-            )
-          ],
-        )
-      ],
+          ),
+          Expanded(child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text("Play Time - Monday afternoons", style: TextStyle(
+                fontSize: 16.0
+              ),),
+              Row(
+                children: <Widget>[
+                  Expanded(child: Text("Paula Pound (org)")),
+                  Text("723 S Vine St")
+                ],
+              ),
+              Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
+              Row(
+                children: <Widget>[
+                  Expanded(child: Text("Recurring")),
+                  Row(
+                    children: <Widget>[
+                      Text("RSVP:"),
+                      DropdownButton<String>(
+                        value: dropdownValue,
+                        onChanged: (String newValue) {
+                          setState(() {
+                            dropdownValue = newValue;
+                          });
+                        },
+                        items: <String>['One', 'Two', 'Free', 'Four']
+                            .map<DropdownMenuItem<String>>((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value),
+                          );
+                        })
+                            .toList(),
+                      ),
+                    ],
+                  )
+                ],
+              )
+            ],
+          ))
+        ],
+      ),
     );
   }
 }

@@ -9,34 +9,58 @@ class EventDetailScreen extends StatefulWidget {
   _EventDetailScreenState createState() => _EventDetailScreenState();
 }
 
-class _EventDetailScreenState extends State<EventDetailScreen> {
+class _EventDetailScreenState extends State<EventDetailScreen> with TickerProviderStateMixin{
+
+  TabController _tabController;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+  }
 
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
-    return Column(
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Text("MESSAGES"),
-            Text("EVENT DETAILS"),
-            Text("PARTICIPANTS"),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Event"),
+        bottom: TabBar(
+          controller: _tabController,
+          tabs: [
+            Tab(icon: Icon(Icons.directions_car)),
+            Tab(icon: Icon(Icons.directions_transit)),
+            Tab(icon: Icon(Icons.directions_bike)),
           ],
         ),
-        ListView.builder(
-            itemCount: 5,
-            itemBuilder: (BuildContext context, int index){
-              return MessageTile();
-            }),
-        Text("ALL MESSAGES", style: TextStyle(
-            fontSize: 22.0
-        ),),
-        ListView.builder(
-            itemCount: 5,
-            itemBuilder: (BuildContext context, int index){
-              return MessageTile();
-            })
-      ],
+      ),
+      body: TabBarView(
+              controller: _tabController,
+              children: [
+            ListView.builder(
+                itemCount: 8,
+                itemBuilder: (BuildContext context, int index){
+                  return MessageTile();
+                },
+            ),
+                ListView.builder(
+                  itemCount: 5,
+                  itemBuilder: (BuildContext context, int index){
+                    return MessageTile();
+                  },
+                ),
+                ListView.builder(
+                  itemCount: 5,
+                  itemBuilder: (BuildContext context, int index){
+                    return MessageTile();
+                  },
+                ),
+
+          ]),
+
+
+
     );
   }
 }
