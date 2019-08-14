@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'components/MessageTile.dart';
+import 'ThemeColors.dart';
 
 class EventsScreen extends StatefulWidget {
   EventsScreen({Key key}) : super(key: key);
@@ -16,12 +17,40 @@ class _EventsScreenState extends State<EventsScreen> {
     // TODO: implement build
     return Column(
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            Text("MESSAGES"),
-            Text("EVENT DETAILS"),
-            Text("PARTICIPANTS"),
-          ],
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text("UPCOMING", style: TextStyle(
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.bold
+                ),),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text("GOING", style: TextStyle(
+                    fontSize: 16.0,
+                    color: ThemeColors.grey
+                )),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text("MAYBE", style: TextStyle(
+                    fontSize: 16.0,
+                    color: ThemeColors.grey
+                )),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text("NO", style: TextStyle(
+                    fontSize: 16.0,
+                    color: ThemeColors.grey
+                )),
+              )
+            ],
+          ),
         ),
         Expanded(child: ListView.builder(
             itemCount: 5,

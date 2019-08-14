@@ -48,6 +48,9 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
         notchMargin: 4,
         clipBehavior: Clip.antiAlias,
         child: BottomNavigationBar(
+          showUnselectedLabels: true,
+            type: BottomNavigationBarType.fixed,
+            unselectedItemColor: Colors.black54,
             items: const <BottomNavigationBarItem>[
               BottomNavigationBarItem(
                 icon: Icon(Icons.message),
@@ -57,6 +60,7 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
                 icon: Icon(Icons.calendar_today),
                 title: Text('Events'),
               ),
+              BottomNavigationBarItem(title: Text(""), icon: Icon(Icons.school, color: Colors.transparent,)),
               BottomNavigationBarItem(
                 icon: Icon(Icons.school),
                 title: Text('Groups'),
