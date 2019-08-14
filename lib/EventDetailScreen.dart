@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'EventParticipantsScreen.dart';
 import 'components/MessageTile.dart';
 
 class EventDetailScreen extends StatefulWidget {
@@ -29,7 +30,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> with TickerProvid
         bottom: TabBar(
           controller: _tabController,
           tabs: [
-            Tab(icon: Icon(Icons.directions_car)),
+            Tab(icon: Icon(Icons.calendar_today)),
             Tab(icon: Icon(Icons.directions_transit)),
             Tab(icon: Icon(Icons.directions_bike)),
           ],
@@ -38,12 +39,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> with TickerProvid
       body: TabBarView(
               controller: _tabController,
               children: [
-            ListView.builder(
-                itemCount: 8,
-                itemBuilder: (BuildContext context, int index){
-                  return MessageTile();
-                },
-            ),
+                 EventParticipantsScreen()
+                 ,
                 ListView.builder(
                   itemCount: 5,
                   itemBuilder: (BuildContext context, int index){
