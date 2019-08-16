@@ -16,7 +16,7 @@ class AuthBloc{
   }
 
   initialize() async{
-    _streamController.sink.add(await getToken());
+    //_streamController.sink.add(await getToken());
   }
 
   Stream<CustomerAccessToken> get stream{

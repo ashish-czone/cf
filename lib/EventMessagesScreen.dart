@@ -396,8 +396,9 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                     );
                   }
                   return ListView.builder(
-                      itemCount: 5,
+                      itemCount: snapshot.data.documents.length,
                       itemBuilder: (BuildContext context, int index) {
+
                         var document = snapshot.data.documents[index];
                         return ListTile(
                           leading: Container(
@@ -409,8 +410,8 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                                     image: NetworkImage(
                                         "https://dummyimage.com/50/ffffff/000000"))),
                           ),
-                          title: Text("Lucy"),
-                          subtitle: Text("Should we bring anything?"),
+                          title: Text(document["idFrom"]),
+                          subtitle: Text(document["content"]),
                         );
                       });
                 },

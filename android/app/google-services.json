@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "500189273171",
+    "firebase_url": "https://cf-app-01.firebaseio.com",
+    "project_id": "cf-app-01",
+    "storage_bucket": "cf-app-01.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:500189273171:android:916fee1788f6bc7d",
+        "android_client_info": {
+          "package_name": "com.czone.cf"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "500189273171-p7ne8huggijtr5fnuvjn2liltuaj4t9h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDypJ7t46e5v5i7bobXasAnL5Y7J0-G_T0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "500189273171-p7ne8huggijtr5fnuvjn2liltuaj4t9h.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
