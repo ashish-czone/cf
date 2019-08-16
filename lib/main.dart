@@ -71,7 +71,7 @@ class _MyHomePageState extends State<MyHomePage> {
         title: StreamBuilder(
           stream: authBloc.stream,
           builder: (context, snapshot){
-            return authBloc.user != null? Text("CF Chat: ${authBloc.user.username}"): Text("CF Chat");
+            return authBloc.user != null? Text("CF Chat: ${authBloc.user.username}"): Text("Welcome to CF Chat");
           },
         ),
       ),
