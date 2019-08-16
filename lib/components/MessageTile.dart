@@ -1,6 +1,6 @@
 import 'package:cf/ThemeColors.dart';
 import 'package:flutter/material.dart';
-import 'package:cf/EventDetailScreen.dart';
+import 'package:cf/EventScreen.dart';
 
 class MessageTile extends StatelessWidget{
 
@@ -47,7 +47,7 @@ class MessageTile extends StatelessWidget{
         ),
       ),
       onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context) => EventDetailScreen()));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => EventScreen()));
       },
     );
   }

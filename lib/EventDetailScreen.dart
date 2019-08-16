@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'EventParticipantsScreen.dart';
-import 'components/MessageTile.dart';
 
 class EventDetailScreen extends StatefulWidget {
   EventDetailScreen({Key key}) : super(key: key);
@@ -10,8 +8,8 @@ class EventDetailScreen extends StatefulWidget {
   _EventDetailScreenState createState() => _EventDetailScreenState();
 }
 
-class _EventDetailScreenState extends State<EventDetailScreen> with TickerProviderStateMixin{
-
+class _EventDetailScreenState extends State<EventDetailScreen>
+    with TickerProviderStateMixin {
   TabController _tabController;
 
   @override
@@ -24,40 +22,44 @@ class _EventDetailScreenState extends State<EventDetailScreen> with TickerProvid
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Event"),
-        bottom: TabBar(
-          controller: _tabController,
-          tabs: [
-            Tab(icon: Icon(Icons.calendar_today)),
-            Tab(icon: Icon(Icons.directions_transit)),
-            Tab(icon: Icon(Icons.directions_bike)),
-          ],
-        ),
-      ),
-      body: TabBarView(
-              controller: _tabController,
-              children: [
-                 EventParticipantsScreen()
-                 ,
-                ListView.builder(
-                  itemCount: 5,
-                  itemBuilder: (BuildContext context, int index){
-                    return MessageTile();
-                  },
-                ),
-                ListView.builder(
-                  itemCount: 5,
-                  itemBuilder: (BuildContext context, int index){
-                    return MessageTile();
-                  },
-                ),
-
-          ]),
-
-
-
-    );
+    return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8.0),
+            child: Text(
+              'Wine and Cheese',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.0),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8.0),
+            child: Text(
+              'Friday 7:00 pm 8/16',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15.0),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8.0),
+            child: Text(
+              'Abigale Adams (org)   1233 S. Gilpin St.',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8.0),
+            child: Text(
+              'Adults All (14 of 16), Kids All (2)',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text(
+              'RSVP: Going (Me, Trevor)',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ]);
   }
 }

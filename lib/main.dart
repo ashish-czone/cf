@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'LoginScreen.dart';
 import 'TabControllerWidget.dart';
+import 'bloc/AuthBloc.dart';
 
 void main() => runApp(MyApp());
 
@@ -47,19 +49,17 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
 
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    authBloc.getToken();
   }
 
   @override
   Widget build(BuildContext context) {
+    
+    
     // This method is rerun every time setState is called, for instance as done
     // by the _incrementCounter method above.
     //
@@ -67,8 +67,30 @@ class _MyHomePageState extends State<MyHomePage> {
     // fast, so that you can just rebuild anything that needs updating rather
     // than having to individually change instances of widgets.
     return Scaffold(
+      appBar: AppBar(
+        title: StreamBuilder(
+          stream: authBloc.stream,
+          builder: (context, snapshot){
+            return authBloc.user != null? Text("CF Chat: ${authBloc.user.username}"): Text("CF Chat");
+          },
+        ),
+      ),
+      body: StreamBuilder(
+        stream: authBloc.stream,
+          builder: (context, snapshot){
+            if(snapshot.connectionState == ConnectionState.waiting){
+              Center(
+                child: CircularProgressIndicator(),
+              );
+            }
+            if(snapshot.hasData){
+              return TabControllerWidget();
+            }else{
+              return LoginScreen();
+            }
 
-      body: TabControllerWidget()// This trailing comma makes auto-formatting nicer for build methods.
+          }
+      )// This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
