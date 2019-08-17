@@ -145,11 +145,13 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
           Flexible(
             child: Container(
               child: TextField(
+                maxLines: 6,
+                //maxLength: 1000,
                 style: TextStyle(color: primaryColor, fontSize: 15.0),
                 controller: _msgController,
                 decoration: InputDecoration.collapsed(
-                  hintText: 'Type your message...',
-                  hintStyle: TextStyle(color: Colors.black87),
+                  //hintText: 'Type your message...',
+                  hintStyle: TextStyle(color: Colors.grey),
                 ),
                 focusNode: focusNode,
               ),
@@ -187,7 +189,6 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
               ? Container(
             child: Text(
               document['content'],
-              style: TextStyle(color: primaryColor),
             ),
             padding: EdgeInsets.fromLTRB(15.0, 10.0, 15.0, 10.0),
             width: 200.0,
@@ -276,65 +277,76 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                   clipBehavior: Clip.hardEdge,
                 )
                     : Container(width: 35.0),
-                document['type'] == 0
-                    ? Container(
-                  child: Text(
-                    document['content'],
-                    style: TextStyle(color: Colors.white),
-                  ),
-                  padding: EdgeInsets.fromLTRB(15.0, 10.0, 15.0, 10.0),
-                  width: 200.0,
-                  decoration: BoxDecoration(color: primaryColor, borderRadius: BorderRadius.circular(8.0)),
-                  margin: EdgeInsets.only(left: 10.0),
-                )
-                    : document['type'] == 1
-                    ? Container(
-                  child: Material(
-                    child: CachedNetworkImage(
-                      placeholder: (context, url) => Container(
-                        child: CircularProgressIndicator(
-                        ),
-                        width: 200.0,
-                        height: 200.0,
-                        padding: EdgeInsets.all(70.0),
-                        decoration: BoxDecoration(
-                          color: Colors.grey,
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(8.0),
-                          ),
-                        ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(left: 12.0, top: 8.0, bottom: 2.0),
+                      child: Text(document["idFrom"], style: TextStyle(
+                        fontSize: 12.0,
+                        color: Colors.grey
+                      ),),
+                    ),
+                    document['type'] == 0
+                        ? Container(
+                      child: Text(
+                          document['content']
                       ),
-                      errorWidget: (context, url, error) => Material(
-                        child: Image.asset(
-                          'images/img_not_available.jpeg',
+                      padding: EdgeInsets.fromLTRB(15.0, 10.0, 15.0, 10.0),
+                      width: 200.0,
+                      decoration: BoxDecoration(color: primaryColor, borderRadius: BorderRadius.circular(8.0)),
+                      margin: EdgeInsets.only(left: 10.0),
+                    )
+                        : document['type'] == 1
+                        ? Container(
+                      child: Material(
+                        child: CachedNetworkImage(
+                          placeholder: (context, url) => Container(
+                            child: CircularProgressIndicator(
+                            ),
+                            width: 200.0,
+                            height: 200.0,
+                            padding: EdgeInsets.all(70.0),
+                            decoration: BoxDecoration(
+                              color: Colors.grey,
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(8.0),
+                              ),
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => Material(
+                            child: Image.asset(
+                              'images/img_not_available.jpeg',
+                              width: 200.0,
+                              height: 200.0,
+                              fit: BoxFit.cover,
+                            ),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(8.0),
+                            ),
+                            clipBehavior: Clip.hardEdge,
+                          ),
+                          imageUrl: document['content'],
                           width: 200.0,
                           height: 200.0,
                           fit: BoxFit.cover,
                         ),
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(8.0),
-                        ),
+                        borderRadius: BorderRadius.all(Radius.circular(8.0)),
                         clipBehavior: Clip.hardEdge,
                       ),
-                      imageUrl: document['content'],
-                      width: 200.0,
-                      height: 200.0,
-                      fit: BoxFit.cover,
+                      margin: EdgeInsets.only(left: 10.0),
+                    )
+                        : Container(
+                      child: new Image.asset(
+                        'images/${document['content']}.gif',
+                        width: 100.0,
+                        height: 100.0,
+                        fit: BoxFit.cover,
+                      ),
+                      margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
                     ),
-                    borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    clipBehavior: Clip.hardEdge,
-                  ),
-                  margin: EdgeInsets.only(left: 10.0),
+                  ],
                 )
-                    : Container(
-                  child: new Image.asset(
-                    'images/${document['content']}.gif',
-                    width: 100.0,
-                    height: 100.0,
-                    fit: BoxFit.cover,
-                  ),
-                  margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
-                ),
               ],
             ),
 
@@ -395,11 +407,15 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                         child: CircularProgressIndicator()
                     );
                   }
+
                   return ListView.builder(
                       itemCount: snapshot.data.documents.length,
                       itemBuilder: (BuildContext context, int index) {
 
                         var document = snapshot.data.documents[index];
+
+                        return buildItem(index, document);
+
                         return ListTile(
                           leading: Container(
                             width: 50,
@@ -427,37 +443,38 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
               key: _formKey1,
                 child: Row(
                   children: <Widget>[
-                    Expanded(
-                        child: TextFormField(
-                          controller: _msgController,
-                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                          validator: (value){
-                            if (value.isEmpty) {
-                              final snackBar = SnackBar(content: Text('Please enter a message'));
-
-                            // Find the Scaffold in the widget tree and use it to show a SnackBar.
-                              Scaffold.of(context).showSnackBar(snackBar);
-                              return null;
-                            }
-                            return null;
-                          },
-                          decoration: InputDecoration(
-                            labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                            hintText: 'Enter your message',
-                            //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                            isDense: true,
-
-                          ),
-                        )
-                    ),
-                    RaisedButton(
+//                    Expanded(
+//                        child: TextFormField(
+//                          controller: _msgController,
+//                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+//                          validator: (value){
+//                            if (value.isEmpty) {
+//                              final snackBar = SnackBar(content: Text('Please enter a message'));
+//
+//                            // Find the Scaffold in the widget tree and use it to show a SnackBar.
+//                              Scaffold.of(context).showSnackBar(snackBar);
+//                              return null;
+//                            }
+//                            return null;
+//                          },
+//                          decoration: InputDecoration(
+//                            labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
+//                            hintText: 'Enter your message',
+//                            //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+//                            isDense: true,
+//
+//                          ),
+//                        )
+//                    ),
+                  Expanded(child: buildInput()),
+                    /*RaisedButton(
                       child: Text("Send"),
                         onPressed: (){
                           if(_msgController.text.isNotEmpty){
                             sendMessage(_msgController.text, 0);
                           }
                         }
-                    )
+                    )*/
                   ],
                 )
             )
