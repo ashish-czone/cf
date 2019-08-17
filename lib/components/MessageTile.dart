@@ -28,16 +28,27 @@ class MessageTile extends StatelessWidget{
                 flex: 4,
                 child: Column(
                   children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Padding(child: Text('SYSTEM'), padding: EdgeInsets.only(bottom: 10.0),),
-                        Text('1 day')
-                      ],
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Row(
+                        children: <Widget>[
+                          Text('SYSTEM'),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 8.0),
+                            child: Text('1 day', style: TextStyle(
+                              fontSize: 12.0
+                            ),),
+                          )
+                        ],
+                      ),
                     ),
-                    Text('Survey – Are you interested in participating In a book discussion group?', style: TextStyle(
-                        color: ThemeColors.grey,
-                        fontStyle: FontStyle.italic
-                    ),),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4.0),
+                      child: Text('Survey – Are you interested in participating In a book discussion group?', style: TextStyle(
+                          color: Colors.blueGrey[500],
+                          fontStyle: FontStyle.italic
+                      ),),
+                    ),
                     Text('Would you like to join in some Kids Play Time gatherings?')
                   ],
                 )
