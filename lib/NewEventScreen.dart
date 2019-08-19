@@ -99,175 +99,211 @@ class _NewEventScreenState extends State<NewEventScreen> {
         title: Text("Setup a New Event"),
       ),
       body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.only(
-                  top: 10.0,
-                  bottom: 30.0
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+//              Padding(
+//                padding: const EdgeInsets.only(
+//                    top: 30.0,
+//                    bottom: 20.0
+//                ),
+//                child: Text('New Event Setup',style: TextStyle(
+//                  fontWeight: FontWeight.bold,
+//                  fontSize: 25.0,
+//                ),
+//                  textAlign: TextAlign.center,),
+//              ),
+
+              Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                        child: Text("Name:"),
+                      flex: 4,
+                    ),
+                    Expanded(
+                        child: TextField(
+                            controller: nameController,
+                            onChanged: (v) => nameController.text = v,
+                            decoration: InputDecoration(
+                            )),
+                      flex: 6,
+                    )
+
+                  ],
+                ),
               ),
-              child: Text('New Event Setup',style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 25.0,
+              Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text("Date:"),
+                      flex: 4,
+                    ),
+                    Expanded(
+                      child: Text("Friday 8/16, 7:00 pm"),
+                      flex: 6,
+                    )
+
+                  ],
+                ),
               ),
-                textAlign: TextAlign.center,),
-            ),
-            Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                children: <Widget>[
-                  Container(
-                      child: Text("Name:")),
-                  Container(
-                      child: Expanded(child: TextField(
-                          controller: nameController,
-                          onChanged: (v) => nameController.text = v,
-                          decoration: InputDecoration(
-                          )),)
-                  )
 
-                ],
+
+              Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                        child: Text("Organizer:"),
+                      flex: 4,
+                    ),
+                     Expanded(child: TextField(
+                            controller: organizerController,
+                            onChanged: (v) => organizerController.text = v,
+                            decoration: InputDecoration(
+                            )),
+                       flex: 6,
+                    )
+
+                  ],
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                children: <Widget>[
-                  Expanded(child: Text("Date:")),
-                  Expanded(child: Text("Friday 8/16, 7:00 pm"))
-                ],
+
+              Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                        child: Text("Host:"),
+                      flex: 4,
+                    ),
+                    Expanded(child: TextField(
+                            controller: hostController,
+                            onChanged: (v) => hostController.text = v,
+                            decoration: InputDecoration(
+                            )),
+                      flex: 6,
+                    )
+
+                  ],
+                ),
               ),
-            ),
 
-            Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                children: <Widget>[
-                  Container(
-                      child: Text("Organizer:")),
-                  Container(
-                      child: Expanded(child: TextField(
-                          controller: organizerController,
-                          onChanged: (v) => organizerController.text = v,
-                          decoration: InputDecoration(
-                          )),)
-                  )
+              Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                        child: Text("Location:"),
+                      flex: 4,
+                    ),
+                    Expanded(child: TextField(
+                            controller: locationController,
+                            onChanged: (v) => locationController.text = v,
+                            decoration: InputDecoration(
+                            )),
+                      flex: 6,
+                    )
 
-                ],
+                  ],
+                ),
               ),
-            ),
 
-            Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                children: <Widget>[
-                  Container(
-                      child: Text("Host:")),
-                  Container(
-                      child: Expanded(child: TextField(
-                          controller: hostController,
-                          onChanged: (v) => hostController.text = v,
-                          decoration: InputDecoration(
-                          )),)
-                  )
-
-                ],
-              ),
-            ),
-
-            Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                children: <Widget>[
-                  Container(
-                      child: Text("Location:")),
-                  Container(
-                      child: Expanded(child: TextField(
-                          controller: locationController,
-                          onChanged: (v) => locationController.text = v,
-                          decoration: InputDecoration(
-                          )),)
-                  )
-
-                ],
-              ),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.only(top: 50.0, left: 10.0),
-              child: Row(
-                children: <Widget>[
-                  Expanded(child: Text("Event is:")),
-                  Expanded(child: Row(
-                    children: <Widget>[
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
-                        child: Text("One Tme"),
-                      ),
-                      GestureDetector(
-                        onTap: () => _eventOneTime(!isChecked),
-                        child: const Text(
-                          'Recurring',
+              Padding(
+                padding: const EdgeInsets.only(top: 50.0, left: 8.0, right: 8.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(child: Padding(
+                      padding: const EdgeInsets.only(top: 16.0),
+                      child: Text("Event is:"),
+                    ),
+                    flex: 4,),
+                    Expanded(child: Column(
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            
+                            GestureDetector(
+                              onTap: () => _eventOneTime(!isChecked),
+                              child: const Text(
+                                'Recurring',
+                              ),
+                            ),
+                            Checkbox(
+                              value: isChecked,
+                              onChanged: _eventOneTime,
+                            ),
+                          ],
                         ),
-                      ),
-                      Checkbox(
-                        value: isChecked,
-                        onChanged: _eventOneTime,
-                      ),
-                    ],
-                  )),
+                        isChecked?Row(
+                          children: <Widget>[
+                            Text("Recurring Every: "),
+                            Expanded(child: TextField(
 
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 10.0),
-              child: isChecked ? Row(
-                children: <Widget>[
-                  Expanded(child: Text("Recurring every:")),
-                ],
-              ) : null,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 20.0, left: 10.0),
-              child: Row(
-                children: <Widget>[
-                  Expanded(child: Text("Event is:")),
-                  GestureDetector(
-                    onTap: () => _eventPrivate(!isPrivate),
-                    child: const Text(
-                      'isPrivate',
+                            ))
+                          ],
+                        ):Container()
+                      ],
                     ),
-                  ),
-                  Checkbox(
-                    value: isPrivate,
-                    onChanged: _eventPrivate,
-                  ),
+                    flex: 6
+                      ),
 
-                  GestureDetector(
-                    onTap: () => _eventPublic(!isPublic),
-                    child: const Text(
-                      'Public',
-                    ),
-                  ),
-                  Checkbox(
-                    value: isPublic,
-                    onChanged: _eventPublic,
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
 
-            Padding(
-              padding: const EdgeInsets.only(left: 10.0),
-              child: isPrivate ? Row(
-                children: <Widget>[
-                  Expanded(child: Text("Private Invites:")),
-                  Expanded(child: Text("Manually invite people")),
-                ],
-              ) : null,
-            ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Row(
+
+                  children: <Widget>[
+                    Expanded(child: Text("Event is:"), flex: 4,),
+                    Expanded(child: Row(
+                      children: <Widget>[
+                        GestureDetector(
+                          onTap: () => _eventPrivate(!isPrivate),
+                          child: const Text(
+                            'Private',
+                          ),
+                        ),
+                        Radio(
+                          value: isPrivate,
+                          onChanged: _eventPrivate,
+                        ),
+
+                        GestureDetector(
+                          onTap: () => _eventPublic(!isPublic),
+                          child: const Text(
+                            'Public',
+                          ),
+                        ),
+                        Radio(
+                          value: isPublic,
+                          onChanged: _eventPublic,
+                        ),
+                      ],
+                    ),
+                      flex: 6,
+                    )
+                  ],
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: isPrivate ? Row(
+                  children: <Widget>[
+                    Expanded(child: Text("Private Invites:"), flex: 4),
+                    Expanded(child: Text("Manually invite people"), flex: 6),
+                  ],
+                ) : null,
+              ),
 
 //            Padding(
 //              padding: const EdgeInsets.only(left: 10.0),
@@ -285,102 +321,130 @@ class _NewEventScreenState extends State<NewEventScreen> {
 //              ) : null,
 //            ),
 
-            Padding(
-              padding: const EdgeInsets.only(left: 10.0),
-              child: isPublic ? Row (
-                children: <Widget>[
-                  Expanded(child: Text("Public Invites:")),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: isPublic ? Row (
+                  children: <Widget>[
+                    Expanded(child: Text("Public Invites:"), flex: 4),
 
-                  Center(
-                    child: RaisedButton(
-                      onPressed: () {
-                        showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                content: Form(
-                                  key: _formKey,
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: <Widget>[
-                                      DropdownButton<String>(
-                                        value: dropdownValue,
-                                        onChanged: (String newValue) {
-                                          setState(() {
-                                            dropdownValue = newValue;
-                                          });
-                                        },
-                                        items: <String>['Everyone', 'Adults All', 'Kids All', 'Men','Women', 'Moms','Dads', 'Couples', 'Singles']
-                                            .map<DropdownMenuItem<String>>((String value) {
-                                          return DropdownMenuItem<String>(
-                                            value: value,
-                                            child: Text(value),
-                                          );
-                                        })
-                                            .toList(),
-                                      ),
-
-
-                                      DropdownButton<String>(
-                                        value: dropdownValues,
-                                        onChanged: (String newValue) {
-                                          setState(() {
-                                            dropdownValues = newValue;
-                                          });
-                                        },
-                                        items: <String>['Between', 'Over', 'Under']
-                                            .map<DropdownMenuItem<String>>((String value) {
-                                          return DropdownMenuItem<String>(
-                                            value: value,
-                                            child: Text(value),
-                                          );
-                                        })
-                                            .toList(),
-                                      ),
-
-                                      Padding(
-                                        padding: EdgeInsets.all(8.0),
-                                        child: TextFormField(),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: RaisedButton(
-                                          child: Text("Submitß"),
-                                          onPressed: () {
-                                            if (_formKey.currentState.validate()) {
-                                              _formKey.currentState.save();
-                                            }
+                    Expanded(
+                        child: RaisedButton(
+                        onPressed: () {
+                          showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  content: Form(
+                                    key: _formKey,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        DropdownButton<String>(
+                                          value: dropdownValue,
+                                          onChanged: (String newValue) {
+                                            setState(() {
+                                              dropdownValue = newValue;
+                                            });
                                           },
+                                          items: <String>['Everyone', 'Adults All', 'Kids All', 'Men','Women', 'Moms','Dads', 'Couples', 'Singles']
+                                              .map<DropdownMenuItem<String>>((String value) {
+                                            return DropdownMenuItem<String>(
+                                              value: value,
+                                              child: Text(value),
+                                            );
+                                          })
+                                              .toList(),
                                         ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              );
-                            });
-                      },
-                      child: Text("new+"),
-                    ),
-                  )
-                ],
-              )
-              : null,
-            ),
 
-            Padding(
-              padding: const EdgeInsets.only(left: 10.0),
-              child: Row(
-                children: <Widget>[
-                  checkbox("WashParkEast", washParkEast),
-                  checkbox("WashParkWest", washParkWest),
-                  checkbox("PlattPark", plattPark),
-                  checkbox("BonnieBrae", bonnieBrae),
-                  checkbox("CorryMerill", corryMerill),
-                  checkbox("DCC", dCC),
-                ],
+
+                                        DropdownButton<String>(
+                                          value: dropdownValues,
+                                          onChanged: (String newValue) {
+                                            setState(() {
+                                              dropdownValues = newValue;
+                                            });
+                                          },
+                                          items: <String>['Between', 'Over', 'Under']
+                                              .map<DropdownMenuItem<String>>((String value) {
+                                            return DropdownMenuItem<String>(
+                                              value: value,
+                                              child: Text(value),
+                                            );
+                                          })
+                                              .toList(),
+                                        ),
+
+                                        Padding(
+                                          padding: EdgeInsets.all(8.0),
+                                          child: TextFormField(),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: RaisedButton(
+                                            child: Text("Submitß"),
+                                            onPressed: () {
+                                              if (_formKey.currentState.validate()) {
+                                                _formKey.currentState.save();
+                                              }
+                                            },
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              });
+                        },
+                        child: Text("new+"),
+
+                    ),
+                      flex: 6,
+                    )
+                  ],
+                )
+                : null,
               ),
-            ),
-          ],
+
+              Padding(
+                padding: const EdgeInsets.only(left: 8.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(child: Padding(
+                      padding: EdgeInsets.only(top: 16.0),
+                        child: Text("Neighborhoods:")
+                    ), flex: 4),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              Checkbox(value: true, onChanged: (value){},),
+                              Text("WashParkEast")
+                            ],
+                          ),
+                          Row(
+                            children: <Widget>[
+                              Checkbox(value: true, onChanged: (value){},),
+                              Text("WashParkEast")
+                            ],
+                          ),
+                          Row(
+                            children: <Widget>[
+                              Checkbox(value: true, onChanged: (value){},),
+                              Text("WashParkEast")
+                            ],
+                          )
+                        ],
+                      ),
+                      flex: 6,
+                    )
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       )
     );
