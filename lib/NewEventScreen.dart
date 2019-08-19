@@ -104,18 +104,6 @@ class _NewEventScreenState extends State<NewEventScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-//              Padding(
-//                padding: const EdgeInsets.only(
-//                    top: 30.0,
-//                    bottom: 20.0
-//                ),
-//                child: Text('New Event Setup',style: TextStyle(
-//                  fontWeight: FontWeight.bold,
-//                  fontSize: 25.0,
-//                ),
-//                  textAlign: TextAlign.center,),
-//              ),
-
               Padding(
                 padding: EdgeInsets.all(8.0),
                 child: Row(

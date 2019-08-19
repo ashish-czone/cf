@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'bloc/AuthBloc.dart';
+import 'RegisterScreen.dart';
 
 class LoginScreen extends StatefulWidget{
 
@@ -151,7 +152,7 @@ class _LoginScreenState extends State<LoginScreen> {
               margin: EdgeInsets.only(top: 50.0, left: 20.0, right: 20.0),
               child: RaisedButton(
                 onPressed: () {
-
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => RegisterScreen()));
                 },
                 elevation: 8.0,
                 textColor: Colors.white,
