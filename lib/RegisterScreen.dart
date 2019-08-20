@@ -30,7 +30,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
-        title: Text("Register"),
+        title: Text("My Profile Setup"),
       ),
       body: SingleChildScrollView(
         child: Form(
@@ -38,10 +38,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(top: 10.0, left: 20.0),
-                  child: Text("My Profile Setup", style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),),
-                ),
                 Padding(
                   padding: const EdgeInsets.only(top: 30.0, left: 20.0, bottom: 10.0),
                   child: Text("Your name, ID and password", style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),),
@@ -58,7 +54,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       return null;
                     },
                     decoration: InputDecoration(
-                      labelText: 'Anna',
+                      labelText: 'First Name',
                       labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
                       //hintText: 'Enter your First Name',
                       //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
@@ -79,7 +75,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       return null;
                     },
                     decoration: InputDecoration(
-                      labelText: 'Abrams',
+                      labelText: 'Last Name',
                       labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
                       //hintText: 'Enter your First Name',
                       //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
@@ -100,7 +96,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       return null;
                     },
                     decoration: InputDecoration(
-                      labelText: 'Cell Phone',
+                      labelText: 'Phone Number',
                       labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
                       //hintText: 'Enter your First Name',
                       //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
@@ -110,7 +106,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
                 Container(
-                  padding: EdgeInsets.only(top: 20.0, left: 20.0, right: 20.0),
+                  padding: EdgeInsets.only(left: 20.0, right: 20.0),
                   child: TextFormField(
                     controller: _passwordController,
                     validator: (value){

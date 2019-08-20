@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'SpouseAndPartnerScreen.dart';
 
+
 class GenderAndBirthScreen extends StatefulWidget {
 
   @override
@@ -11,9 +12,14 @@ class GenderAndBirthScreen extends StatefulWidget {
 class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
 
   TextEditingController _firstNameController = TextEditingController();
+  TextEditingController _lastNameController = TextEditingController();
+
   GlobalKey<FormState> _formKey4 = GlobalKey<FormState>();
 
   bool isChecked = true;
+  String dropdownValues = 'Male';
+  String dropdownValues2 = 'Male';
+
 
   void _eventOneTime(bool newValue) {
     setState(() {
@@ -21,12 +27,22 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
     });
   }
 
-  bool _obscureText = true;
+//  var now = new DateTime.now();
+//  var formatter = new DateFormat('yyyy-MM-dd');
+//  String formatted = formatter.format(now);
 
-  void _toggle() {
-    setState(() {
-      _obscureText = !_obscureText;
-    });
+  DateTime selectedDate = DateTime.now();
+
+  Future<Null> _selectDate(BuildContext context) async {
+    final DateTime picked = await showDatePicker(
+        context: context,
+        initialDate: selectedDate,
+        firstDate: DateTime(2015, 8),
+        lastDate: DateTime(2101));
+    if (picked != null && picked != selectedDate)
+      setState(() {
+        selectedDate = picked;
+      });
   }
 
   @override
@@ -34,6 +50,7 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
+        title: Text('Your gender and birthday'),
       ),
       body: SingleChildScrollView(
         child: Form(
@@ -42,16 +59,31 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                padding: EdgeInsets.symmetric(horizontal: 30.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Padding(
-                      padding: EdgeInsets.only(top:10.0, left: 20.0),
+                      padding: EdgeInsets.all(0.0),
                       child: Row(
                         children: <Widget>[
                           Expanded(
-                            child: Text("Your gender and birthday",style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),),
+                            child: DropdownButton<String>(
+                              value: dropdownValues2,
+                              onChanged: (String newValue) {
+                                setState(() {
+                                  dropdownValues2 = newValue;
+                                });
+                              },
+                              items: <String>['Male','Female']
+                                  .map<DropdownMenuItem<String>>((String value) {
+                                return DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(value),
+                                );
+                              })
+                                  .toList(),
+                            ),
                             flex: 1,
                           ),
                         ],
@@ -61,27 +93,16 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.only(top:10.0, left: 20.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text("Field:"),
-                            flex: 1,
-                          ),
-                          Expanded(
-                            child: Text("F, 11/12/1970"),
-                            flex: 4,
-                          )
-
-                        ],
-                      ),
-                    ),
-                  ],
+                padding: EdgeInsets.symmetric(horizontal: 30.0),
+                child: TextFormField(
+                  style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                  decoration: InputDecoration(
+                    labelText: "DOB",
+                    labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                    //hintText: 'Enter your First Name',
+                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                    isDense: true,
+                  ),
                 ),
               ),
               Container(
@@ -90,137 +111,22 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Padding(
-                      padding: const EdgeInsets.only(top:10.0, bottom: 30.0),
+                      padding: const EdgeInsets.only(bottom: 30.0),
                       child: Row(
                         children: <Widget>[
                           Expanded(
                             flex: 1,
-                            child: FlatButton(
-                              onPressed: () => {},
-                              child: Column( // Replace with a Row for horizontal icon + text
+                            child: Column( // Replace with a Row for horizontal icon + text
                                 children: <Widget>[
                                   Icon(Icons.wb_incandescent),
                                 ],
                               ),
-                            ),
                           ),
                           Expanded(
                             child: Text(
                               "We need basic info about your spouse/partner so that lorem ipsum lorem ipsum",
                               maxLines: 2,
-                            ),
-                            flex: 4,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.only(top:10.0, left: 20.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text("Your spouse/partner",style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),),
-                            flex: 1,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.all(0.0),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Expanded(child: Column(
-                            children: <Widget>[
-                              Row(
-                                children: <Widget>[
-                                  Checkbox(
-                                    value: isChecked,
-                                    onChanged: _eventOneTime,
-                                  ),
-                                  GestureDetector(
-                                    onTap: () => _eventOneTime(!isChecked),
-                                    child: const Text(
-                                      'I have a spouse/partner',
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                              flex: 6
-                          ),
-
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text("Field:"),
-                            flex: 1,
-                          ),
-                          Expanded(
-                            child: Text("Albert, Abrams, 2/22/1970, M"),
-                            flex: 4,
-                          )
-
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(top:10.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            flex: 1,
-                            child: FlatButton(
-                              onPressed: () => {},
-                              child: Column( // Replace with a Row for horizontal icon + text
-                                children: <Widget>[
-                                  Icon(Icons.wb_incandescent),
-                                ],
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Text(
-                              "We need basic info about your spouse/partner so that lorem ipsum lorem ipsum",
-                              maxLines: 2,
+                              style: TextStyle(fontSize: 14.0, height: 1.6),
                             ),
                             flex: 4,
                           ),

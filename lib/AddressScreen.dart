@@ -61,7 +61,7 @@ class _AddressScreenState extends State<AddressScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Padding(
-                      padding: EdgeInsets.all(8.0),
+                      padding: EdgeInsets.all(0.0),
                       child: Row(
                         children: <Widget>[
                           Expanded(
@@ -70,20 +70,21 @@ class _AddressScreenState extends State<AddressScreen> {
                               style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
-                                  return 'Please enter some text';
+                                  return 'Please enter city';
                                 }
                                 return null;
                               },
                               decoration: InputDecoration(
                                 labelText: 'City',
                                 labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
+
                                 //hintText: 'Enter your First Name',
                                 //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
                                 isDense: true,
 
                               ),
                             ),
-                            flex: 1,
+                            flex: 2,
                           ),
                           Expanded(
                             child: TextFormField(
@@ -176,28 +177,27 @@ class _AddressScreenState extends State<AddressScreen> {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
+//                padding: EdgeInsets.symmetric(horizontal: 0.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                       Padding(
-                        padding: const EdgeInsets.only(top:50.0),
+                        padding: const EdgeInsets.only(top:50.0, right: 15.0),
                         child: Row(
                           children: <Widget>[
                             Expanded(
                               flex: 1,
-                              child: FlatButton(
-                                onPressed: () => {},
-                                child: Column( // Replace with a Row for horizontal icon + text
+                              child: Column( // Replace with a Row for horizontal icon + text
                                   children: <Widget>[
                                     Icon(Icons.wb_incandescent),
                                   ],
                                 ),
-                              ),
                             ),
                             Expanded(
                               child: Text(
-                                "We need your address, of course, because verything is based on connecting with people near you. However, your exact address will not be seen by others (unless you host an event), but instead we’ll use the approximate address.",                  overflow: TextOverflow.ellipsis,
+                                "We need your address, of course, because verything is based on connecting with people near you. However, your exact address will not be seen by others (unless you host an event), but instead we’ll use the approximate address.",
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 14.0, height: 1.6),
                                 maxLines: 5,
                               ),
                               flex: 4,

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'GenderAndBirthScreen.dart';
-import 'ChildrenScreen.dart';
-import 'package:flutter/services.dart';
+import 'InviteSpouseAndPartnerScreen.dart';
 
 class SpouseAndPartnerScreen extends StatefulWidget {
 
@@ -13,27 +11,49 @@ class SpouseAndPartnerScreen extends StatefulWidget {
 class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
 
   TextEditingController _firstNameController = TextEditingController();
-  GlobalKey<FormState> _formKey5 = GlobalKey<FormState>();
+  TextEditingController _lastNameController = TextEditingController();
 
-  bool _obscureText = true;
+  GlobalKey<FormState> _formKey4 = GlobalKey<FormState>();
 
-  void _toggle() {
+  bool isChecked = true;
+  String dropdownValues = 'Male';
+  String dropdownValues2 = 'Male';
+
+
+  void _eventOneTime(bool newValue) {
     setState(() {
-      _obscureText = !_obscureText;
+      isChecked = newValue;
     });
   }
-  TextEditingController urlController = TextEditingController();
+
+//  var now = new DateTime.now();
+//  var formatter = new DateFormat('yyyy-MM-dd');
+//  String formatted = formatter.format(now);
+
+  DateTime selectedDate = DateTime.now();
+
+  Future<Null> _selectDate(BuildContext context) async {
+    final DateTime picked = await showDatePicker(
+        context: context,
+        initialDate: selectedDate,
+        firstDate: DateTime(2015, 8),
+        lastDate: DateTime(2101));
+    if (picked != null && picked != selectedDate)
+      setState(() {
+        selectedDate = picked;
+      });
+  }
 
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
-        title: Text("spouse"),
+        title: Text('Your Spouse Partner'),
       ),
       body: SingleChildScrollView(
         child: Form(
-          key: _formKey5,
+          key: _formKey4,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -43,40 +63,30 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Padding(
-                      padding: EdgeInsets.only(top:10.0, left: 0.0),
+                      padding: const EdgeInsets.all(0.0),
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Expanded(
-                            child: Text("Invite your spouse/partner",style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),),
-                            flex: 1,
+                          Expanded(child: Column(
+                            children: <Widget>[
+                              Row(
+                                children: <Widget>[
+                                  Checkbox(
+                                    value: isChecked,
+                                    onChanged: _eventOneTime,
+                                  ),
+                                  GestureDetector(
+                                    onTap: () => _eventOneTime(!isChecked),
+                                    child: const Text(
+                                      'I have a spouse/partner',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text("https://:"),
-                            flex: 1,
+                              flex: 6
                           ),
-                          Expanded(
-                            child: TextField(
-                                controller: urlController,
-                                onChanged: (v) => urlController.text = v,
-                                decoration: InputDecoration(
-                                )),
-                            flex: 4,
-                          )
 
                         ],
                       ),
@@ -84,27 +94,108 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                   ],
                 ),
               ),
-//              Container(
-//                padding: EdgeInsets.only(left: 20.0, right: 20.0),
-//                child: Align(
-//                  alignment: Alignment.centerRight,
-//                  child: Text("Copy",
-//                    style: TextStyle(
-//                      fontSize: 18.0,
-//                      color: Color(0xff9ca0b6),
-//                    ),
-//                  ),
-//                ),
-//              ),
               Container(
-                padding: EdgeInsets.only(left: 20.0, right: 20.0),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text("Copy",
-                    style: TextStyle(
-                      fontSize: 18.0,
-                      color: Color(0xff9ca0b6),
+                padding: EdgeInsets.symmetric(horizontal: 30.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Padding(
+                      padding: EdgeInsets.all(0.0),
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: TextFormField(
+                              controller: _firstNameController,
+                              style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
+                              validator: (value){
+                                if (value.isEmpty) {
+                                  return 'Please enter some text';
+                                }
+                                return null;
+                              },
+                              decoration: InputDecoration(
+                                labelText: 'First Name',
+                                labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+
+                                //hintText: 'Enter your First Name',
+                                //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                isDense: true,
+
+                              ),
+                            ),
+                            flex: 1,
+                          ),
+                          Expanded(
+                            child: TextFormField(
+                              controller: _lastNameController,
+                              style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
+                              validator: (value){
+                                if (value.isEmpty) {
+                                  return 'Please enter some text';
+                                }
+                                return null;
+                              },
+                              decoration: InputDecoration(
+                                labelText: 'Last Name',
+                                labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                                //hintText: 'Enter your First Name',
+                                //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                isDense: true,
+
+                              ),
+                            ),
+                            flex: 1,
+                          ),
+                        ],
+                      ),
                     ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 30.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Padding(
+                      padding: EdgeInsets.all(0.0),
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: DropdownButton<String>(
+                              value: dropdownValues,
+                              onChanged: (String newValue) {
+                                setState(() {
+                                  dropdownValues = newValue;
+                                });
+                              },
+                              items: <String>['Male','Female']
+                                  .map<DropdownMenuItem<String>>((String value) {
+                                return DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(value),
+                                );
+                              })
+                                  .toList(),
+                            ),
+                            flex: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 30.0),
+                child: TextFormField(
+                  style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                  decoration: InputDecoration(
+                    labelText: "DOB",
+                    labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                    //hintText: 'Enter your First Name',
+                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                    isDense: true,
                   ),
                 ),
               ),
@@ -114,24 +205,22 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Padding(
-                      padding: const EdgeInsets.only(top:20.0),
+                      padding: const EdgeInsets.only(top:0.0),
                       child: Row(
                         children: <Widget>[
                           Expanded(
                             flex: 1,
-                            child: FlatButton(
-                              onPressed: () => {},
-                              child: Column( // Replace with a Row for horizontal icon + text
-                                children: <Widget>[
-                                  Icon(Icons.wb_incandescent),
-                                ],
-                              ),
+                            child: Column( // Replace with a Row for horizontal icon + text
+                              children: <Widget>[
+                                Icon(Icons.wb_incandescent),
+                              ],
                             ),
                           ),
                           Expanded(
                             child: Text(
-                              "Send this link to your spouse/partner (e.g. via text or email). It allows [him] to create [his] profile quickly based on yours (same address, neighborhood, children) and connects you both on the app.",
-                              maxLines: 5,
+                              "We need basic info about your spouse/partner so that lorem ipsum lorem ipsum",
+                              maxLines: 2,
+                              style: TextStyle(fontSize: 14.0, height: 1.6),
                             ),
                             flex: 4,
                           ),
@@ -145,7 +234,7 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                 margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                 child: RaisedButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => ChildrenScreen()));
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => InviteSpouseAndPartnerScreen()));
                   },
                   elevation: 8.0,
                   textColor: Colors.white,
