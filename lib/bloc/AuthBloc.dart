@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'package:date_format/date_format.dart';
 import 'package:cf/models/User.dart';
+import 'package:http/http.dart' as http;
+import 'package:cf/resources/ApiProvider.dart';
 
 class AuthBloc{
 
@@ -39,10 +41,27 @@ class AuthBloc{
     return CustomerAccessToken.fromJson(json);
   }
 
-  void login(String username, String password) async{
+  //  void login(String username, String password)
 
-    user = User(username: username);
-    setToken(CustomerAccessToken(accessToken: 'token', expiresAt: null));
+    void login(String username, String password) async{
+      var jsonData = {
+        "email": username,
+        "password" : password
+      };
+      var data = jsonData.toString();
+      print(data);
+    final response = await ApiProvider.post("login", data);
+
+    if (response.statusCode == 200) {
+      // If server returns an OK response, parse the JSON.
+      user = User.fromJson(json.decode(response.body).user);
+      setToken(CustomerAccessToken(accessToken: json.decode(response.body).token, expiresAt: null));
+    } else {
+      // If that response was not OK, throw an error.
+      throw Exception('Failed to load post');
+    }
+
+
   }
 
   void dispose(){

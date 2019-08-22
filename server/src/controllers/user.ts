@@ -53,7 +53,7 @@ export const postLogin = (req: Request, res: Response, next: NextFunction) => {
             //req.flash("success", { msg: "Success! You are logged in." });
             //res.redirect(req.session.returnTo || "/");
             const token = jwt.sign({ username: req.body.username, scope : req.body.scope }, JWT_SECRET);
-            res.status(200).send({ token: token });
+            res.status(200).send({ user: user, token: token });
         });
     })(req, res, next);
 };
