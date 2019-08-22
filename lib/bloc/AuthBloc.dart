@@ -50,7 +50,7 @@ class AuthBloc{
       };
       var data = jsonData.toString();
       print(data);
-    final response = await ApiProvider.post("login", data);
+    final response = await http.get("http://172.16.0.4:3000/coupons");
 
     if (response.statusCode == 200) {
       // If server returns an OK response, parse the JSON.
