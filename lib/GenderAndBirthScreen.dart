@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'SpouseAndPartnerScreen.dart';
-
+import 'RegisterContainer.dart';
 
 class GenderAndBirthScreen extends StatefulWidget {
+
+  final PageController pageController;
+
+  GenderAndBirthScreen({@required this.pageController});
 
   @override
   _GenderAndBirthScreenState createState() => _GenderAndBirthScreenState();
@@ -11,10 +15,9 @@ class GenderAndBirthScreen extends StatefulWidget {
 
 class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
 
-  TextEditingController _firstNameController = TextEditingController();
-  TextEditingController _lastNameController = TextEditingController();
-
   GlobalKey<FormState> _formKey4 = GlobalKey<FormState>();
+  TextEditingController _dobController = TextEditingController();
+
 
   bool isChecked = true;
   String dropdownValues = 'Male';
@@ -69,10 +72,10 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
                         children: <Widget>[
                           Expanded(
                             child: DropdownButton<String>(
-                              value: dropdownValues2,
+                              value: dropdownValues,
                               onChanged: (String newValue) {
                                 setState(() {
-                                  dropdownValues2 = newValue;
+                                  dropdownValues = newValue;
                                 });
                               },
                               items: <String>['Male','Female']
@@ -95,7 +98,14 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 30.0),
                 child: TextFormField(
+                  controller: _dobController,
                   style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                  validator: (value){
+                    if (value.isEmpty) {
+                      return 'Please enter some text';
+                    }
+                    return null;
+                  },
                   decoration: InputDecoration(
                     labelText: "DOB",
                     labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
@@ -140,7 +150,14 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
                 margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                 child: RaisedButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => SpouseAndPartnerScreen()));
+                    if(_formKey4.currentState.validate()){
+                      final MyInheritedWidgetState state = MyInheritedWidget.of(context);
+                      state.user.dob = _dobController.text;
+                      state.user.gender = dropdownValues;
+
+                      widget.pageController.animateToPage(3, duration: const Duration(milliseconds: 400),
+                          curve: Curves.easeInOut);
+                    }
                   },
                   elevation: 8.0,
                   textColor: Colors.white,

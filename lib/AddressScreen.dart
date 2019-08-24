@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'GenderAndBirthScreen.dart';
+import 'RegisterContainer.dart';
 
 class AddressScreen extends StatefulWidget {
+
+  final PageController pageController;
+
+  AddressScreen({@required this.pageController});
 
   @override
   _AddressScreenState createState() => _AddressScreenState();
@@ -10,10 +15,24 @@ class AddressScreen extends StatefulWidget {
 
 class _AddressScreenState extends State<AddressScreen> {
 
-  TextEditingController _firstNameController = TextEditingController();
+  TextEditingController _addressController = TextEditingController();
+  TextEditingController _cityController = TextEditingController();
+  TextEditingController _stateController = TextEditingController();
+  TextEditingController _zipController = TextEditingController();
+  TextEditingController _neighborhoodController = TextEditingController();
+  TextEditingController _approximateAddressController = TextEditingController();
+
   GlobalKey<FormState> _formKey3 = GlobalKey<FormState>();
 
   bool _obscureText = true;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+//    User user = MyInheritedWidget.of(context).user;
+//    _phoneController.text = user.phone;
+  }
 
   void _toggle() {
     setState(() {
@@ -37,7 +56,7 @@ class _AddressScreenState extends State<AddressScreen> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
-                  controller: _firstNameController,
+                  controller: _addressController,
                   style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                   validator: (value){
                     if (value.isEmpty) {
@@ -46,7 +65,7 @@ class _AddressScreenState extends State<AddressScreen> {
                     return null;
                   },
                   decoration: InputDecoration(
-                    labelText: '761 S Franklin',
+                    labelText: 'address',
                     labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
                     //hintText: 'Enter your First Name',
                     //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
@@ -66,7 +85,7 @@ class _AddressScreenState extends State<AddressScreen> {
                         children: <Widget>[
                           Expanded(
                             child: TextFormField(
-                              controller: _firstNameController,
+                              controller: _cityController,
                               style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
@@ -88,7 +107,7 @@ class _AddressScreenState extends State<AddressScreen> {
                           ),
                           Expanded(
                             child: TextFormField(
-                              controller: _firstNameController,
+                              controller: _stateController,
                               style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
@@ -109,7 +128,7 @@ class _AddressScreenState extends State<AddressScreen> {
                           ),
                           Expanded(
                             child: TextFormField(
-                              controller: _firstNameController,
+                              controller: _zipController,
                               style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
@@ -137,7 +156,7 @@ class _AddressScreenState extends State<AddressScreen> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
-                  controller: _firstNameController,
+                  controller: _neighborhoodController,
                   style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                   validator: (value){
                     if (value.isEmpty) {
@@ -158,7 +177,7 @@ class _AddressScreenState extends State<AddressScreen> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
-                  controller: _firstNameController,
+                  controller: _approximateAddressController,
                   style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                   validator: (value){
                     if (value.isEmpty) {
@@ -167,7 +186,7 @@ class _AddressScreenState extends State<AddressScreen> {
                     return null;
                   },
                   decoration: InputDecoration(
-                    labelText: '799 S Franklin',
+                    labelText: 'Approximate Address',
                     labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
                     //hintText: 'Enter your First Name',
                     //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
@@ -212,7 +231,19 @@ class _AddressScreenState extends State<AddressScreen> {
                 margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                 child: RaisedButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => GenderAndBirthScreen()));
+                    if(_formKey3.currentState.validate()){
+                      final MyInheritedWidgetState state = MyInheritedWidget.of(context);
+                      state.user.address = _addressController.text;
+                      state.user.city = _cityController.text;
+                      state.user.state = _stateController.text;
+                      state.user.zip = _zipController.text;
+                      state.user.neighborhood = _neighborhoodController.text;
+                      state.user.approximateAddress = _approximateAddressController.text;
+
+                      //Navigator.push(context, MaterialPageRoute(builder: (context) => GenderAndBirthScreen()));
+                      widget.pageController.animateToPage(2, duration: const Duration(milliseconds: 400),
+                        curve: Curves.easeInOut);
+                    }
                   },
                   elevation: 8.0,
                   textColor: Colors.white,

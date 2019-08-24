@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'InviteSpouseAndPartnerScreen.dart';
+import 'RegisterContainer.dart';
 
 class SpouseAndPartnerScreen extends StatefulWidget {
+
+  final PageController pageController;
+
+  SpouseAndPartnerScreen({@required this.pageController});
 
   @override
   _SpouseAndPartnerScreenState createState() => _SpouseAndPartnerScreenState();
@@ -12,8 +17,9 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
 
   TextEditingController _firstNameController = TextEditingController();
   TextEditingController _lastNameController = TextEditingController();
+  TextEditingController _dobController = TextEditingController();
 
-  GlobalKey<FormState> _formKey4 = GlobalKey<FormState>();
+  GlobalKey<FormState> _formKey5 = GlobalKey<FormState>();
 
   bool isChecked = true;
   String dropdownValues = 'Male';
@@ -53,7 +59,7 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
       ),
       body: SingleChildScrollView(
         child: Form(
-          key: _formKey4,
+          key: _formKey5,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -189,7 +195,14 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 30.0),
                 child: TextFormField(
+                  controller: _dobController,
                   style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                  validator: (value){
+                    if (value.isEmpty) {
+                      return 'Please enter some text';
+                    }
+                    return null;
+                  },
                   decoration: InputDecoration(
                     labelText: "DOB",
                     labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
@@ -234,7 +247,16 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                 margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                 child: RaisedButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => InviteSpouseAndPartnerScreen()));
+                    if(_formKey5.currentState.validate()){
+                      final MyInheritedWidgetState state = MyInheritedWidget.of(context);
+                      state.user.spouseFirstName = _firstNameController.text;
+                      state.user.spouseLastName = _lastNameController.text;
+                      state.user.spouseGender = dropdownValues;
+                      state.user.spouseDob = _dobController.text;
+
+                      widget.pageController.animateToPage(4, duration: const Duration(milliseconds: 400),
+                          curve: Curves.easeInOut);
+                    }
                   },
                   elevation: 8.0,
                   textColor: Colors.white,

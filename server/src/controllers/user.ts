@@ -88,36 +88,24 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
     check("email", "Email is not valid").isEmail();
     check("password", "Password must be at least 4 characters long").isLength({ min: 4 });
     check("confirmPassword", "Passwords do not match").equals(req.body.password);
-    // eslint-disable-next-line @typescript-eslint/camelcase
+    // // eslint-disable-next-line @typescript-eslint/camelcase
     sanitize("email").normalizeEmail({ gmail_remove_dots: false });
-
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
         return res.json(errors);        
     }
-
-    const user = new User({
-        email: req.body.email,
-        password: req.body.password
-    });
+    const user = new User(req.body);
 
     User.findOne({ email: req.body.email }, (err, existingUser) => {
         if (err) { return next(err); }
         if (existingUser) {
-            // req.flash("errors", { msg: "Account with that email address already exists." });
-            // return res.redirect("/signup");
             res.json({ error: "Account with that email address already exists." });
         }
         user.save((err) => {
             if (err) { return next(err); }
-            // req.logIn(user, (err) => {
-            //     if (err) {
-            //         return next(err);
-            //     }
-            //     res.redirect("/");
-            // });
-            res.json({success: true});
+            const token = jwt.sign({ }, JWT_SECRET);
+            res.status(200).send({ user: user , token: token });           
         });
     });
 };

@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'AddressScreen.dart';
-
+import 'RegisterContainer.dart';
+import 'models/User.dart';
+import 'bloc/AuthBloc.dart';
 
 class RegisterScreen extends StatefulWidget {
+
+  final PageController pageController;
+
+  RegisterScreen({@required this.pageController});
 
   @override
   _RegisterScreenState createState() => _RegisterScreenState();
@@ -14,10 +20,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
   TextEditingController _phoneController = TextEditingController();
   TextEditingController _firstNameController = TextEditingController();
   TextEditingController _lastNameController = TextEditingController();
+  TextEditingController _emailController = TextEditingController();
   TextEditingController _passwordController = TextEditingController();
   GlobalKey<FormState> _formKey2 = GlobalKey<FormState>();
 
   bool _obscureText = true;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+//    User user = MyInheritedWidget.of(context).user;
+//    _phoneController.text = user.phone;
+  }
 
   void _toggle() {
     setState(() {
@@ -27,6 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
@@ -87,6 +103,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
                   child: TextFormField(
+                    controller: _emailController,
+                    style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                    validator: (value){
+                      if (value.isEmpty) {
+                        return 'Please enter some text';
+                      }
+                      return null;
+                    },
+                    decoration: InputDecoration(
+                      labelText: 'Email',
+                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                      //hintText: 'Enter your First Name',
+                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                      isDense: true,
+
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                  child: TextFormField(
                     controller: _phoneController,
                     style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                     validator: (value){
@@ -130,7 +167,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                   child: RaisedButton(
                     onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => AddressScreen()));
+                      if(_formKey2.currentState.validate()){
+                        final MyInheritedWidgetState state = MyInheritedWidget.of(context);
+                        state.user.username = _firstNameController.text;
+                        state.user.lastname = _lastNameController.text;
+                        state.user.phone = _phoneController.text;
+                        state.user.password = _passwordController.text;
+                        state.user.email = _emailController.text;
+
+                        widget.pageController.animateToPage(1, duration: const Duration(milliseconds: 400),
+                            curve: Curves.easeInOut);
+                      }
                     },
                     elevation: 8.0,
                     textColor: Colors.white,

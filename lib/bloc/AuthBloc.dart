@@ -6,10 +6,17 @@ import 'package:date_format/date_format.dart';
 import 'package:cf/models/User.dart';
 import 'package:http/http.dart' as http;
 import 'package:cf/resources/ApiProvider.dart';
+import 'package:cf/models/User.dart';
+
+enum FutureState{
+  pending, error, success
+}
 
 class AuthBloc{
 
   final StreamController<CustomerAccessToken> _streamController = StreamController.broadcast();
+
+  final StreamController<FutureState> _futureStreamController = StreamController.broadcast();
 
   User user;
 
@@ -18,11 +25,15 @@ class AuthBloc{
   }
 
   initialize() async{
-    //_streamController.sink.add(await getToken());
+    _streamController.sink.add(await getToken());
   }
 
   Stream<CustomerAccessToken> get stream{
     return _streamController.stream;
+  }
+
+  Stream<FutureState> get futureStream{
+    return _futureStreamController.stream;
   }
 
   void setToken(CustomerAccessToken token) async{
@@ -41,27 +52,34 @@ class AuthBloc{
     return CustomerAccessToken.fromJson(json);
   }
 
-  //  void login(String username, String password)
 
-    void login(String username, String password) async{
-      var jsonData = {
-        "email": username,
-        "password" : password
-      };
-      var data = jsonData.toString();
-      print(data);
-    final response = await http.get("http://172.16.0.4:3000/coupons");
-
-    if (response.statusCode == 200) {
-      // If server returns an OK response, parse the JSON.
-      user = User.fromJson(json.decode(response.body).user);
-      setToken(CustomerAccessToken(accessToken: json.decode(response.body).token, expiresAt: null));
-    } else {
-      // If that response was not OK, throw an error.
-      throw Exception('Failed to load post');
+  void login(String username, String password) async{
+     var jsonData = {
+       "email": username,
+       "password" : password
+     };
+    _futureStreamController.sink.add(null);
+    final response = await ApiProvider.post("login", jsonData);
+    if(response["error"] != null){
+      _futureStreamController.addError(response["error"]);
+    }else{
+      user = User.fromJson(response["user"]);
+      setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null));
+      _futureStreamController.sink.add(FutureState.success);
     }
+  }
 
+  void register(User user) async{
 
+    _futureStreamController.sink.add(null);
+    final response = await ApiProvider.post("signup", user.toJson());
+    if(response["error"] != null){
+      _futureStreamController.addError(response["error"]);
+    }else{
+      user = User.fromJson(response["user"]);
+      setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null));
+      _futureStreamController.sink.add(FutureState.success);
+    }
   }
 
   void dispose(){

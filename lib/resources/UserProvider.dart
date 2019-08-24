@@ -8,9 +8,8 @@ import 'ApiProvider.dart';
 class UserProvider{
 
   static updateProfile(User user) async{
-    String string = user.toJson().toString();
-    http.Response response = await ApiProvider.post("user", string);
-    var decoded = json.decode(response.body);
-    print(decoded);
+    Map response = await ApiProvider.post("user", user.toJson());
+
+    print(response);
   }
 }

@@ -1,18 +1,104 @@
 import 'package:flutter/material.dart';
+class Child{
+  String firstname;
+  String lastname;
+  String age;
+  String gender;
+  String dob;
 
-class User {
-  String username;
-  String email;
+  Child({this.firstname, this.lastname, this.age, this.dob, this.gender});
 
-  User({this.username, this.email});
-
-  User.fromJson(Map<String, dynamic> json)
-      : username = json['username'],
-        email = json['email'];
+  Child.fromJson(Map<String, dynamic> json)
+  :firstname = json['firstname'],
+  lastname = json['lastname'],
+  gender = json['gender'],
+  dob = json['dob'],
+  age = json['age']
+  ;
 
   Map<String, dynamic> toJson() =>
       {
+        'firstname' : firstname,
+        'lastname': lastname,
+        'gender': gender,
+        'dob': dob,
+        'age': age
+      };
+}
+
+class User {
+  String username;
+  String lastname;
+  String spouseFirstName;
+  String spouseLastName;
+  String spouseGender;
+  String spouseDob;
+  String phone;
+  String password;
+  String email;
+  String address;
+  String state;
+  String city;
+  String zip;
+  String neighborhood;
+  String approximateAddress;
+  String gender;
+  String dob;
+  String age;
+  String url;
+  List<Child> children = List();
+
+
+  User({this.children, this.spouseDob, this.spouseFirstName, this.spouseGender, this.spouseLastName,this.lastname, this.username, this.email,
+    this.phone, this.password, this.address, this.approximateAddress, this.state, this.city, this.zip, this.neighborhood, this.gender, this.dob, this.age, this.url});
+
+  User.fromJson(Map<String, dynamic> json)
+      : username = json['username'],
+        lastname = json['lastname'],
+        children = (json['children'] as List).map((value){
+          return Child.fromJson(value);
+        }).toList(),
+        spouseFirstName = json['spouseFirstName'],
+        spouseLastName = json['spouseLastName'],
+        spouseGender = json['spouseGender'],
+        spouseDob = json['spouseDob'],
+        email = json['email'],
+        phone = json['phone'],
+        password = json['password'],
+        address = json['address'],
+        state = json['state'],
+        city = json['city'],
+        zip = json['zip'],
+        neighborhood = json['neighborhood'],
+        approximateAddress = json['approximateAddress'],
+        gender = json['gender'],
+        dob = json['dob'],
+        age = json['age'],
+        url = json['url'];
+
+  Map<String, dynamic> toJson() =>
+      {
+        'children': children.map((Child value){
+          return value.toJson();
+        }).toList(),
+        'spouseFirstName': spouseFirstName,
+        'spouseLastName': spouseLastName,
+        'spouseGender': spouseGender,
+        'spouseDob': spouseDob,
         'username': username,
+        'lastname': lastname,
         'email': email,
+        'phone' : phone,
+        'password': password,
+        'address': address,
+        'state': state,
+        'city': city,
+        'zip': zip,
+        'neighborhood': neighborhood,
+        'approximateAddress': approximateAddress,
+        'gender': gender,
+        'dob': dob,
+        'age': age,
+        'url': url,
       };
 }

@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'ChildrenScreen.dart';
+import 'RegisterContainer.dart';
 
 class InviteSpouseAndPartnerScreen extends StatefulWidget {
+
+  final PageController pageController;
+
+  InviteSpouseAndPartnerScreen({@required this.pageController});
 
   @override
   _InviteSpouseAndPartnerScreenState createState() => _InviteSpouseAndPartnerScreenState();
@@ -10,17 +15,9 @@ class InviteSpouseAndPartnerScreen extends StatefulWidget {
 
 class _InviteSpouseAndPartnerScreenState extends State<InviteSpouseAndPartnerScreen> {
 
-  TextEditingController _firstNameController = TextEditingController();
-  GlobalKey<FormState> _formKey5 = GlobalKey<FormState>();
+  GlobalKey<FormState> _formKey6 = GlobalKey<FormState>();
 
-  bool _obscureText = true;
-
-  void _toggle() {
-    setState(() {
-      _obscureText = !_obscureText;
-    });
-  }
-  TextEditingController urlController = TextEditingController();
+  TextEditingController _urlController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +28,7 @@ class _InviteSpouseAndPartnerScreenState extends State<InviteSpouseAndPartnerScr
       ),
       body: SingleChildScrollView(
         child: Form(
-          key: _formKey5,
+          key: _formKey6,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -40,27 +37,27 @@ class _InviteSpouseAndPartnerScreenState extends State<InviteSpouseAndPartnerScr
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text("https://",
-                              style: TextStyle(fontSize: 18.0, color: Colors.black),),
-                            flex: 1,
-                          ),
-                          Expanded(
-                            child: TextField(
-                                controller: urlController,
-                                onChanged: (v) => urlController.text = v,
-                                decoration: InputDecoration(
-                                )),
-                            flex: 4,
-                          )
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 20.0),
+                            child: TextFormField(
+                              controller: _urlController,
+                              style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                              validator: (value){
+                                if (value.isEmpty) {
+                                  return 'Please enter some text';
+                                }
+                                return null;
+                              },
+                              decoration: InputDecoration(
+                                labelText: 'url',
+                                labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                                //hintText: 'Enter your First Name',
+                                //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                isDense: true,
 
-                        ],
-                      ),
-                    ),
+                              ),
+                            ),
+                          )
                   ],
                 ),
               ),
@@ -126,7 +123,13 @@ class _InviteSpouseAndPartnerScreenState extends State<InviteSpouseAndPartnerScr
                 margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                 child: RaisedButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => ChildrenScreen()));
+                    if(_formKey6.currentState.validate()){
+                      final MyInheritedWidgetState state = MyInheritedWidget.of(context);
+                      state.user.url = _urlController.text;
+
+                      widget.pageController.animateToPage(5, duration: const Duration(milliseconds: 400),
+                          curve: Curves.easeInOut);
+                    }
                   },
                   elevation: 8.0,
                   textColor: Colors.white,

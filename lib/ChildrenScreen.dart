@@ -1,22 +1,21 @@
 import 'package:flutter/material.dart';
 import 'SpouseAndPartnerScreen.dart';
+import 'RegisterContainer.dart';
+import 'bloc/AuthBloc.dart';
+import 'models/User.dart';
+import 'MessagesScreen.dart';
 
 class ChildrenScreen extends StatefulWidget {
+
+  final PageController pageController;
+
+  ChildrenScreen({@required this.pageController});
 
   @override
   _ChildrenScreenState createState() => _ChildrenScreenState();
 
 }
 
-class Child{
-  String firstName;
-  String lastName;
-  String gender;
-  String age;
-  String dob;
-
-  Child({this.firstName, this.lastName, this.age, this.dob, this.gender});
-}
 
 class _ChildrenScreenState extends State<ChildrenScreen> {
 
@@ -25,7 +24,9 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
   TextEditingController _firstNameController = TextEditingController();
   TextEditingController _lastNameController = TextEditingController();
   TextEditingController _ageController = TextEditingController();
-  GlobalKey<FormState> _formKey4 = GlobalKey<FormState>();
+  TextEditingController _dobController = TextEditingController();
+
+  GlobalKey<FormState> _formKey7 = GlobalKey<FormState>();
 
   bool isChecked = true;
   String dropdownValues = 'Male';
@@ -62,11 +63,11 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
   void addChild(){
     this.setState((){
       children.add(Child(
-          firstName: _firstNameController.text,
-          lastName: _lastNameController.text,
+          firstname: _firstNameController.text,
+          lastname: _lastNameController.text,
           age: _ageController.text,
           gender: dropdownValues,
-          dob: "dob"
+          dob: _dobController.text
       ));
     });
     Navigator.of(context).pop();
@@ -87,7 +88,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
       ),
       body: SingleChildScrollView(
         child: Form(
-          key: _formKey4,
+          key: _formKey7,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -129,8 +130,6 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                 ),
               ),
 
-
-
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: Column(
@@ -170,14 +169,13 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                 ),
               ),
 
-
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: Column(
                   children: children.map((Child child){
                     return Row(
                       children: <Widget>[
-                        Expanded( child: Text(child.firstName+" "+child.lastName,
+                        Expanded( child: Text(child.firstname+" "+child.lastname,
                           style: TextStyle(fontSize: 15.0),
                         ), flex: 1,),
                         Expanded( child:Text(child.gender,
@@ -292,6 +290,19 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
 
                                           ),
                                         ),
+                                        TextFormField(
+                                          controller: _dobController,
+                                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+
+                                          decoration: InputDecoration(
+                                            labelText: 'DOB',
+                                            labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                                            //hintText: 'Enter your First Name',
+                                            //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                            isDense: true,
+
+                                          ),
+                                        ),
                                         Padding(
                                           padding: const EdgeInsets.all(8.0),
                                           child: RaisedButton(
@@ -362,8 +373,15 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
               Container(
                 margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                 child: RaisedButton(
-                  onPressed: () {
-
+                  onPressed: () async{
+                    if(_formKey7.currentState.validate()){
+                      final MyInheritedWidgetState state = MyInheritedWidget.of(context);
+                      state.user.children = children;
+                      await authBloc.register(state.user);
+                      if(authBloc.getToken() != null){
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => MessagesScreen()));
+                      }
+                    }
                   },
                   elevation: 8.0,
                   textColor: Colors.white,
