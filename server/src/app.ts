@@ -24,13 +24,16 @@ import BatchesController from "./controllers/batch";
 import CourseController from  "./controllers/course";
 import CreditController from "./controllers/credit";
 import EnrollmentController from "./controllers/enrollment";
-import EventController from "./controllers/event";
+// import EventController from "./controllers/event";
 import NotificationController from "./controllers/notification";
 import ReviewController from "./controllers/review";
 import CategorieController from "./controllers/categorie";
 import StudentContoller from "./controllers/student";
 import * as apiController from "./controllers/api";
 import * as contactController from "./controllers/contact";
+
+//CF controller
+import EventController from "./controllers/event";
 
 // API keys and Passport configuration
 import * as passportConfig from "./config/passport";

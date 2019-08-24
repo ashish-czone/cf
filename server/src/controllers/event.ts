@@ -13,19 +13,11 @@ export default class EventsController extends Crud<EventDocument>{
     }
     
     _create = (req: Request) : DeepPartial<EventDocument> => {
-        return {
-            title: req.body.title,
-            description: req.body.description,
-            media: req.body.media
-        }
+        return req.body
     }
 
     _update = (req: Request) : DeepPartial<EventDocument> => {
-        return {
-            title: req.body.title,
-            description: req.body.description,
-            media: req.body.media
-        }
+        return req.body
     }
 
 }

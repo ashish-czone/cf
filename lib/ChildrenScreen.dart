@@ -230,7 +230,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
 
                                             ),
                                           ),
-                                          TextFormField(
+                                        TextFormField(
                                             controller: _lastNameController,
                                             style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
 
@@ -333,7 +333,6 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                 )
                     : null,
               ),
-
 
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),

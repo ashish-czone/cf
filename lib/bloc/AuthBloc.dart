@@ -7,6 +7,7 @@ import 'package:cf/models/User.dart';
 import 'package:http/http.dart' as http;
 import 'package:cf/resources/ApiProvider.dart';
 import 'package:cf/models/User.dart';
+import 'package:cf/models/Event.dart';
 
 enum FutureState{
   pending, error, success
@@ -80,6 +81,12 @@ class AuthBloc{
       setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null));
       _futureStreamController.sink.add(FutureState.success);
     }
+  }
+
+  Future<Map> addEvent(Event event){
+
+    return ApiProvider.post("events", event.toJson());
+
   }
 
   void dispose(){

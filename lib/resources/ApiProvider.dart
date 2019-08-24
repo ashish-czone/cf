@@ -8,7 +8,7 @@ class ApiProvider{
 
   static Future<Map> post(String url, Map body) async{
     try{
-      var response = await http.post("http://172.16.0.4:3000/${url}", headers: {
+      var response = await http.post("http://172.16.0.6:3000/${url}", headers: {
         HttpHeaders.authorizationHeader: "Basic ${authBloc.getToken()}",
         HttpHeaders.contentTypeHeader: "application/json",
         HttpHeaders.acceptHeader: "application/json"
