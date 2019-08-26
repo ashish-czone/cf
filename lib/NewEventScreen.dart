@@ -410,7 +410,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
 
                                                     ),
                                                   ),
-                                                  flex: 2,
+                                                  flex: 1,
                                                 ),
                                                 Expanded(
                                                   child: TextFormField(

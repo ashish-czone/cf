@@ -44,6 +44,14 @@ class PublicInviteCondition{
 
   PublicInviteCondition({this.userType, this.range, this.ages});
 
+  PublicInviteCondition.fromJson(Map<String, dynamic> json)
+      :userType = enumFromString(UserType.values, json['userType']),
+        range = enumFromString(Range.values, json['range']),
+        ages = (json['ages'] as List).map((value){
+          return value.toString();
+        }).toList()
+  ;
+
   Map<String, dynamic> toJson() =>
       {
         "userType": enumToString(userType),
@@ -67,6 +75,25 @@ class Event{
 
   Event({this.name, this.date, this.organizer, this.host, this.location, this.isRecurring, this.recurringEvery});
 
+  Event.fromJson(Map<String, dynamic> json)
+      :name = json['name'],
+        organizer = json['organizer'],
+        host = json['host'],
+        location = json['locaion'],
+        isRecurring = json['isRecurring'],
+        recurringEvery = json['recurringEvery'],
+        publicInvitationConditions = (json['publicInvitationConditions'] as List).map((value){
+        return PublicInviteCondition.fromJson(value);
+        }).toList(),
+        neighborhoods = (json['neighborhoods'] as List).map((value){
+          return enumFromString(Neighborhood.values, value);
+        }).toList()
+  ;
+
+  static Event fromJsonResult(Map<String, dynamic> json){
+    return Event.fromJson(json);
+  }
+
   Map<String, dynamic> toJson() =>
       {
        "name": name,
@@ -79,7 +106,7 @@ class Event{
         "publicInvitationConditions": publicInvitationConditions.map((PublicInviteCondition condition){
           return condition.toJson();
         }).toList(),
-        "neighorhoods": neighborhoods.map((neighborhood){
+        "neighborhoods": neighborhoods.map((neighborhood){
           return enumToString(neighborhood);
         }).toList()
       };

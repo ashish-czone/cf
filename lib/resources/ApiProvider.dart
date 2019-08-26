@@ -3,6 +3,35 @@ import 'package:http/http.dart' as http;
 import 'package:cf/bloc/AuthBloc.dart';
 import 'package:cf/Config.dart';
 import 'dart:convert';
+import 'package:cf/models/Event.dart';
+
+
+class DataList<T> {
+  final bool success;
+
+  List<T> data;
+  T Function(Map<String, dynamic>) fromJson;
+
+  DataList({
+    this.success,
+    List<dynamic> data,
+    this.fromJson
+  }) {
+    castDataToList(data);
+  }
+
+  factory DataList.fromJson(Map<String, dynamic> json, T fromJson(Map<String, dynamic> o)) {
+    return DataList(
+      success: json['success'],
+      data: json['data'],
+      fromJson: fromJson,
+    );
+  }
+
+  void castDataToList(jsonData) {
+    this.data = List<T>.from(jsonData.map((x) => fromJson(x)));
+  }
+}
 
 class ApiProvider{
 
@@ -26,4 +55,21 @@ class ApiProvider{
       print(e);
     }
   }
+
+  static Future<DataList<Event>> get(String url) async{
+    try{
+      var response = await http.get("http://172.16.0.6:3000/${url}", headers: {"Accept": "application/json"});
+      if(response.statusCode == 200){
+        Map<String, dynamic> jsonData = json.decode(response.body);
+        return DataList<Event>.fromJson(jsonData, Event.fromJsonResult);
+      }else{
+        // Do something
+      }
+    }
+    on Exception catch(e){
+      print(e);
+    }
+    return null;
+  }
+
 }

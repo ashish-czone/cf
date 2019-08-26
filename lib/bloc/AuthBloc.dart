@@ -89,6 +89,12 @@ class AuthBloc{
 
   }
 
+  Future<DataList<Event>> getEvents(){
+
+    return ApiProvider.get("events");
+
+  }
+
   void dispose(){
     _streamController.close();
   }

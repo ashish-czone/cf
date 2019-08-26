@@ -10,6 +10,7 @@ export abstract class Crud<T extends mongoose.Document> {
     public _model:mongoose.Model<T>;
 
     protected _path:string;
+    
 
     public authController: AuthController;
 
@@ -38,7 +39,7 @@ export abstract class Crud<T extends mongoose.Document> {
         this.router.put("/"+this._path+"/:"+this.getParamName(), this.update);
       }
 
-     
+  
       index = async (req: Request, res: Response) => {
         const page = (req.query.page > 0 ? req.query.page : 1) - 1;
         // const _id = req.query.item;
@@ -59,12 +60,12 @@ export abstract class Crud<T extends mongoose.Document> {
             const sortDir = options.sortDir || -1;
 
             const coupons:Array<T> = await this._model.find(criteria)
-              .sort({ [sortBy]: sortDir })
+              .sort({ [sortBy]: sortDir })              
               .limit(limit)
               .skip(limit * page)
               .exec();
            
-            res.json(coupons);   
+            res.json({data: coupons});   
         } catch(err) {
             res.json(err)
         }

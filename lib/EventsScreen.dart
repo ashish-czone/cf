@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'components/MessageTile.dart';
 import 'ThemeColors.dart';
 import 'EventScreen.dart';
+import 'package:cf/bloc/AuthBloc.dart';
+import 'resources/ApiProvider.dart';
+import 'models/Event.dart';
 
 class EventsScreen extends StatefulWidget {
   EventsScreen({Key key}) : super(key: key);
@@ -12,7 +15,6 @@ class EventsScreen extends StatefulWidget {
 }
 
 class _EventsScreenState extends State<EventsScreen> {
-
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
@@ -25,147 +27,168 @@ class _EventsScreenState extends State<EventsScreen> {
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Text("UPCOMING", style: TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold
-                ),),
+                child: Text(
+                  "UPCOMING",
+                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Text("GOING", style: TextStyle(
-                    fontSize: 16.0,
-                    color: Colors.white
-                )),
+                child: Text("GOING",
+                    style: TextStyle(fontSize: 16.0, color: Colors.white)),
               ),
               Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Text("MAYBE", style: TextStyle(
-                    fontSize: 16.0,
-                    color: Colors.white
-                )),
+                child: Text("MAYBE",
+                    style: TextStyle(fontSize: 16.0, color: Colors.white)),
               ),
               Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Text("NO", style: TextStyle(
-                    fontSize: 16.0,
-                    color: Colors.white
-                )),
+                child: Text("NO",
+                    style: TextStyle(fontSize: 16.0, color: Colors.white)),
               )
             ],
           ),
         ),
-        Expanded(child: ListView.builder(
-            itemCount: 5,
-            itemBuilder: (BuildContext context, int index){
-              return EventTile();
-            })
-        ),
+        Expanded(child: FutureBuilder<DataList<Event>>(
+            future: authBloc.getEvents(),
+            builder: (BuildContext context,
+                AsyncSnapshot<DataList<Event>> snapshot) {
+              switch (snapshot.connectionState) {
+                case ConnectionState.none:
+                  return new Text('Input a URL to start');
+                case ConnectionState.waiting:
+                  return new Center(child: new CircularProgressIndicator());
+                case ConnectionState.active:
+                  return new Text('');
+                case ConnectionState.done:
+                  if (snapshot.hasError) {
+                    return new Text(
+                      '${snapshot.error}',
+                      style: TextStyle(color: Colors.red),
+                    );
+                  } else {
+                    return ListView.builder(
+                        itemCount: snapshot.data.data.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return EventTile(
+                              snapshot.data.data[index]
+
+                          );
+                        });
+                  }
+
+              }
+              return Container();
+            })),
 
       ],
     );
   }
 }
 
-class EventTile extends StatefulWidget{
+class EventTile extends StatefulWidget {
 
+  final Event event;
+  EventTile(this.event);
 
   @override
   _EventTileState createState() => _EventTileState();
 }
 
 class _EventTileState extends State<EventTile> {
-
   String dropdownValue = 'One';
-
 
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
     return GestureDetector(
-      onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context) => EventScreen()));
-      },
-      child: Padding(
-        padding: EdgeInsets.all(15.0),
-        child: Column(
-          children: <Widget>[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.only(right: 10.0),
-                  child: Column(
+        onTap: () {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context) => EventScreen()));
+        },
+        child: Padding(
+          padding: EdgeInsets.all(15.0),
+          child: Column(
+            children: <Widget>[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Padding(
+                    padding: EdgeInsets.only(right: 10.0),
+                    child: Column(
+                      children: <Widget>[
+                        Padding(
+                          padding: EdgeInsets.only(top: 5.0, bottom: 10.0),
+                          child: Text("Today", style: TextStyle(
+                            fontSize: 24.0,
+                            fontWeight: FontWeight.w600,
+                          ),),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: Text("3:00 pm", style: TextStyle(fontWeight: FontWeight.bold),),
+                        ),
+                        Text("8/5")
+                      ],
+                    ),
+                  ),
+                  Expanded(child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Padding(
-                        padding: EdgeInsets.only(top: 5.0, bottom: 10.0),
-                        child: Text("Today", style: TextStyle(
-                          fontSize: 24.0,
-                          fontWeight: FontWeight.w600,
+                        padding: const EdgeInsets.only(bottom: 6.0),
+                        child: Text("Play Time - Monday afternoons", style: TextStyle(
+                            fontSize: 17.0
                         ),),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Text("3:00 pm", style: TextStyle(fontWeight: FontWeight.bold),),
-                      ),
-                      Text("8/5")
-                    ],
-                  ),
-                ),
-                Expanded(child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6.0),
-                      child: Text("Play Time - Monday afternoons", style: TextStyle(
-                          fontSize: 17.0
-                      ),),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(child: Text("Paula Pound (org)")),
-                          Text("723 S Vine St")
-                        ],
-                      ),
-                    ),
-                    Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
-                    Row(
-                      children: <Widget>[
-                        Expanded(child: Text("Recurring")),
-                        Row(
+                        padding: const EdgeInsets.only(bottom: 4.0),
+                        child: Row(
                           children: <Widget>[
-                            Text("RSVP:"),
-                            DropdownButtonHideUnderline(child: DropdownButton<String>(
-
-                              value: dropdownValue,
-                              onChanged: (String newValue) {
-                                setState(() {
-                                  dropdownValue = newValue;
-                                });
-                              },
-                              items: <String>['One', 'Two', 'Free', 'Four']
-                                  .map<DropdownMenuItem<String>>((String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
-                                );
-                              })
-                                  .toList(),
-                            ),)
-
+                            Expanded(child: Text(widget.event.organizer)),
+                            Text("723 S Vine St")
                           ],
-                        )
-                      ],
-                    )
-                  ],
-                ))
-              ],
-            ),
-            Divider(height: 6,)
-          ],
-        ),
-      ),
-    );
+                        ),
+                      ),
+                      Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
+                      Row(
+                        children: <Widget>[
+                          Expanded(child: Text("Recurring")),
+                          Row(
+                            children: <Widget>[
+                              Text("RSVP:"),
+                              DropdownButtonHideUnderline(child: DropdownButton<String>(
+
+                                value: dropdownValue,
+                                onChanged: (String newValue) {
+                                  setState(() {
+                                    dropdownValue = newValue;
+                                  });
+                                },
+                                items: <String>['One', 'Two', 'Free', 'Four']
+                                    .map<DropdownMenuItem<String>>((String value) {
+                                  return DropdownMenuItem<String>(
+                                    value: value,
+                                    child: Text(value),
+                                  );
+                                })
+                                    .toList(),
+                              ),)
+
+                            ],
+                          )
+                        ],
+                      )
+                    ],
+                  ))
+                ],
+              ),
+              Divider(height: 6,)
+            ],
+          ),
+        ));
   }
 }
+
+
