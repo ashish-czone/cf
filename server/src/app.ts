@@ -157,7 +157,7 @@ app.post('/upload',function(req,res){
             return res.send({"msg": "Error uploading file."});
         }
         var response = {
-            url: 'http://localhost:3000/images/'+req.file.filename
+            //url: 'http://localhost:3000/images/'+req.file.filename
         }
         res.send({"file": response});
     });

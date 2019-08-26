@@ -147,11 +147,16 @@ class _EventTileState extends State<EventTile> {
                         child: Row(
                           children: <Widget>[
                             Expanded(child: Text(widget.event.organizer)),
-                            Text("723 S Vine St")
+                            Text(widget.event.recurringEvery)
                           ],
                         ),
                       ),
-                      Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
+//                      Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
+                      Row(
+                        children: widget.event.publicInvitationConditions.map((PublicInviteCondition v){
+                          return Text(enumToString(v.userType), textAlign: TextAlign.left,);
+                        }).toList(),
+                      ),
                       Row(
                         children: <Widget>[
                           Expanded(child: Text("Recurring")),
