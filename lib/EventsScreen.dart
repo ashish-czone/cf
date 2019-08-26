@@ -147,7 +147,7 @@ class _EventTileState extends State<EventTile> {
                         child: Row(
                           children: <Widget>[
                             Expanded(child: Text(widget.event.organizer)),
-                            Text(widget.event.recurringEvery)
+                            Text(widget.event.location)
                           ],
                         ),
                       ),
