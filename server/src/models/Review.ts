@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 
 export type ReviewDocument = mongoose.Document & {
-    rating: Number,
-    comment: String,
-    date: Date
+    rating: number;
+    comment: string;
+    date: Date;
 };
 
 const ReviewSchema = new mongoose.Schema({

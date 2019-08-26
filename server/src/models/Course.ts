@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 
 export type CourseDocument = mongoose.Document & {
-    url: String,
-    uploadDate: Date
+    url: string;
+    uploadDate: Date;
 };
 
 const CourseSchema = new mongoose.Schema({

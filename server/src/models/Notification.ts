@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 
 export type NotificationDocument = mongoose.Document & {
-    title: String,
-    description: String,
-    date: Date,
-    media: []
+    title: string;
+    description: string;
+    date: Date;
+    media: [];
 };
 
 const NotificationSchema = new mongoose.Schema({

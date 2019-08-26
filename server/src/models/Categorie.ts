@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 
 export type CategorieDocument = mongoose.Document & {
-    title: String,
-    media: []
+    title: string;
+    media: [];
 };
 
 const CategorieSchema = new mongoose.Schema({

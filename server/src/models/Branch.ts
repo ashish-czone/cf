@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 export type BranchDocument = mongoose.Document & {
-    location: String,
+    location: string;
 };
 
 

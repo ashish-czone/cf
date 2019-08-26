@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 
 export type CreditDocument = mongoose.Document & {
-    student: String,
-    date: Date,
-    amount: Number,
-    txnType: String
+    student: string;
+    date: Date;
+    amount: number;
+    txnType: string;
 };
 
 const CreditSchema = new mongoose.Schema({

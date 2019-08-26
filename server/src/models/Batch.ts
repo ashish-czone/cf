@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 
 export type BatchDocument = mongoose.Document & {
-    startDate: Date,
-    days: String,
-    price: Number,
-    coures: String
+    startDate: Date;
+    days: string;
+    price: number;
+    coures: string;
 };
 
 const BatchSchema = new mongoose.Schema({

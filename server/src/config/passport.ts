@@ -151,16 +151,16 @@ export const isAuthorized = (req: Request, res: Response, next: NextFunction) =>
 
 passport.use(new JwtStrategy(
     {
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      secretOrKey: JWT_SECRET
+        jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+        secretOrKey: JWT_SECRET
     }, function (jwtToken, done) {
-      User.findOne({ username: jwtToken.username }, function (err, user) {
-        if (err) { return done(err, false); }
-        if (user) {
-          return done(undefined, user , jwtToken);
-        } else {
-          return done(undefined, false);
-        }
-      });
+        User.findOne({ username: jwtToken.username }, function (err, user) {
+            if (err) { return done(err, false); }
+            if (user) {
+                return done(undefined, user , jwtToken);
+            } else {
+                return done(undefined, false);
+            }
+        });
     }));
   

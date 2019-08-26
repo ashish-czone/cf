@@ -3,8 +3,8 @@ import bcrypt from "bcrypt-nodejs";
 import crypto from "crypto";
 
 export type StudentDocument = mongoose.Document & {
-    name: String,
-    email: String,
+    name: string;
+    email: string;
     password: string;
 };
 

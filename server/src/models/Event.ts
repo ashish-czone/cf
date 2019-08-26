@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 
 export type EventDocument = mongoose.Document & {
-    title: String,
-    description: String,
-    media: []
+    title: string;
+    description: string;
+    media: [];
 };
 
 const EventSchema = new mongoose.Schema({

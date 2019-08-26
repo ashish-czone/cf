@@ -1,11 +1,11 @@
 import mongoose from "mongoose";
 
 export type CouponDocument = mongoose.Document & {
-    amount: Number,
-    validUntil: Date,
-    select: String,
-    dateRange: [],
-    file: String
+    amount: number;
+    validUntil: Date;
+    select: string;
+    dateRange: [];
+    file: string;
 };
 
 const CouponSchema = new mongoose.Schema({

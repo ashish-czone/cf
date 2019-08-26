@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 
 export type EnrollmentDocument = mongoose.Document & {
-    student: String,
-    batch: String,
-    payment: Number,
+    student: string;
+    batch: string;
+    payment: number;
 };
 
 const EnrollmentSchema = new mongoose.Schema({

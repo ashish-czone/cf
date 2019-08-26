@@ -39,19 +39,19 @@ import EventController from "./controllers/event";
 import * as passportConfig from "./config/passport";
 import { Enrollment } from "./models/Enrollment";
 import CfController from "./controllers/cfController";
-const multer  = require('multer')
-const cors = require('cors');
+const multer  = require("multer");
+const cors = require("cors");
 
 // Create Express server
 const app = express();
 
 app.use(
     cors({
-      origin: ['http://localhost', 'http://localhost:3000', 'http://localhost:3001'],
-      optionsSuccessStatus: 200, // some legacy browsers (IE11, various SmartTVs) choke on 204
-      credentials: true
+        origin: ["http://localhost", "http://localhost:3000", "http://localhost:3001"],
+        optionsSuccessStatus: 200, // some legacy browsers (IE11, various SmartTVs) choke on 204
+        credentials: true
     })
-  );
+);
 
 // Connect to MongoDB
 const mongoUrl = MONGODB_URI;
@@ -140,25 +140,25 @@ app.post("/reset/:token", userController.postReset);
 
 //fileupload
 var storage =   multer.diskStorage({
-    destination: function (req:any, file:any, callback:any) {
-      callback(null, 'src/public/images');
+    destination: function (req: any, file: any, callback: any) {
+        callback(null, "src/public/images");
     },
-    filename: function (req:any, file:any, callback:any) {
-      let extension = file.originalname.split('.').pop();
-      callback(null, file.fieldname + '-' + Date.now()+'.'+extension);
+    filename: function (req: any, file: any, callback: any) {
+        let extension = file.originalname.split(".").pop();
+        callback(null, file.fieldname + "-" + Date.now()+"."+extension);
     }
-  });
+});
 
-var upload = multer({ storage : storage}).single('image');
+var upload = multer({ storage : storage}).single("image");
 
-app.post('/upload',function(req,res){
-    upload(req,res,function(err:any) {
+app.post("/upload",function(req,res){
+    upload(req,res,function(err: any) {
         if(err) {
             return res.send({"msg": "Error uploading file."});
         }
         var response = {
             //url: 'http://localhost:3000/images/'+req.file.filename
-        }
+        };
         res.send({"file": response});
     });
 });
