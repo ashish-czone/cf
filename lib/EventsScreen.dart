@@ -68,14 +68,19 @@ class _EventsScreenState extends State<EventsScreen> {
                       style: TextStyle(color: Colors.red),
                     );
                   } else {
-                    return ListView.builder(
-                        itemCount: snapshot.data.data.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return EventTile(
-                              snapshot.data.data[index]
+                    if(snapshot.hasData){
+                      return ListView.builder(
+                          itemCount: snapshot.data.data.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            return EventTile(
+                                snapshot.data.data[index]
 
-                          );
-                        });
+                            );
+                          });
+                    }else{
+                      return Text("No Events found!");
+                    }
+
                   }
 
               }
@@ -97,7 +102,7 @@ class EventTile extends StatefulWidget {
 }
 
 class _EventTileState extends State<EventTile> {
-  String dropdownValue = 'One';
+  String dropdownValue = 'Going';
 
   @override
   Widget build(BuildContext context) {
@@ -147,14 +152,28 @@ class _EventTileState extends State<EventTile> {
                         child: Row(
                           children: <Widget>[
                             Expanded(child: Text(widget.event.organizer)),
-                            Text(widget.event.location)
+                            Padding(
+                              padding: const EdgeInsets.only(right:8.0),
+                              child: Text(widget.event.location),
+                            )
                           ],
                         ),
                       ),
 //                      Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
                       Row(
                         children: widget.event.publicInvitationConditions.map((PublicInviteCondition v){
-                          return Text(enumToString(v.userType), textAlign: TextAlign.left,);
+                        var age = "";
+                        if(v.range ==  Range.Between) {
+                          age = '${v.ages[0]} - ${v.ages[1]}';
+
+                        }else if(v.range == Range.Over){
+                          age = "Over ${v.ages[0]}";
+                        }else if(v.range == Range.Under){
+                          age = "Under ${v.ages[0]}";
+                        }
+
+                        return Text('${enumToString(v.userType)} ($age)'
+                              , textAlign: TextAlign.left,);
                         }).toList(),
                       ),
                       Row(
@@ -171,7 +190,7 @@ class _EventTileState extends State<EventTile> {
                                     dropdownValue = newValue;
                                   });
                                 },
-                                items: <String>['One', 'Two', 'Free', 'Four']
+                                items: <String>['Going', 'Maybe', 'No']
                                     .map<DropdownMenuItem<String>>((String value) {
                                   return DropdownMenuItem<String>(
                                     value: value,

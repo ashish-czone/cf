@@ -4,7 +4,13 @@ import 'RegisterContainer.dart';
 import 'bloc/AuthBloc.dart';
 import 'models/User.dart';
 import 'MessagesScreen.dart';
+import 'TabControllerWidget.dart';
 
+enum Status {
+  PENDING,
+  SUCCESS,
+  ERROR
+}
 class ChildrenScreen extends StatefulWidget {
 
   final PageController pageController;
@@ -19,6 +25,8 @@ class ChildrenScreen extends StatefulWidget {
 
 class _ChildrenScreenState extends State<ChildrenScreen> {
 
+  Status status;
+
   List<Child> children = List();
 
   TextEditingController _firstNameController = TextEditingController();
@@ -30,6 +38,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
 
   bool isChecked = true;
   String dropdownValues = 'Male';
+
 
   bool isAddNew = true;
   final _formKey = GlobalKey<FormState>();
@@ -373,13 +382,23 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                 margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                 child: RaisedButton(
                   onPressed: () async{
+
+
                     if(_formKey7.currentState.validate()){
                       final MyInheritedWidgetState state = MyInheritedWidget.of(context);
                       state.user.children = children;
-                      await authBloc.register(state.user);
-                      if(authBloc.getToken() != null){
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => MessagesScreen()));
+                      this.setState((){
+                        status = Status.PENDING;
+                      });
+                      Map<String, dynamic> response = await authBloc.register(state.user);
+                      if(response['error'] != null){
+                        setState(() {
+                          status = Status.ERROR;
+                        });
+                      }else{
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => TabControllerWidget()));
                       }
+
                     }
                   },
                   elevation: 8.0,
@@ -404,12 +423,23 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                       borderRadius: BorderRadius.circular(25.0),
                     ),
                     child: Center(
-                      child: Text("Finish",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                        ),
-                      ),
+                      child: status == Status.PENDING?
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8.0),
+                            child: Text("Finish"),
+                          ),
+                          SizedBox(
+                            child: CircularProgressIndicator(
+//                              backgroundColor: Colors.white,
+                            ),
+                            height: 20.0,
+                            width: 20.0,
+                          ),
+                        ],
+                      ): Text("Finish"),
                     ),
                   ),
                 ),

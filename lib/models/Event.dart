@@ -79,7 +79,7 @@ class Event{
       :name = json['name'],
         organizer = json['organizer'],
         host = json['host'],
-        location = json['locaion'],
+        location = json['location'],
         isRecurring = json['isRecurring'],
         recurringEvery = json['recurringEvery'],
         publicInvitationConditions = (json['publicInvitationConditions'] as List).map((value){

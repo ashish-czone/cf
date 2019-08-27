@@ -54,33 +54,28 @@ class AuthBloc{
   }
 
 
-  void login(String username, String password) async{
+  Future<Map<String, dynamic>> login(String username, String password) async{
      var jsonData = {
        "email": username,
        "password" : password
      };
-    _futureStreamController.sink.add(null);
     final response = await ApiProvider.post("login", jsonData);
-    if(response["error"] != null){
-      _futureStreamController.addError(response["error"]);
-    }else{
+    if(response["user"] == null){
       user = User.fromJson(response["user"]);
       setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null));
-      _futureStreamController.sink.add(FutureState.success);
     }
+    return response;
   }
 
-  void register(User user) async{
+  Future<Map<String, dynamic>> register(User user) async{
 
-    _futureStreamController.sink.add(null);
     final response = await ApiProvider.post("signup", user.toJson());
-    if(response["error"] != null){
-      _futureStreamController.addError(response["error"]);
-    }else{
+    if(response["user"] != null){
       user = User.fromJson(response["user"]);
       setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null));
-      _futureStreamController.sink.add(FutureState.success);
+
     }
+    return response;
   }
 
   Future<Map> addEvent(Event event){

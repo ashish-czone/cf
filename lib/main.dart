@@ -75,22 +75,11 @@ class _MyHomePageState extends State<MyHomePage> {
           },
         ),
       ),
-      body: StreamBuilder(
-        stream: authBloc.stream,
-          builder: (context, snapshot){
-            if(snapshot.connectionState == ConnectionState.waiting){
-              Center(
-                child: CircularProgressIndicator(),
-              );
-            }
-            if(snapshot.hasData){
-              return TabControllerWidget();
-            }else{
-              return LoginScreen();
-            }
+      body: authBloc.getToken() != null?
+              LoginScreen()
+            :TabControllerWidget()
 
-          }
-      )// This trailing comma makes auto-formatting nicer for build methods.
+      // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }

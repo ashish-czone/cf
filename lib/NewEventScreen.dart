@@ -115,7 +115,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
         title: Text("Setup a New Event"),
       ),
       body: SingleChildScrollView(
-        child: status == Status.SUCCESS ? Text('sucess') : Form(
+        child: status == Status.SUCCESS ? Text('Successful Add Event') : Form(
           key: _formKey2,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
@@ -464,6 +464,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
                                             Padding(
                                               padding: const EdgeInsets.all(8.0),
                                               child: RaisedButton(
+
                                                 child: Text("Submit"),
                                                 onPressed: () {
                                                   if (_formKey.currentState.validate()) {
@@ -578,8 +579,24 @@ class _NewEventScreenState extends State<NewEventScreen> {
                 Container(
                     child: Center(
                       child: RaisedButton(
-                          child: Text("Submit"),
-                          onPressed: () async{
+                          child: status == Status.PENDING?
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8.0),
+                                child: Text("Submit"),
+                              ),
+                              SizedBox(
+                                child: CircularProgressIndicator(
+                                  backgroundColor: Colors.white,
+                                ),
+                                height: 20.0,
+                                width: 20.0,
+                              ),
+                            ],
+                          ): Text("Submit"),
+                          onPressed:  status == Status.PENDING? null: () async{
 //                      print(jsonEncode(event));
                             if(_formKey2.currentState.validate()){
                               event.name = _nameController.text;
@@ -594,6 +611,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
                               this.setState((){
                                 status = Status.PENDING;
                               });
+
                               Map response = await authBloc.addEvent(event);
                               if(response["error"] != null){
                                 this.setState((){

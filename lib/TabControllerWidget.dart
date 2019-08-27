@@ -36,7 +36,9 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
+      appBar: AppBar(
+        title: Text("Messages"),
+      ),
       body: Center(
         child: _widgetOptions.elementAt(_selectedIndex),
       ),
