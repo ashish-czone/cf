@@ -10,9 +10,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
 import 'package:date_format/date_format.dart';
 import 'package:intl/intl.dart';
+import 'models/Event.dart';
 
 class EventMessagesScreen extends StatefulWidget {
-  EventMessagesScreen({Key key}) : super(key: key);
+  final Event event;
+  EventMessagesScreen({this.event, Key key}) : super(key: key);
 
   @override
   _EventMessagesScreenState createState() => _EventMessagesScreenState();

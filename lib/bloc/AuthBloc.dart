@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:cf/resources/ApiProvider.dart';
 import 'package:cf/models/User.dart';
 import 'package:cf/models/Event.dart';
+import 'package:cf/models/Participant.dart';
 
 enum FutureState{
   pending, error, success
@@ -87,6 +88,12 @@ class AuthBloc{
   Future<DataList<Event>> getEvents(){
 
     return ApiProvider.get("events");
+
+  }
+
+  Future<DataList<Participant>> getParticipants(String eventId){
+
+    return ApiProvider.getParticipant("participants/event?eventId="+eventId);
 
   }
 

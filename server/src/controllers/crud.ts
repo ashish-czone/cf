@@ -74,7 +74,7 @@ export abstract class Crud<T extends mongoose.Document> {
     
     abstract _create(req: Request): mongoose.DeepPartial<T>;
     abstract _update(req: Request): mongoose.DeepPartial<T>;
-
+    
     create = async (req: Request, res: Response) => {
         const coupon = new this._model(req.body);
         try{

@@ -34,6 +34,7 @@ import * as contactController from "./controllers/contact";
 
 //CF controller
 import EventController from "./controllers/event";
+import ParticipantController from './controllers/participant';
 
 // API keys and Passport configuration
 import * as passportConfig from "./config/passport";
@@ -157,7 +158,7 @@ app.post("/upload",function(req,res){
             return res.send({"msg": "Error uploading file."});
         }
         var response = {
-            //url: 'http://localhost:3000/images/'+req.file.filename
+            // url: 'http://localhost:3000/images/'+req.file.filename
         };
         res.send({"file": response});
     });
@@ -166,6 +167,15 @@ app.post("/upload",function(req,res){
 //user
 // const usersController = new UsersController(app);
 // app.use(usersController.router);
+
+//Event
+const eventsController = new EventController(app);
+app.use(eventsController.router);
+
+//
+const participantsController = new ParticipantController(app);
+app.use(participantsController.router);
+
 
 const cfController = new CfController(app);
 app.use(cfController.router);
@@ -193,10 +203,6 @@ app.use(creditsController.router);
 //Enrollment
 const enrollmentsController = new EnrollmentController(app);
 app.use(enrollmentsController.router);
-
-//Event
-const eventsController = new EventController(app);
-app.use(eventsController.router);
 
 //Notification
 const notificationsController = new NotificationController(app);

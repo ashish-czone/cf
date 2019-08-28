@@ -62,6 +62,7 @@ class PublicInviteCondition{
 
 class Event{
 
+  String id;
   String name;
   DateTime date;
   String organizer;
@@ -76,7 +77,8 @@ class Event{
   Event({this.name, this.date, this.organizer, this.host, this.location, this.isRecurring, this.recurringEvery});
 
   Event.fromJson(Map<String, dynamic> json)
-      :name = json['name'],
+      :id = json['_id'],
+        name = json['name'],
         organizer = json['organizer'],
         host = json['host'],
         location = json['location'],

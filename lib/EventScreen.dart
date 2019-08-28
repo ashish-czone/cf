@@ -3,9 +3,13 @@ import 'package:flutter/material.dart';
 import 'EventParticipantsScreen.dart';
 import 'EventMessagesScreen.dart';
 import 'EventDetailScreen.dart';
+import 'models/Event.dart';
 
 class EventScreen extends StatefulWidget {
-  EventScreen({Key key}) : super(key: key);
+
+  final Event event;
+
+  EventScreen({this.event});
 
   @override
   _EventScreenState createState() => _EventScreenState();
@@ -40,9 +44,9 @@ class _EventScreenState extends State<EventScreen> with TickerProviderStateMixin
       body: TabBarView(
           controller: _tabController,
           children: [
-            EventMessagesScreen(),
-            EventDetailScreen(),
-            EventParticipantsScreen()
+            EventMessagesScreen(event: widget.event,),
+            EventDetailScreen(event: widget.event),
+            EventParticipantsScreen(event: widget.event)
 
           ]),
 

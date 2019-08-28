@@ -110,7 +110,8 @@ class _EventTileState extends State<EventTile> {
     return GestureDetector(
         onTap: () {
           Navigator.push(
-              context, MaterialPageRoute(builder: (context) => EventScreen()));
+              context, MaterialPageRoute(builder: (context) => EventScreen(event: widget.event,))
+          );
         },
         child: Padding(
           padding: EdgeInsets.all(15.0),
