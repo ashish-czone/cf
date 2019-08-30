@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
+import 'package:cf/models/User.dart';
 
 class Participant {
 
-  String name;
-  String rsvp;
 
-  Participant({this.name, this.rsvp});
+  String rsvp;
+  User user;
+
+  Participant({this.user, this.rsvp});
 
   Participant.fromJson(Map<String, dynamic> json)
-      :name = json['name'],
-        rsvp = json['rsvp']
+      :rsvp = json['rsvp'],
+      user = User.fromJson(json['userId'])
   ;
 
   static Participant fromJsonResult(Map<String, dynamic> json) {
@@ -20,7 +22,7 @@ class Participant {
 
   Map<String, dynamic> toJson() =>
       {
-        "name": name,
-        "rsvp": rsvp
+        "rsvp": rsvp,
+        "userId": user
       };
 }

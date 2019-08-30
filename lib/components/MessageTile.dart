@@ -1,8 +1,13 @@
 import 'package:cf/ThemeColors.dart';
 import 'package:flutter/material.dart';
 import 'package:cf/EventScreen.dart';
+import 'package:cf/models/Survey.dart';
 
 class MessageTile extends StatelessWidget{
+
+  final Survey survey;
+
+  MessageTile(this.survey);
 
   @override
   Widget build(BuildContext context) {
@@ -32,24 +37,24 @@ class MessageTile extends StatelessWidget{
                       padding: const EdgeInsets.only(bottom: 8.0),
                       child: Row(
                         children: <Widget>[
-                          Text('SYSTEM'),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 8.0),
-                            child: Text('1 day', style: TextStyle(
-                              fontSize: 12.0
-                            ),),
-                          )
+                          Text(survey.answer),
+//                          Padding(
+//                            padding: const EdgeInsets.only(left: 8.0),
+//                            child: Text('1 day', style: TextStyle(
+//                              fontSize: 12.0
+//                            ),),
+//                          )
                         ],
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4.0),
-                      child: Text('Survey – Are you interested in participating In a book discussion group?', style: TextStyle(
-                          color: Colors.blueGrey[500],
-                          fontStyle: FontStyle.italic
-                      ),),
-                    ),
-                    Text('Would you like to join in some Kids Play Time gatherings?')
+//                    Padding(
+//                      padding: const EdgeInsets.only(bottom: 4.0),
+//                      child: Text('Survey – Are you interested in participating In a book discussion group?', style: TextStyle(
+//                          color: Colors.blueGrey[500],
+//                          fontStyle: FontStyle.italic
+//                      ),),
+//                    ),
+//                    Text('Would you like to join in some Kids Play Time gatherings?')
                   ],
                 )
             ),

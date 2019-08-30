@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'models/Event.dart';
 import 'dart:convert';
-import 'bloc/AuthBloc.dart';
+import 'package:cf/bloc/EventBloc.dart';
 
 enum Status{
   PENDING,
@@ -612,7 +612,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
                                 status = Status.PENDING;
                               });
 
-                              Map response = await authBloc.addEvent(event);
+                              Map response = await eventBloc.addEvent(event);
                               if(response["error"] != null){
                                 this.setState((){
                                   status = Status.ERROR;

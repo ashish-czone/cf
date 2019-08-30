@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
+import 'models/Participant.dart';
+import 'package:cf/models/User.dart';
 
 class ProfileScreen extends StatefulWidget{
+  final Participant participant;
+  ProfileScreen({this.participant});
 
   @override
   _ProfileScreenState createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+
+
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
@@ -31,7 +37,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(child: Text("First Name:")),
-                Expanded(child: Text("Anna"))
+                Expanded(child: Text(widget.participant.user.username))
               ],
             ),
           ),
@@ -40,7 +46,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(child: Text("Last Name:")),
-                Expanded(child: Text("Abrams"))
+                Expanded(child: Text(widget.participant.user.lastname))
               ],
             ),
           ),
@@ -49,7 +55,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(child: Text("Address:")),
-                Expanded(child: Text("577 S.High St"))
+                Expanded(child: Text(widget.participant.user.address))
               ],
             ),
           ),
@@ -67,7 +73,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(child: Text("Birthdate:")),
-                Expanded(child: Text("11/12/1980"))
+                Expanded(child: Text(widget.participant.user.dob))
               ],
             ),
           ),
@@ -76,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(child: Text("Gender:")),
-                Expanded(child: Text("Female"))
+                Expanded(child: Text(widget.participant.user.gender))
               ],
             ),
           ),
@@ -106,28 +112,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 10.0),
-            child: Row(
-              children: <Widget>[
-                Expanded(child: Text("Albert Abrams:")),
-                Expanded(child: Text("1/1/2010")),
-                Expanded(child: Text("9yrs")),
-                Expanded(child: Text("Boy")),
 
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left:10.0),
-            child: Row(
-              children: <Widget>[
-                Expanded(child: Text("AmberAbrams:")),
-                Expanded(child: Text("1/1/2012")),
-                Expanded(child: Text("7yrs")),
-                Expanded(child: Text("Girl")),
-
-              ],
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 20.0),
+            child: Column(
+              children: widget.participant.user.children.map((Child child){
+                return Row(
+                  children: <Widget>[
+                    Expanded( child: Text(child.firstname+" "+child.lastname,
+                      style: TextStyle(fontSize: 15.0),
+                    ), flex: 1,),
+                    Expanded( child:Text(child.gender,
+                      style: TextStyle(fontSize: 15.0),
+                    ), flex: 1,),
+                    Expanded( child:Text(child.age,
+                      style: TextStyle(fontSize: 15.0),
+                    ), flex: 1,),
+                    Expanded( child:Text(child.dob,
+                      style: TextStyle(fontSize: 15.0),
+                    ), flex: 1,),
+                  ],
+                );
+              }).toList(),
             ),
           ),
 

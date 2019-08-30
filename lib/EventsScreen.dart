@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'components/MessageTile.dart';
 import 'ThemeColors.dart';
 import 'EventScreen.dart';
-import 'package:cf/bloc/AuthBloc.dart';
+import 'package:cf/bloc/EventBloc.dart';
 import 'resources/ApiProvider.dart';
 import 'models/Event.dart';
+import 'package:cf/models/User.dart';
+import 'package:cf/models/Participant.dart';
 
 class EventsScreen extends StatefulWidget {
   EventsScreen({Key key}) : super(key: key);
@@ -15,6 +17,7 @@ class EventsScreen extends StatefulWidget {
 }
 
 class _EventsScreenState extends State<EventsScreen> {
+
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
@@ -51,7 +54,7 @@ class _EventsScreenState extends State<EventsScreen> {
           ),
         ),
         Expanded(child: FutureBuilder<DataList<Event>>(
-            future: authBloc.getEvents(),
+            future: eventBloc.getEvents(),
             builder: (BuildContext context,
                 AsyncSnapshot<DataList<Event>> snapshot) {
               switch (snapshot.connectionState) {
@@ -73,8 +76,7 @@ class _EventsScreenState extends State<EventsScreen> {
                           itemCount: snapshot.data.data.length,
                           itemBuilder: (BuildContext context, int index) {
                             return EventTile(
-                                snapshot.data.data[index]
-
+                                event: snapshot.data.data[index],
                             );
                           });
                     }else{
@@ -95,13 +97,15 @@ class _EventsScreenState extends State<EventsScreen> {
 class EventTile extends StatefulWidget {
 
   final Event event;
-  EventTile(this.event);
+  final Participant participant;
+  EventTile({this.event, this.participant});
 
   @override
   _EventTileState createState() => _EventTileState();
 }
 
 class _EventTileState extends State<EventTile> {
+
   String dropdownValue = 'Going';
 
   @override
@@ -190,6 +194,7 @@ class _EventTileState extends State<EventTile> {
                                   setState(() {
                                     dropdownValue = newValue;
                                   });
+                                  eventBloc.updateRSVP(widget.event.id, dropdownValue);
                                 },
                                 items: <String>['Going', 'Maybe', 'No']
                                     .map<DropdownMenuItem<String>>((String value) {
@@ -197,8 +202,8 @@ class _EventTileState extends State<EventTile> {
                                     value: value,
                                     child: Text(value),
                                   );
-                                })
-                                    .toList(),
+                                }).toList(),
+
                               ),)
 
                             ],

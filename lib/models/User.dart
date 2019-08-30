@@ -27,6 +27,7 @@ class Child{
 }
 
 class User {
+  String id;
   String username;
   String lastname;
   String spouseFirstName;
@@ -53,7 +54,8 @@ class User {
     this.phone, this.password, this.address, this.approximateAddress, this.state, this.city, this.zip, this.neighborhood, this.gender, this.dob, this.age, this.url});
 
   User.fromJson(Map<String, dynamic> json)
-      : username = json['username'],
+      : id = json['_id'],
+        username = json['username'],
         lastname = json['lastname'],
         children = (json['children'] as List).map((value){
           return Child.fromJson(value);

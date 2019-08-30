@@ -6,8 +6,9 @@ import 'ProfileScreen.dart';
 import 'components/EventBlock.dart';
 import 'models/Event.dart';
 import 'models/Participant.dart';
-import 'package:cf/bloc/AuthBloc.dart';
+import 'package:cf/bloc/EventBloc.dart';
 import 'resources/ApiProvider.dart';
+import 'package:cf/models/User.dart';
 
 class EventParticipantsScreen extends StatefulWidget {
   final Event event;
@@ -30,7 +31,7 @@ class _EventParticipantsScreenState extends State<EventParticipantsScreen> {
         EventBlock(event: widget.event),
 
         Expanded(child: FutureBuilder<DataList<Participant>>(
-            future: authBloc.getParticipants(widget.event.id),
+            future: eventBloc.getParticipants(widget.event.id),
             builder: (BuildContext context,
                 AsyncSnapshot<DataList<Participant>> snapshot) {
               switch (snapshot.connectionState) {
@@ -52,16 +53,13 @@ class _EventParticipantsScreenState extends State<EventParticipantsScreen> {
                           itemCount: snapshot.data.data.length,
                           itemBuilder: (BuildContext context, int index) {
                             return ParticipantTile(
-                                snapshot.data.data[index]
-
+                              participant: snapshot.data.data[index],
                             );
                           });
                     }else{
                       return Text("No Participants found!");
                     }
-
                   }
-
               }
               return Container();
             })),
@@ -76,7 +74,8 @@ class _EventParticipantsScreenState extends State<EventParticipantsScreen> {
 class ParticipantTile extends StatefulWidget {
 
   final Participant participant;
-  ParticipantTile(this.participant);
+
+  ParticipantTile({this.participant});
 
   @override
   _ParticipantTileState createState() => _ParticipantTileState();
@@ -95,12 +94,12 @@ class _ParticipantTileState extends State<ParticipantTile> {
           leading: CircleAvatar(
             backgroundImage: NetworkImage("https://dummyimage.com/50/ffffff/000000"),
           ),
-          title: Text(widget.participant.name),
+          title: Text(widget.participant.user.username),
           trailing: Text(widget.participant.rsvp),
         ),
       ),
       onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context) => ProfileScreen()));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => ProfileScreen(participant: widget.participant)));
         },);
   }
 }

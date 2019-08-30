@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'MessagesScreen.dart';
 import 'EventsScreen.dart';
 import 'NewEventScreen.dart';
+import 'CreateSurveyScreen.dart';
 
 class TabControllerWidget extends StatefulWidget {
   TabControllerWidget({Key key}) : super(key: key);
@@ -38,6 +39,17 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Messages"),
+        actions: <Widget>[
+          FlatButton(
+            textColor: Colors.white,
+            onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => CreateSurveyScreen()));
+            },
+            child: Text("Create Survey"),
+            shape: CircleBorder(side: BorderSide(color: Colors.transparent)),
+          ),
+        ],
+
       ),
       body: Center(
         child: _widgetOptions.elementAt(_selectedIndex),

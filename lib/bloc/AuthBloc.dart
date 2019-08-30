@@ -61,9 +61,9 @@ class AuthBloc{
        "password" : password
      };
     final response = await ApiProvider.post("login", jsonData);
-    if(response["user"] == null){
+    if(response["user"] != null){
       user = User.fromJson(response["user"]);
-      setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null));
+      setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: response['user']['_id']));
     }
     return response;
   }
@@ -73,29 +73,12 @@ class AuthBloc{
     final response = await ApiProvider.post("signup", user.toJson());
     if(response["user"] != null){
       user = User.fromJson(response["user"]);
-      setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null));
+      setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
 
     }
     return response;
   }
 
-  Future<Map> addEvent(Event event){
-
-    return ApiProvider.post("events", event.toJson());
-
-  }
-
-  Future<DataList<Event>> getEvents(){
-
-    return ApiProvider.get("events");
-
-  }
-
-  Future<DataList<Participant>> getParticipants(String eventId){
-
-    return ApiProvider.getParticipant("participants/event?eventId="+eventId);
-
-  }
 
   void dispose(){
     _streamController.close();
@@ -106,15 +89,19 @@ class CustomerAccessToken{
 
   final String accessToken;
   final DateTime expiresAt;
-  CustomerAccessToken({@required this.accessToken, @required this.expiresAt});
+  final String userId;
+
+  CustomerAccessToken({@required this.accessToken, @required this.expiresAt, @required this.userId});
 
   CustomerAccessToken.fromJson(Map<String, dynamic> json)
       : accessToken = json['accessToken'],
-        expiresAt = json['expiresAt'] != 'null'? DateTime.parse(json['expiresAt']): null;
+        expiresAt = json['expiresAt'] != 'null'? DateTime.parse(json['expiresAt']): null,
+      userId = json['userId'];
 
   Map<String, dynamic> toJson() => {
     'accessToken' : accessToken,
-    'expiresAt' : expiresAt.toString()
+    'expiresAt' : expiresAt.toString(),
+    'userId': userId
   };
 }
 

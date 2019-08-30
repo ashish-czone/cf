@@ -37,7 +37,7 @@ class ApiProvider{
 
   static Future<Map> post(String url, Map body) async{
     try{
-      var response = await http.post("http://172.16.0.6:3000/${url}", headers: {
+      var response = await http.post("http://172.16.0.2:3000/${url}", headers: {
         HttpHeaders.authorizationHeader: "Basic ${authBloc.getToken()}",
         HttpHeaders.contentTypeHeader: "application/json",
         HttpHeaders.acceptHeader: "application/json"
@@ -56,12 +56,13 @@ class ApiProvider{
     }
   }
 
-  static Future<DataList<Event>> get(String url) async{
+  static Future<Map<String, dynamic>> get(String url) async{
     try{
-      var response = await http.get("http://172.16.0.6:3000/${url}", headers: {"Accept": "application/json"});
+      var response = await http.get("http://172.16.0.2:3000/${url}", headers: {"Accept": "application/json"});
       if(response.statusCode == 200){
         Map<String, dynamic> jsonData = json.decode(response.body);
-        return DataList<Event>.fromJson(jsonData, Event.fromJsonResult);
+        return jsonData;
+
       }else{
         // Do something
       }
@@ -71,22 +72,6 @@ class ApiProvider{
     }
     return null;
   }
-
-
-  static Future<DataList<Participant>> getParticipant(String url) async{
-    try{
-      var response = await http.get("http://172.16.0.6:3000/${url}", headers: {"Accept": "application/json"});
-      if(response.statusCode == 200){
-        Map<String, dynamic> jsonData = json.decode(response.body);
-        return DataList<Participant>.fromJson(jsonData, Participant.fromJsonResult);
-      }else{
-        // Do something
-      }
-    }
-    on Exception catch(e){
-      print(e);
-    }
-    return null;
-  }
+  
 
 }

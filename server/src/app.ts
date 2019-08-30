@@ -35,6 +35,7 @@ import * as contactController from "./controllers/contact";
 //CF controller
 import EventController from "./controllers/event";
 import ParticipantController from './controllers/participant';
+import SurveyController from './controllers/survey';
 
 // API keys and Passport configuration
 import * as passportConfig from "./config/passport";
@@ -176,6 +177,8 @@ app.use(eventsController.router);
 const participantsController = new ParticipantController(app);
 app.use(participantsController.router);
 
+const SurveysController = new SurveyController(app);
+app.use(SurveysController.router);
 
 const cfController = new CfController(app);
 app.use(cfController.router);
