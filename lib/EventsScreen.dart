@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import 'components/MessageTile.dart';
 import 'ThemeColors.dart';
@@ -97,8 +98,9 @@ class _EventsScreenState extends State<EventsScreen> {
 class EventTile extends StatefulWidget {
 
   final Event event;
-  final Participant participant;
-  EventTile({this.event, this.participant});
+//  final Participant participant;
+//  EventTile({this.event, this.participant});
+  EventTile({this.event});
 
   @override
   _EventTileState createState() => _EventTileState();
@@ -107,6 +109,13 @@ class EventTile extends StatefulWidget {
 class _EventTileState extends State<EventTile> {
 
   String dropdownValue = 'Going';
+
+//  @override
+//  void initState() {
+//    // TODO: implement initState
+//    super.initState();
+//    dropdownValue = widget.participant.rsvp;
+//  }
 
   @override
   Widget build(BuildContext context) {
@@ -130,14 +139,14 @@ class _EventTileState extends State<EventTile> {
                       children: <Widget>[
                         Padding(
                           padding: EdgeInsets.only(top: 5.0, bottom: 10.0),
-                          child: Text("Today", style: TextStyle(
+                          child: Text(DateFormat('EEEEE', 'en_US').format(widget.event.date), style: TextStyle(
                             fontSize: 24.0,
                             fontWeight: FontWeight.w600,
                           ),),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
-                          child: Text("3:00 pm", style: TextStyle(fontWeight: FontWeight.bold),),
+                          child: Text(DateFormat('jm', 'en_US').format(widget.event.date), style: TextStyle(fontWeight: FontWeight.bold),),
                         ),
                         Text("8/5")
                       ],

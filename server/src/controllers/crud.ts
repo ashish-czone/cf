@@ -65,7 +65,7 @@ export abstract class Crud<T extends mongoose.Document> {
                 .skip(limit * page)
                 .exec();
            
-            res.json({data: coupons});   
+            res.json({data: coupons});
         } catch(err) {
             res.json(err);
         }

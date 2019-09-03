@@ -9,7 +9,7 @@ const ParticipantSchema = new mongoose.Schema({
     title: String,
     rsvp: String,
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-    //eventId: { type: mongoose.Schema.Types.ObjectId, ref: 'Event' },
+    // eventId: { type: mongoose.Schema.Types.ObjectId, ref: 'Event' },
 }, { timestamps: true , strict: false});
 
 

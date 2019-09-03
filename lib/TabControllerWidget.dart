@@ -39,13 +39,14 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Messages"),
+        automaticallyImplyLeading: false,
         actions: <Widget>[
           FlatButton(
             textColor: Colors.white,
             onPressed: () {
               Navigator.push(context, MaterialPageRoute(builder: (context) => CreateSurveyScreen()));
             },
-            child: Text("Create Survey"),
+            child: Text("Create Survey", style: TextStyle(fontSize: 15.0),),
             shape: CircleBorder(side: BorderSide(color: Colors.transparent)),
           ),
         ],

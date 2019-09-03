@@ -27,7 +27,7 @@ class Survey {
   Survey.fromJson(Map<String, dynamic> json)
       :question = json['question'],
         answer = json['answer'],
-        choices = (json['choices'] as List).map((value){
+        choices = (json['children'] as List).map((value){
           return Choice.fromJson(value);
         }).toList()
   ;

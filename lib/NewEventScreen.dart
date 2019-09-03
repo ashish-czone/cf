@@ -2,11 +2,53 @@ import 'package:flutter/material.dart';
 import 'models/Event.dart';
 import 'dart:convert';
 import 'package:cf/bloc/EventBloc.dart';
+import 'package:intl/intl.dart';
+import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 
 enum Status{
   PENDING,
   SUCCESS,
   ERROR
+}
+
+class BasicDateField extends StatelessWidget {
+  final format = DateFormat("yyyy-MM-dd");
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: <Widget>[
+      Text('Basic date field (${format.pattern})'),
+      DateTimeField(
+        format: format,
+        onShowPicker: (context, currentValue) {
+          return showDatePicker(
+              context: context,
+              firstDate: DateTime(1900),
+              initialDate: currentValue ?? DateTime.now(),
+              lastDate: DateTime(2100));
+        },
+      ),
+    ]);
+  }
+}
+
+class BasicTimeField extends StatelessWidget {
+  final format = DateFormat("HH:mm");
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: <Widget>[
+      Text('Basic time field (${format.pattern})'),
+      DateTimeField(
+        format: format,
+        onShowPicker: (context, currentValue) async {
+          final time = await showTimePicker(
+            context: context,
+            initialTime: TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
+          );
+          return DateTimeField.convert(time);
+        },
+      ),
+    ]);
+  }
 }
 
 class NewEventScreen extends StatefulWidget {
@@ -17,8 +59,17 @@ class NewEventScreen extends StatefulWidget {
 }
 
 class _NewEventScreenState extends State<NewEventScreen> {
-
   final _formKey = GlobalKey<FormState>();
+
+  final format = DateFormat("yyyy-MM-dd HH:mm");
+  final initialValue = DateTime.now();
+
+  bool autoValidate = false;
+  bool readOnly = true;
+  bool showResetIcon = true;
+  DateTime value = DateTime.now();
+  int changedCount = 0;
+  int savedCount = 0;
 
   Status status;
 
@@ -156,7 +207,40 @@ class _NewEventScreenState extends State<NewEventScreen> {
                         flex: 4,
                       ),
                       Expanded(
-                        child: Text("Friday 8/16, 7:00 pm"),
+                        child: DateTimeField(
+                          format: format,
+                          onShowPicker: (context, currentValue) async {
+                            final date = await showDatePicker(
+                                context: context,
+                                firstDate: DateTime(1900),
+                                initialDate: currentValue ?? DateTime.now(),
+                                lastDate: DateTime(2100));
+                            if (date != null) {
+                              final time = await showTimePicker(
+                                context: context,
+                                initialTime:
+                                TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
+                              );
+                              return DateTimeField.combine(date, time);
+                            } else {
+//                              this.setState((){
+//                                initialValue = currentValue;
+//                              });
+                              return currentValue;
+                            }
+                          },
+                          autovalidate: autoValidate,
+                          validator: (date) => date == null ? 'Invalid date' : null,
+                          initialValue: initialValue,
+                          onChanged: (date) => setState(() {
+                            value = date;
+                            changedCount++;
+                          }),
+                          onSaved: (date) => setState(() {
+                            value = date;
+                            savedCount++;
+                          }),
+                        ),
                         flex: 6,
                       )
 
@@ -601,7 +685,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
                             if(_formKey2.currentState.validate()){
                               event.name = _nameController.text;
                               event.organizer = _organizerController.text;
-//                        DateTime date;
+                              event.date = value;
                               event.host = _hostController.text;
                               event.location = _locationController.text;
                               event.isRecurring = isChecked;

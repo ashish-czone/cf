@@ -37,7 +37,8 @@ class MessageTile extends StatelessWidget{
                       padding: const EdgeInsets.only(bottom: 8.0),
                       child: Row(
                         children: <Widget>[
-                          Text(survey.answer),
+                          Text(survey.question),
+
 //                          Padding(
 //                            padding: const EdgeInsets.only(left: 8.0),
 //                            child: Text('1 day', style: TextStyle(
@@ -46,6 +47,17 @@ class MessageTile extends StatelessWidget{
 //                          )
                         ],
                       ),
+                    ),
+                    Column(
+                      children: survey.choices.map((Choice choice){
+                        return Row(
+                          children: <Widget>[
+                            Expanded( child: Text(choice.name,
+                              style: TextStyle(fontSize: 15.0),
+                            ), flex: 1,),
+                          ],
+                        );
+                      }).toList(),
                     ),
 //                    Padding(
 //                      padding: const EdgeInsets.only(bottom: 4.0),
