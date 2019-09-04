@@ -43,6 +43,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
   Survey survey = Survey();
 
   bool isChecked = false;
+  bool toggle = false;
 
   void addChild(){
     this.setState((){
@@ -112,8 +113,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                     child: Row(
                       children: <Widget>[
                         Expanded(child: Text("Answer: "), flex: 1,),
-                        Expanded(
-                          child: DropdownButton<String>(
+                        DropdownButton<String>(
                             value: dropdownValues,
                             onChanged: (String newValue) {
                               setState(() {
@@ -129,8 +129,6 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                             })
                                 .toList(),
                           ),
-                          flex: 1,
-                        ),
                       ],
                     ),
                   ),

@@ -166,7 +166,13 @@ class _NewEventScreenState extends State<NewEventScreen> {
         title: Text("Setup a New Event"),
       ),
       body: SingleChildScrollView(
-        child: status == Status.SUCCESS ? Text('Successful Add Event') : Form(
+        child: status == Status.SUCCESS ? Container(
+          padding: EdgeInsets.all(20.0),
+          child: Center(
+            child: Text('Successful Add Event',
+              style: TextStyle(fontSize: 20.0, color: Colors.blue),),
+          ),
+        ) : Form(
           key: _formKey2,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),

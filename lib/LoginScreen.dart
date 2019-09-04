@@ -3,6 +3,7 @@ import 'bloc/AuthBloc.dart';
 import 'RegisterContainer.dart';
 import 'MessagesScreen.dart';
 import 'TabControllerWidget.dart';
+import 'package:cf/models/Event.dart';
 
 enum Status {
   PENDING,
@@ -19,6 +20,8 @@ class LoginScreen extends StatefulWidget{
 class _LoginScreenState extends State<LoginScreen> {
 
   Status status;
+
+  String error;
 
   GlobalKey<FormState> _formKey1 = GlobalKey<FormState>();
   TextEditingController _usernameController = TextEditingController();
@@ -41,8 +44,13 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Container(
-              child: Text(status == Status.ERROR ? Status.ERROR : ''),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(status == Status.ERROR ? error : '',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.red, fontSize: 16.0),),
+              ),
             ),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -53,12 +61,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     fontWeight: FontWeight.w500),
                 validator: (value) {
                   if (value.isEmpty) {
-                    return 'Please enter email';
+                    return 'Please enter Username';
                   }
                   return null;
                 },
                 decoration: InputDecoration(
-                  labelText: 'Email',
+                  labelText: 'Username',
                   labelStyle: TextStyle(fontSize: 20.0,
                       color: Colors.black54,
                       fontWeight: FontWeight.w700),
@@ -120,6 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     if(response["error"] != null){
                       this.setState((){
                         status = Status.ERROR;
+                        error = response['error'];
                       });
                     }else{
                       Navigator.push(context, MaterialPageRoute(builder: (context) => TabControllerWidget()));

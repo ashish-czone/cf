@@ -98,8 +98,6 @@ class _EventsScreenState extends State<EventsScreen> {
 class EventTile extends StatefulWidget {
 
   final Event event;
-//  final Participant participant;
-//  EventTile({this.event, this.participant});
   EventTile({this.event});
 
   @override
@@ -108,14 +106,14 @@ class EventTile extends StatefulWidget {
 
 class _EventTileState extends State<EventTile> {
 
-  String dropdownValue = 'Going';
+  String dropdownValue;
 
-//  @override
-//  void initState() {
-//    // TODO: implement initState
-//    super.initState();
-//    dropdownValue = widget.participant.rsvp;
-//  }
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    dropdownValue = widget.event.participant != null?widget.event.participant.rsvp:"select";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -205,7 +203,7 @@ class _EventTileState extends State<EventTile> {
                                   });
                                   eventBloc.updateRSVP(widget.event.id, dropdownValue);
                                 },
-                                items: <String>['Going', 'Maybe', 'No']
+                                items: <String>['select','Going', 'Maybe', 'No']
                                     .map<DropdownMenuItem<String>>((String value) {
                                   return DropdownMenuItem<String>(
                                     value: value,

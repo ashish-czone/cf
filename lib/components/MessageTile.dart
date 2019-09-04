@@ -75,7 +75,7 @@ class MessageTile extends StatelessWidget{
         ),
       ),
       onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context) => EventScreen()));
+//        Navigator.push(context, MaterialPageRoute(builder: (context) => EventScreen()));
       },
     );
   }

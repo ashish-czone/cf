@@ -27,7 +27,7 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
   final ScrollController listScrollController = new ScrollController();
   final FocusNode focusNode = new FocusNode();
 
-  String groupChatId = 'chat';
+  String groupChatId;
   File imageFile;
   bool isLoading;
   bool isShowSticker;
@@ -38,6 +38,13 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
   final primaryColor = Color(0x1f182821);
 
   String peerAvatar = 'https://dummyimage.com/50/ffffff/000000';
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    groupChatId = widget.event.id;
+  }
 
   void sendMessage(String content, int type) {
     // type: 0 = text, 1 = image, 2 = sticker

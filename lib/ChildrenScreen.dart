@@ -5,6 +5,7 @@ import 'bloc/AuthBloc.dart';
 import 'models/User.dart';
 import 'MessagesScreen.dart';
 import 'TabControllerWidget.dart';
+import 'LoginScreen.dart';
 
 enum Status {
   PENDING,

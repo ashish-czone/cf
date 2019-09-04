@@ -12,7 +12,7 @@ class Participant {
 
   Participant.fromJson(Map<String, dynamic> json)
       :rsvp = json['rsvp'],
-      user = User.fromJson(json['userId'])
+      user = (json['userId'] is String)?null:User.fromJson(json['userId'])
   ;
 
   static Participant fromJsonResult(Map<String, dynamic> json) {

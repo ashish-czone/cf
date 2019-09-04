@@ -2,10 +2,10 @@ import { Event, EventDocument } from "../models/Event";
 import {Participant} from "../models/Participant"
 import { Request, Response, NextFunction, Router } from "express";
 import "../config/passport";
-import { DocumentQuery, DeepPartial } from "mongoose";
+import mongoose, { DocumentQuery, DeepPartial } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
-
+import passport from 'passport'
 
 export default class EventsController extends Crud<EventDocument>{
 
@@ -24,7 +24,7 @@ export default class EventsController extends Crud<EventDocument>{
 
     public intializeRoutes() {
         
-        this.router.get("/events", async (req: Request, res: Response) => {
+        this.router.get("/events", passport.authenticate('jwt', { session: false }), async (req: Request, res: Response) => {
             const page = (req.query.page > 0 ? req.query.page : 1) - 1;
             // const _id = req.query.item;
             const limit = 10;
@@ -48,29 +48,25 @@ export default class EventsController extends Crud<EventDocument>{
                     .sort({ [sortBy]: sortDir })              
                     .limit(limit)
                     .skip(limit * page)
-                    .exec();
-               
-                // var response = coupons.map(async (value) => {
-                //     var newValue = value.toJSON();
+                    .exec();               
                     
-                //     newValue.participant = await Participant.find({
-                //         eventId: value._id,
-                //         userId: req.user._id
-                //     })
-                //     .exec();
-                //     return value;
-                // })
+                var response = await Promise.all(coupons.map(async (value) => {
+                    var newValue = value.toJSON();
+                    
+                    newValue.participant = await Participant.findOne({
+                        eventId: value.id,
+                        userId: req.user.id
+                    })
+                    .exec();
+                    
+                    return newValue;
+                }))                              
                 
-                res.json({data: coupons});   
+                res.json({data: response});   
             } catch(err) {
-                res.json(err);
+                res.json({error: err});
             }
         })
-        super.intializeRoutes();
-        
-    }
-    
-
-    
+        super.intializeRoutes();        
+    }    
 }
-

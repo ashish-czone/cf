@@ -90,14 +90,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
                     ),
 
                   );
-//                  ListView.builder(
-//                      itemCount: snapshot.data.data.length,
-//                      itemBuilder: (BuildContext context, int index) {
-//                        return EventTile(
-//                          event: snapshot.data.data[index],
-//                        );
-//                      });
-
                     }else{
                       return SliverToBoxAdapter(child: Text("No Events found!"));
                     }

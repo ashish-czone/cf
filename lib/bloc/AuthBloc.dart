@@ -57,7 +57,7 @@ class AuthBloc{
 
   Future<Map<String, dynamic>> login(String username, String password) async{
      var jsonData = {
-       "email": username,
+       "username": username,
        "password" : password
      };
     final response = await ApiProvider.post("login", jsonData);

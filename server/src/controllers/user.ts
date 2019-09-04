@@ -28,10 +28,10 @@ export const getLogin = (req: Request, res: Response) => {
  * Sign in using email and password.
  */
 export const postLogin = (req: Request, res: Response, next: NextFunction) => {
-    check("email", "Email is not valid").isEmail();
+    //check("email", "Email is not valid").isEmail();
     check("password", "Password cannot be blank").isLength({min: 1});
     // eslint-disable-next-line @typescript-eslint/camelcase
-    sanitize("email").normalizeEmail({ gmail_remove_dots: false });
+    //sanitize("email").normalizeEmail({ gmail_remove_dots: false });
 
     const errors = validationResult(req);
 
@@ -85,11 +85,11 @@ export const getSignup = (req: Request, res: Response) => {
  * Create a new local account.
  */
 export const postSignup = (req: Request, res: Response, next: NextFunction) => {
-    check("email", "Email is not valid").isEmail();
+    //check("email", "Email is not valid").isEmail();
     check("password", "Password must be at least 4 characters long").isLength({ min: 4 });
     check("confirmPassword", "Passwords do not match").equals(req.body.password);
     // // eslint-disable-next-line @typescript-eslint/camelcase
-    sanitize("email").normalizeEmail({ gmail_remove_dots: false });
+    //sanitize("email").normalizeEmail({ gmail_remove_dots: false });
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
@@ -97,10 +97,10 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
     }
     const user = new User(req.body);
 
-    User.findOne({ email: req.body.email }, (err, existingUser) => {
+    User.findOne({ username: req.body.username }, (err, existingUser) => {
         if (err) { return next(err); }
         if (existingUser) {
-            res.json({ error: "Account with that email address already exists." });
+            res.json({ error: "Account with that username already exists." });
         }
         user.save((err) => {
             if (err) { return next(err); }
@@ -125,7 +125,7 @@ export const getAccount = (req: Request, res: Response) => {
  * Update profile information.
  */
 export const postUpdateProfile = (req: Request, res: Response, next: NextFunction) => {
-    check("email", "Please enter a valid email address.").isEmail();
+    //check("email", "Please enter a valid email address.").isEmail();
     // eslint-disable-next-line @typescript-eslint/camelcase
     sanitize("email").normalizeEmail({ gmail_remove_dots: false });
 
@@ -138,7 +138,7 @@ export const postUpdateProfile = (req: Request, res: Response, next: NextFunctio
 
     User.findById(req.user.id, (err, user: UserDocument) => {
         if (err) { return next(err); }
-        user.email = req.body.email || "";
+        // user.email = req.body.email || "";
         user.profile.name = req.body.name || "";
         user.profile.gender = req.body.gender || "";
         user.profile.location = req.body.location || "";
@@ -284,10 +284,10 @@ export const postReset = (req: Request, res: Response, next: NextFunction) => {
                 }
             });
             const mailOptions = {
-                to: user.email,
+                // to: user.email,
                 from: "express-ts@starter.com",
                 subject: "Your password has been changed",
-                text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
+                // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
             };
             transporter.sendMail(mailOptions, (err) => {
                 req.flash("success", { msg: "Success! Your password has been changed." });
@@ -361,7 +361,7 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
                 }
             });
             const mailOptions = {
-                to: user.email,
+                // to: user.email,
                 from: "hackathon@starter.com",
                 subject: "Reset your password on Hackathon Starter",
                 text: `You are receiving this email because you (or someone else) have requested the reset of the password for your account.\n\n
@@ -370,7 +370,7 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
           If you did not request this, please ignore this email and your password will remain unchanged.\n`
             };
             transporter.sendMail(mailOptions, (err) => {
-                req.flash("info", { msg: `An e-mail has been sent to ${user.email} with further instructions.` });
+                // req.flash("info", { msg: `An e-mail has been sent to ${user.email} with further instructions.` });
                 done(err);
             });
         }

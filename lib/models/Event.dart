@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
+import 'Participant.dart';
 
 enum UserType{
   Everyone,
@@ -61,6 +62,8 @@ class PublicInviteCondition{
 }
 
 class Event{
+  
+  Participant participant;
 
   String id;
   String name;
@@ -74,7 +77,8 @@ class Event{
   List<PublicInviteCondition> publicInvitationConditions = List();
   List<Neighborhood> neighborhoods = List();
 
-  Event({this.name, this.date, this.organizer, this.host, this.location, this.isRecurring, this.recurringEvery});
+
+  Event({this.participant, this.name, this.date, this.organizer, this.host, this.location, this.isRecurring, this.recurringEvery});
 
   Event.fromJson(Map<String, dynamic> json)
       :id = json['_id'],
@@ -90,7 +94,8 @@ class Event{
         }).toList(),
         neighborhoods = (json['neighborhoods'] as List).map((value){
           return enumFromString(Neighborhood.values, value);
-        }).toList()
+        }).toList(),
+        participant = json['participant'] != null ? Participant.fromJson(json['participant']) : null
   ;
 
   static Event fromJsonResult(Map<String, dynamic> json){

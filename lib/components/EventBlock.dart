@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cf/models/Event.dart';
+import 'package:intl/intl.dart';
 
 class EventBlock extends StatefulWidget{
   final Event event;
@@ -31,7 +32,7 @@ class _EventBlockState extends State<EventBlock> {
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 8.0),
-            child: Text('Friday 7:00 pm 8/16', style: TextStyle(
+            child: Text(DateFormat.yMEd().add_jms().format(widget.event.date), style: TextStyle(
                 fontSize: 16.0
             ),),
           ),
