@@ -83,7 +83,7 @@ class Event{
   Event.fromJson(Map<String, dynamic> json)
       :id = json['_id'],
         name = json['name'],
-        date = DateTime.parse(json['date']),
+        date = json['date'] == null? null : DateTime.parse(json['date']),
         organizer = json['organizer'],
         host = json['host'],
         location = json['location'],
