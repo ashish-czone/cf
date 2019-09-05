@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'SpouseAndPartnerScreen.dart';
 import 'RegisterContainer.dart';
 import 'bloc/AuthBloc.dart';
@@ -6,6 +7,8 @@ import 'models/User.dart';
 import 'MessagesScreen.dart';
 import 'TabControllerWidget.dart';
 import 'LoginScreen.dart';
+import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
+
 
 enum Status {
   PENDING,
@@ -39,7 +42,15 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
 
   bool isChecked = true;
   String dropdownValues = 'Male';
+  final format = DateFormat("yyyy-MM-dd HH:mm");
+  final initialValue = DateTime.now();
 
+  bool autoValidate = false;
+  bool readOnly = true;
+  bool showResetIcon = true;
+  DateTime value = DateTime.now();
+  int changedCount = 0;
+  int savedCount = 0;
 
   bool isAddNew = true;
   final _formKey = GlobalKey<FormState>();
@@ -56,19 +67,6 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
     });
   }
 
-  DateTime selectedDate = DateTime.now();
-
-  Future<Null> _selectDate(BuildContext context) async {
-    final DateTime picked = await showDatePicker(
-        context: context,
-        initialDate: selectedDate,
-        firstDate: DateTime(2015, 8),
-        lastDate: DateTime(2101));
-    if (picked != null && picked != selectedDate)
-      setState(() {
-        selectedDate = picked;
-      });
-  }
 
   void addChild(){
     this.setState((){
@@ -77,7 +75,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
           lastname: _lastNameController.text,
           age: _ageController.text,
           gender: dropdownValues,
-          dob: _dobController.text
+          dob: value
       ));
     });
     Navigator.of(context).pop();
@@ -194,7 +192,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                         Expanded( child:Text(child.age,
                           style: TextStyle(fontSize: 15.0),
                         ), flex: 1,),
-                        Expanded( child:Text(child.dob,
+                        Expanded( child:Text(DateFormat.yMEd().add_jms().format(child.dob),
                           style: TextStyle(fontSize: 15.0),
                         ), flex: 1,),
                         GestureDetector(onTap: (){
@@ -300,17 +298,66 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
 
                                           ),
                                         ),
-                                        TextFormField(
-                                          controller: _dobController,
-                                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+//                                        TextFormField(
+//                                          controller: _dobController,
+//                                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+//
+//                                          decoration: InputDecoration(
+//                                            labelText: 'DOB',
+//                                            labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+//                                            //hintText: 'Enter your First Name',
+//                                            //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+//                                            isDense: true,
+//
+//                                          ),
+//                                        ),
+                                        Padding(
+                                          padding: EdgeInsets.all(8.0),
+                                          child: Row(
+                                            children: <Widget>[
+                                              Expanded(
+                                                child: Text("DOB:"),
+                                                flex: 4,
+                                              ),
+                                              Expanded(
+                                                child: DateTimeField(
+                                                  format: format,
+                                                  onShowPicker: (context, currentValue) async {
+                                                    final date = await showDatePicker(
+                                                        context: context,
+                                                        firstDate: DateTime(1900),
+                                                        initialDate: currentValue ?? DateTime.now(),
+                                                        lastDate: DateTime(2100));
+                                                    if (date != null) {
+                                                      final time = await showTimePicker(
+                                                        context: context,
+                                                        initialTime:
+                                                        TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
+                                                      );
+                                                      return DateTimeField.combine(date, time);
+                                                    } else {
+//                              this.setState((){
+//                                initialValue = currentValue;
+//                              });
+                                                      return currentValue;
+                                                    }
+                                                  },
+                                                  autovalidate: autoValidate,
+                                                  validator: (date) => date == null ? 'Invalid date' : null,
+//                                                  initialValue: initialValue,
+                                                  onChanged: (date) => setState(() {
+                                                    value = date;
+                                                    changedCount++;
+                                                  }),
+                                                  onSaved: (date) => setState(() {
+                                                    value = date;
+                                                    savedCount++;
+                                                  }),
+                                                ),
+                                                flex: 6,
+                                              )
 
-                                          decoration: InputDecoration(
-                                            labelText: 'DOB',
-                                            labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                            //hintText: 'Enter your First Name',
-                                            //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                            isDense: true,
-
+                                            ],
                                           ),
                                         ),
                                         Padding(

@@ -4,7 +4,7 @@ class Child{
   String lastname;
   String age;
   String gender;
-  String dob;
+  DateTime dob;
 
   Child({this.firstname, this.lastname, this.age, this.dob, this.gender});
 
@@ -12,7 +12,7 @@ class Child{
   :firstname = json['firstname'],
   lastname = json['lastname'],
   gender = json['gender'],
-  dob = json['dob'],
+  dob = DateTime.parse(json['dob']),
   age = json['age']
   ;
 
@@ -21,7 +21,7 @@ class Child{
         'firstname' : firstname,
         'lastname': lastname,
         'gender': gender,
-        'dob': dob,
+        'dob': dob != null ? dob.toString() : null,
         'age': age
       };
 }
@@ -33,7 +33,7 @@ class User {
   String spouseFirstName;
   String spouseLastName;
   String spouseGender;
-  String spouseDob;
+  DateTime spouseDob;
   String phone;
   String password;
   String email;
@@ -44,14 +44,15 @@ class User {
   String neighborhood;
   String approximateAddress;
   String gender;
-  String dob;
+  DateTime dob;
   String age;
   String url;
   List<Child> children = List();
 
 
-  User({this.children, this.spouseDob, this.spouseFirstName, this.spouseGender, this.spouseLastName,this.lastname, this.username, this.email,
-    this.phone, this.password, this.address, this.approximateAddress, this.state, this.city, this.zip, this.neighborhood, this.gender, this.dob, this.age, this.url});
+  User({this.children, this.spouseDob, this.spouseFirstName, this.spouseGender, this.spouseLastName,
+    this.lastname, this.username, this.email, this.approximateAddress, this.state, this.city, this.zip,
+    this.neighborhood, this.gender, this.dob, this.age, this.url});
 
   User.fromJson(Map<String, dynamic> json)
       : id = json['_id'],
@@ -63,7 +64,7 @@ class User {
         spouseFirstName = json['spouseFirstName'],
         spouseLastName = json['spouseLastName'],
         spouseGender = json['spouseGender'],
-        spouseDob = json['spouseDob'],
+        spouseDob = DateTime.parse(json['spouseDob']),
         email = json['email'],
         phone = json['phone'],
         password = json['password'],
@@ -74,7 +75,7 @@ class User {
         neighborhood = json['neighborhood'],
         approximateAddress = json['approximateAddress'],
         gender = json['gender'],
-        dob = json['dob'],
+        dob = json['dob'] != null ? DateTime.parse(json['dob']):null,
         age = json['age'],
         url = json['url'];
 
@@ -86,7 +87,7 @@ class User {
         'spouseFirstName': spouseFirstName,
         'spouseLastName': spouseLastName,
         'spouseGender': spouseGender,
-        'spouseDob': spouseDob,
+        'spouseDob': spouseDob != null ? spouseDob.toString() : null,
         'username': username,
         'lastname': lastname,
         'email': email,
@@ -99,7 +100,7 @@ class User {
         'neighborhood': neighborhood,
         'approximateAddress': approximateAddress,
         'gender': gender,
-        'dob': dob,
+        'dob': dob != null ? dob.toString() : null,
         'age': age,
         'url': url,
       };

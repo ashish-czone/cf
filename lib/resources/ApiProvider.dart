@@ -37,7 +37,7 @@ class ApiProvider{
 
   static Future<Map> post(String url, Map body) async{
     try{
-      var response = await http.post("http://172.16.0.6:3000/${url}", headers: {
+      var response = await http.post("http://172.16.0.8:3000/${url}", headers: {
         HttpHeaders.authorizationHeader: "Bearer ${authBloc.getToken()}",
         HttpHeaders.contentTypeHeader: "application/json",
         HttpHeaders.acceptHeader: "application/json"
@@ -64,7 +64,7 @@ class ApiProvider{
         HttpHeaders.contentTypeHeader: "application/json",
         HttpHeaders.acceptHeader: "application/json"
       };
-      var response = await http.get("http://172.16.0.6:3000/${url}", headers: headers);
+      var response = await http.get("http://172.16.0.8:3000/${url}", headers: headers);
       if(response.statusCode == 200){
         Map<String, dynamic> jsonData = json.decode(response.body);
         return jsonData;

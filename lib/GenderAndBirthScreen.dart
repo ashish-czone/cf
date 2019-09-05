@@ -1,6 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'SpouseAndPartnerScreen.dart';
 import 'RegisterContainer.dart';
+import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
+
+class BasicDateField extends StatelessWidget {
+  final format = DateFormat("yyyy-MM-dd");
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: <Widget>[
+      Text('Basic date field (${format.pattern})'),
+      DateTimeField(
+        format: format,
+        onShowPicker: (context, currentValue) {
+          return showDatePicker(
+              context: context,
+              firstDate: DateTime(1900),
+              initialDate: currentValue ?? DateTime.now(),
+              lastDate: DateTime(2100));
+        },
+      ),
+    ]);
+  }
+}
+
+class BasicTimeField extends StatelessWidget {
+  final format = DateFormat("HH:mm");
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: <Widget>[
+      Text('Basic time field (${format.pattern})'),
+      DateTimeField(
+        format: format,
+        onShowPicker: (context, currentValue) async {
+          final time = await showTimePicker(
+            context: context,
+            initialTime: TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
+          );
+          return DateTimeField.convert(time);
+        },
+      ),
+    ]);
+  }
+}
 
 class GenderAndBirthScreen extends StatefulWidget {
 
@@ -16,7 +58,16 @@ class GenderAndBirthScreen extends StatefulWidget {
 class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
 
   GlobalKey<FormState> _formKey4 = GlobalKey<FormState>();
-  TextEditingController _dobController = TextEditingController();
+
+  final format = DateFormat("yyyy-MM-dd HH:mm");
+  final initialValue = DateTime.now();
+
+  bool autoValidate = false;
+  bool readOnly = true;
+  bool showResetIcon = true;
+  DateTime value = DateTime.now();
+  int changedCount = 0;
+  int savedCount = 0;
 
 
   bool isChecked = true;
@@ -30,23 +81,6 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
     });
   }
 
-//  var now = new DateTime.now();
-//  var formatter = new DateFormat('yyyy-MM-dd');
-//  String formatted = formatter.format(now);
-
-  DateTime selectedDate = DateTime.now();
-
-  Future<Null> _selectDate(BuildContext context) async {
-    final DateTime picked = await showDatePicker(
-        context: context,
-        initialDate: selectedDate,
-        firstDate: DateTime(2015, 8),
-        lastDate: DateTime(2101));
-    if (picked != null && picked != selectedDate)
-      setState(() {
-        selectedDate = picked;
-      });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,23 +131,72 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 30.0),
-                child: TextFormField(
-                  controller: _dobController,
-                  style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                  validator: (value){
-                    if (value.isEmpty) {
-                      return 'Please enter some text';
-                    }
-                    return null;
-                  },
-                  decoration: InputDecoration(
-                    labelText: "DOB",
-                    labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                    //hintText: 'Enter your First Name',
-                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                    isDense: true,
+                child: Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text("DOB:"),
+                        flex: 4,
+                      ),
+                      Expanded(
+                        child: DateTimeField(
+                          format: format,
+                          onShowPicker: (context, currentValue) async {
+                            final date = await showDatePicker(
+                                context: context,
+                                firstDate: DateTime(1900),
+                                initialDate: currentValue ?? DateTime.now(),
+                                lastDate: DateTime(2100));
+                            if (date != null) {
+                              final time = await showTimePicker(
+                                context: context,
+                                initialTime:
+                                TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
+                              );
+                              return DateTimeField.combine(date, time);
+                            } else {
+//                              this.setState((){
+//                                initialValue = currentValue;
+//                              });
+                              return currentValue;
+                            }
+                          },
+                          autovalidate: autoValidate,
+                          validator: (date) => date == null ? 'Invalid date' : null,
+//                          initialValue: initialValue,
+                          onChanged: (date) => setState(() {
+                            value = date;
+                            changedCount++;
+                          }),
+                          onSaved: (date) => setState(() {
+                            value = date;
+                            savedCount++;
+                          }),
+                        ),
+                        flex: 6,
+                      )
+
+                    ],
                   ),
                 ),
+//                TextFormField(
+//                  controller: _dobController,
+//                  style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+//                  validator: (value){
+//                    if (value.isEmpty) {
+//                      return 'Please enter some text';
+//                    }
+//                    return null;
+//                  },
+//                  decoration: InputDecoration(
+//                    labelText: "DOB",
+//                    labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+//                    //hintText: 'Enter your First Name',
+//                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+//                    isDense: true,
+//                  ),
+//                ),
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -152,7 +235,7 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
                   onPressed: () {
                     if(_formKey4.currentState.validate()){
                       final MyInheritedWidgetState state = MyInheritedWidget.of(context);
-                      state.user.dob = _dobController.text;
+                      state.user.dob = value;
                       state.user.gender = dropdownValues;
 
                       widget.pageController.animateToPage(3, duration: const Duration(milliseconds: 400),

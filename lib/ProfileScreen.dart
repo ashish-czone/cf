@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'models/Participant.dart';
 import 'package:cf/models/User.dart';
 
@@ -73,7 +74,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(child: Text("Birthdate:")),
-                Expanded(child: Text(widget.participant.user.dob))
+                Expanded(child: Text(DateFormat.yMd('en_US').format(widget.participant.user.dob)))
               ],
             ),
           ),
@@ -100,7 +101,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(child: Text("Spouse/partner:")),
-                Expanded(child: Text("Albert Abrams"))
+                Expanded(child: Text(widget.participant.user.spouseFirstName+' '+widget.participant.user.spouseLastName))
               ],
             ),
           ),
@@ -109,6 +110,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(child: Text("Children:")),
+              ],
+            ),
+          ),
+
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 20.0),
+            child: Column(
+              children: <Widget>[
+                Padding(
+                  padding: EdgeInsets.only(bottom: 8.0, top: 8.0),
+                  child: Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text("Name",
+                          style: TextStyle(fontSize: 15.0),),
+                        flex: 1,
+                      ),
+                      Expanded(
+                        child: Text("Gender",
+                          style: TextStyle(fontSize: 15.0),),
+                        flex: 1,
+                      ),
+                      Expanded(
+                        child: Text("Age",
+                          style: TextStyle(fontSize: 15.0),),
+                        flex: 1,
+                      ),
+                      Expanded(
+                        child: Text("DOB",
+                          style: TextStyle(fontSize: 15.0),),
+                        flex: 1,
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -128,7 +164,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Expanded( child:Text(child.age,
                       style: TextStyle(fontSize: 15.0),
                     ), flex: 1,),
-                    Expanded( child:Text(child.dob,
+                    Expanded( child:Text(DateFormat.yMd('en_US').format(child.dob),
                       style: TextStyle(fontSize: 15.0),
                     ), flex: 1,),
                   ],
