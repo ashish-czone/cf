@@ -192,7 +192,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                         Expanded( child:Text(child.age,
                           style: TextStyle(fontSize: 15.0),
                         ), flex: 1,),
-                        Expanded( child:Text(DateFormat.yMEd().add_jms().format(child.dob),
+                        Expanded( child:Text(DateFormat.yMd('en_US').format(child.dob),
                           style: TextStyle(fontSize: 15.0),
                         ), flex: 1,),
                         GestureDetector(onTap: (){
