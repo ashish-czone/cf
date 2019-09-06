@@ -104,7 +104,7 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
         }
         user.save((err) => {
             if (err) { return next(err); }
-            const token = jwt.sign({ }, JWT_SECRET);
+            const token = jwt.sign({ username: req.body.username }, JWT_SECRET);
             res.status(200).send({ user: user , token: token });           
         });
     });
@@ -139,10 +139,12 @@ export const postUpdateProfile = (req: Request, res: Response, next: NextFunctio
     User.findById(req.user.id, (err, user: UserDocument) => {
         if (err) { return next(err); }
         // user.email = req.body.email || "";
-        user.profile.name = req.body.name || "";
-        user.profile.gender = req.body.gender || "";
-        user.profile.location = req.body.location || "";
-        user.profile.website = req.body.website || "";
+        // user.profile.name = req.body.name || "";
+        // user.profile.gender = req.body.gender || "";
+        // user.profile.location = req.body.location || "";
+        // user.profile.website = req.body.website || "";
+
+        user = req.body
         
         user.save((err: WriteError) => {
             if (err) {

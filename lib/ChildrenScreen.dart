@@ -6,7 +6,7 @@ import 'bloc/AuthBloc.dart';
 import 'models/User.dart';
 import 'MessagesScreen.dart';
 import 'TabControllerWidget.dart';
-import 'LoginScreen.dart';
+import 'LoginSuccessScreen.dart';
 import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 
 
@@ -42,7 +42,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
 
   bool isChecked = true;
   String dropdownValues = 'Male';
-  final format = DateFormat("yyyy-MM-dd HH:mm");
+  final format = DateFormat("yyyy-MM-dd");
   final initialValue = DateTime.now();
 
   bool autoValidate = false;
@@ -298,19 +298,6 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
 
                                           ),
                                         ),
-//                                        TextFormField(
-//                                          controller: _dobController,
-//                                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-//
-//                                          decoration: InputDecoration(
-//                                            labelText: 'DOB',
-//                                            labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-//                                            //hintText: 'Enter your First Name',
-//                                            //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-//                                            isDense: true,
-//
-//                                          ),
-//                                        ),
                                         Padding(
                                           padding: EdgeInsets.all(8.0),
                                           child: Row(
@@ -323,36 +310,16 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                                                 child: DateTimeField(
                                                   format: format,
                                                   onShowPicker: (context, currentValue) async {
-                                                    final date = await showDatePicker(
+                                                    final childrenDob = await showDatePicker(
                                                         context: context,
                                                         firstDate: DateTime(1900),
                                                         initialDate: currentValue ?? DateTime.now(),
                                                         lastDate: DateTime(2100));
-                                                    if (date != null) {
-                                                      final time = await showTimePicker(
-                                                        context: context,
-                                                        initialTime:
-                                                        TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
-                                                      );
-                                                      return DateTimeField.combine(date, time);
-                                                    } else {
-//                              this.setState((){
-//                                initialValue = currentValue;
-//                              });
-                                                      return currentValue;
-                                                    }
+                                                    this.setState((){
+                                                      value = childrenDob;
+                                                    });
+                                                    return childrenDob;
                                                   },
-                                                  autovalidate: autoValidate,
-                                                  validator: (date) => date == null ? 'Invalid date' : null,
-//                                                  initialValue: initialValue,
-                                                  onChanged: (date) => setState(() {
-                                                    value = date;
-                                                    changedCount++;
-                                                  }),
-                                                  onSaved: (date) => setState(() {
-                                                    value = date;
-                                                    savedCount++;
-                                                  }),
                                                 ),
                                                 flex: 6,
                                               )
@@ -444,7 +411,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                           status = Status.ERROR;
                         });
                       }else{
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => TabControllerWidget()));
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => LoginSuccessScreen()));
                       }
 
                     }

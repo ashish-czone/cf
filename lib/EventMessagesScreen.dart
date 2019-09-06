@@ -156,10 +156,10 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
               child: TextField(
                 maxLines: 6,
                 //maxLength: 1000,
-                style: TextStyle(color: primaryColor, fontSize: 15.0),
+                style: TextStyle(color: Colors.black, fontSize: 15.0),
                 controller: _msgController,
                 decoration: InputDecoration.collapsed(
-                  //hintText: 'Type your message...',
+                  hintText: 'Type your message...',
                   hintStyle: TextStyle(color: Colors.grey),
                 ),
                 focusNode: focusNode,

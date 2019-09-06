@@ -28,7 +28,7 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
   String dropdownValues = 'Male';
   String dropdownValues2 = 'Male';
 
-  final format = DateFormat("yyyy-MM-dd HH:mm");
+  final format = DateFormat("yyyy-MM-dd");
   final initialValue = DateTime.now();
 
   bool autoValidate = false;
@@ -218,36 +218,16 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                         child: DateTimeField(
                           format: format,
                           onShowPicker: (context, currentValue) async {
-                            final date = await showDatePicker(
+                            final spouseAndParterDob = await showDatePicker(
                                 context: context,
                                 firstDate: DateTime(1900),
                                 initialDate: currentValue ?? DateTime.now(),
                                 lastDate: DateTime(2100));
-                            if (date != null) {
-                              final time = await showTimePicker(
-                                context: context,
-                                initialTime:
-                                TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
-                              );
-                              return DateTimeField.combine(date, time);
-                            } else {
-//                              this.setState((){
-//                                initialValue = currentValue;
-//                              });
-                              return currentValue;
-                            }
+                            this.setState((){
+                              value = spouseAndParterDob;
+                            });
+                            return spouseAndParterDob;
                           },
-                          autovalidate: autoValidate,
-                          validator: (date) => date == null ? 'Invalid date' : null,
-//                          initialValue: initialValue,
-                          onChanged: (date) => setState(() {
-                            value = date;
-                            changedCount++;
-                          }),
-                          onSaved: (date) => setState(() {
-                            value = date;
-                            savedCount++;
-                          }),
                         ),
                         flex: 6,
                       )
@@ -255,23 +235,6 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                     ],
                   ),
                 ),
-//                TextFormField(
-//                  controller: _dobController,
-//                  style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-//                  validator: (value){
-//                    if (value.isEmpty) {
-//                      return 'Please enter some text';
-//                    }
-//                    return null;
-//                  },
-//                  decoration: InputDecoration(
-//                    labelText: "DOB",
-//                    labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-//                    //hintText: 'Enter your First Name',
-//                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-//                    isDense: true,
-//                  ),
-//                ),
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),

@@ -237,7 +237,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
                           },
                           autovalidate: autoValidate,
                           validator: (date) => date == null ? 'Invalid date' : null,
-                          initialValue: initialValue,
+//                          initialValue: initialValue,
                           onChanged: (date) => setState(() {
                             value = date;
                             changedCount++;
@@ -360,7 +360,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
                                 style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                                 validator: (value){
                                   if (value.isEmpty) {
-                                    return 'Please enter host';
+                                    return 'Please enter Recurring';
                                   }
                                   return null;
                                 },
@@ -459,7 +459,6 @@ class _NewEventScreenState extends State<NewEventScreen> {
                                               })
                                                   .toList(),
                                             ),
-
                                             DropdownButton<String>(
                                               value: range,
                                               onChanged: (String newValue) {
@@ -476,7 +475,6 @@ class _NewEventScreenState extends State<NewEventScreen> {
                                               })
                                                   .toList(),
                                             ),
-
                                             range == 'Between' ?
                                             Row(
                                               children: <Widget>[
@@ -549,8 +547,6 @@ class _NewEventScreenState extends State<NewEventScreen> {
                                                 ),
                                               ],
                                             ),
-
-
                                             Padding(
                                               padding: const EdgeInsets.all(8.0),
                                               child: RaisedButton(
@@ -580,8 +576,8 @@ class _NewEventScreenState extends State<NewEventScreen> {
                   )
                       : null,
                 ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                conditions.length>0 ? Container(
+                  padding: EdgeInsets.symmetric(horizontal: 10.0),
                   child: Column(
                     children: <Widget>[
                       Padding(
@@ -590,39 +586,50 @@ class _NewEventScreenState extends State<NewEventScreen> {
                           children: <Widget>[
                             Expanded(
                               child: Text("User",
-                                style: TextStyle(fontSize: 18.0),),
+                                style: TextStyle(fontSize: 15.0),),
                               flex: 1,
                             ),
                             Expanded(
                               child: Text("Range",
-                                style: TextStyle(fontSize: 18.0),),
-                              flex: 1,
+                                style: TextStyle(fontSize: 15.0),),
+                              flex:2,
                             ),
                             Expanded(
                               child: Text("Action",
-                                style: TextStyle(fontSize: 18.0),),
+                                style: TextStyle(fontSize: 15.0),),
+                              flex:1,
                             ),
                           ],
                         ),
                       ),
                     ],
                   ),
-                ),
+                ): Container(),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                  padding: EdgeInsets.symmetric(horizontal: 10.0),
                   child: Column(
                     children: conditions.map((PublicInviteCondition publicInviteCondition){
+                      var age = "";
+                      if(publicInviteCondition.range ==  Range.Between) {
+                        age = '${publicInviteCondition.ages[0]} - ${publicInviteCondition.ages[1]}';
+                      }else if(publicInviteCondition.range == Range.Over){
+                        age = "Over ${publicInviteCondition.ages[0]}";
+                      }else if(publicInviteCondition.range == Range.Under){
+                        age = "Under ${publicInviteCondition.ages[0]}";
+                      }
                       return Row(
                         children: <Widget>[
                           Expanded( child: Text(enumToString(publicInviteCondition.userType),
                             style: TextStyle(fontSize: 15.0),
                           ), flex: 1,),
-                          Expanded( child:Text(enumToString(publicInviteCondition.range),
+                          Expanded( child:Text('${enumToString(publicInviteCondition.range)} ($age)',
                             style: TextStyle(fontSize: 15.0),
-                          ), flex: 1,),
-                          GestureDetector(onTap: (){
+                          ), flex: 2,),
+                          Expanded( child: GestureDetector(onTap: (){
                             removeChild(publicInviteCondition);
-                          }, child: Icon(Icons.remove_circle_outline),)
+                          }, child: Icon(Icons.remove_circle_outline),
+                          ), flex: 1,),
+
                         ],
                       );
                     }).toList(),
@@ -657,7 +664,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
 
                                       });
                                     },),
-                                  Text("WashParkEast")
+                                  Text(enumToString(Neighborhood.values[index]))
                                 ],
                               );
                             }),

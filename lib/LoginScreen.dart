@@ -38,7 +38,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
-    return SingleChildScrollView(
+    return Scaffold(
+        body: SingleChildScrollView(
       child: Form(
         key: _formKey1,
         child: Column(
@@ -254,6 +255,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
         ),
       ),
+    )
     );
   }
 }

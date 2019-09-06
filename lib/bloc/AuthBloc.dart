@@ -72,9 +72,8 @@ class AuthBloc{
 
     final response = await ApiProvider.post("signup", user.toJson());
     if(response["user"] != null){
-      user = User.fromJson(response["user"]);
-      setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
-
+//      user = User.fromJson(response["user"]);
+//      setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
     }
     return response;
   }

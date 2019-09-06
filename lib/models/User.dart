@@ -12,7 +12,7 @@ class Child{
   :firstname = json['firstname'],
   lastname = json['lastname'],
   gender = json['gender'],
-  dob = DateTime.parse(json['dob']),
+  dob = json['dob'] !=null ?DateTime.parse(json['dob']):null,
   age = json['age']
   ;
 
@@ -64,7 +64,7 @@ class User {
         spouseFirstName = json['spouseFirstName'],
         spouseLastName = json['spouseLastName'],
         spouseGender = json['spouseGender'],
-        spouseDob = DateTime.parse(json['spouseDob']),
+        spouseDob = json['spouseDob'] != null ? DateTime.parse(json['spouseDob']): null,
         email = json['email'],
         phone = json['phone'],
         password = json['password'],

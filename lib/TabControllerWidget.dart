@@ -3,6 +3,8 @@ import 'MessagesScreen.dart';
 import 'EventsScreen.dart';
 import 'NewEventScreen.dart';
 import 'CreateSurveyScreen.dart';
+import 'FindPeopleScreen.dart';
+import 'GroupScreen.dart';
 
 class TabControllerWidget extends StatefulWidget {
   TabControllerWidget({Key key}) : super(key: key);
@@ -19,13 +21,11 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
     MessagesScreen(),
     EventsScreen(),
     Text(
-      'Groups',
+      '',
       style: optionStyle,
     ),
-    Text(
-      'Find People',
-      style: optionStyle,
-    ),
+    GroupScreen(),
+    FindPeopleScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -58,7 +58,7 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
       bottomNavigationBar: BottomAppBar(
         shape: CircularNotchedRectangle(),
         color: Colors.red,
-        notchMargin: 4,
+        notchMargin: 5,
         clipBehavior: Clip.antiAlias,
         child: BottomNavigationBar(
           showUnselectedLabels: true,

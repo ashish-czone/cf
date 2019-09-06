@@ -22,6 +22,9 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
 
   final _formKey = GlobalKey<FormState>();
   final _formKey1 = GlobalKey<FormState>();
+  final _formKey2 = GlobalKey<FormState>();
+  final _formKey3 = GlobalKey<FormState>();
+
 
   TextEditingController _questionController = TextEditingController();
   TextEditingController _multipleAnswerController = TextEditingController();
@@ -192,8 +195,13 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                             decoration: InputDecoration(
                               labelText: 'Answer',
                               isDense: true,
-
                             ),
+                            validator: (value) {
+                              if (value.isEmpty) {
+                                return 'Please answer';
+                              }
+                              return null;
+                            },
                           ),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
@@ -214,12 +222,18 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                   dropdownValues == 'SingleSelect' ? AlertDialog(
                     title: Text(dropdownValues),
                     content: Form(
-                      key: _formKey1,
+                      key: _formKey2,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           TextFormField(
                             controller: _multipleAnswerController,
+                            validator: (value) {
+                              if (value.isEmpty) {
+                                return 'Please answer';
+                              }
+                              return null;
+                            },
                             decoration: InputDecoration(
                               labelText: 'Answer',
                               isDense: true,
@@ -232,7 +246,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                               child: Text("Submit"),
                               onPressed: () {
                                 addChild();
-                                _formKey1.currentState.reset();
+                                _formKey2.currentState.reset();
                               },
                             ),
                           )
@@ -245,12 +259,18 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                   dropdownValues == 'FreeText' ? AlertDialog(
                     title: Text(dropdownValues),
                     content: Form(
-                      key: _formKey1,
+                      key: _formKey3,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           TextFormField(
                             controller: _multipleAnswerController,
+                            validator: (value) {
+                              if (value.isEmpty) {
+                                return 'Please answer';
+                              }
+                              return null;
+                            },
                             decoration: InputDecoration(
                               labelText: 'Answer',
                               isDense: true,
@@ -263,7 +283,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                               child: Text("Submit"),
                               onPressed: () {
                                 addChild();
-                                _formKey1.currentState.reset();
+                                _formKey3.currentState.reset();
                               },
                             ),
                           )
