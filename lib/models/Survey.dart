@@ -2,31 +2,41 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 
 class Choice {
-  String name;
+  String answer;
 
-  Choice({this.name});
+  Choice({this.answer});
 
   Choice.fromJson(Map<String, dynamic> json)
-      :name = json['name']
+      :answer = json['answer']
   ;
 
   Map<String, dynamic> toJson() =>
       {
-        'name': name
+        'answer': answer
       };
+}
+
+class Attempt{
+  String userId;
+  String answer;
+  DateTime createdAt;
+  Attempt({this.userId, this.answer, this.createdAt});
 }
 
 class Survey {
 
+  String id;
   String question;
-  String answer;
+  String questionType;
   List<Choice> choices = List();
+  Attempt attempt;
 
-  Survey({this.question, this.answer, this.choices});
+  Survey({this.id, this.attempt,this.question, this.questionType, this.choices});
 
   Survey.fromJson(Map<String, dynamic> json)
       :question = json['question'],
-        answer = json['answer'],
+        id = json["_id"],
+        questionType = json['questionType'],
         choices = (json['children'] as List).map((value){
           return Choice.fromJson(value);
         }).toList()
@@ -43,6 +53,6 @@ class Survey {
           return value.toJson();
         }).toList(),
         "question": question,
-        "answer": answer,
+        "questionType": questionType,
       };
 }

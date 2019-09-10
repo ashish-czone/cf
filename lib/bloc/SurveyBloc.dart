@@ -39,6 +39,18 @@ class SurveyBloc{
 
   }
 
+  Future<Map> surveyAnswer(String answer, String id) async{
+    var token = await authBloc.getToken();
+    Map jsonData = await ApiProvider.post("survey",
+        {
+          "userId": token.userId,
+          "surveyId": id,
+          "answer": answer
+        });
+    return jsonData;
+
+  }
+
 
   Future<DataList<Survey>> getSurveys() async{
 

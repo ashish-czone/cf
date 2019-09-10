@@ -21,25 +21,12 @@ class CreateSurveyScreen extends StatefulWidget {
 class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
 
   final _formKey = GlobalKey<FormState>();
-  final _formKey1 = GlobalKey<FormState>();
-  final _formKey2 = GlobalKey<FormState>();
-  final _formKey3 = GlobalKey<FormState>();
 
 
   TextEditingController _questionController = TextEditingController();
-  TextEditingController _multipleAnswerController = TextEditingController();
-  TextEditingController _freeTextController = TextEditingController();
+  List<TextEditingController> _multipleAnswerControllers = List();
 
   Status status;
-
-  @override
-  void initState() {
-    setState(() {
-      _radioValue = "isPublic";
-    });
-    super.initState();
-  }
-
 
   List<Choice> choices = List();
 
@@ -49,25 +36,74 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
   bool toggle = false;
 
   void addChild(){
+    _multipleAnswerControllers.add(TextEditingController());
     this.setState((){
       choices.add(Choice(
-        name: _multipleAnswerController.text
+        answer: _multipleAnswerControllers.last.text
       ));
     });
-//    Navigator.of(context).pop();
   }
 
 
   void removeChild(Choice choice){
+    _multipleAnswerControllers.removeAt(choices.indexOf(choice));
     this.setState((){
       choices.remove(choice);
     });
   }
 
-  String _radioValue; //Initial definition of radio button value
-  String choice;
+//  String choice;
   String dropdownValues;
 
+
+//  Future<String> _asyncInputDialog(BuildContext context) async {
+//
+//    return showDialog<String>(
+//      context: context,
+//      barrierDismissible: true, // dialog is dismissible with a tap on the barrier
+//      builder: (BuildContext context) {
+//        return AlertDialog(
+//          title: Text(dropdownValues),
+//          content: Form(
+//            key: _formKey2,
+//            child: Column(
+//              mainAxisSize: MainAxisSize.min,
+//              children: <Widget>[
+//                TextFormField(
+//                  controller: _multipleAnswerController,
+//                  validator: (value) {
+//                    if (value.isEmpty) {
+//                      return 'Please answer';
+//                    }
+//                    return null;
+//                  },
+//                  decoration: InputDecoration(
+//                    labelText: 'Answer',
+//                    isDense: true,
+//
+//                  ),
+//                ),
+//                Padding(
+//                  padding: const EdgeInsets.all(8.0),
+//                  child: RaisedButton(
+//                    child: Text("Submit"),
+//                    onPressed: () {
+//                      if (_formKey2.currentState.validate()) {
+//                        addChild();
+//                        _formKey2.currentState.reset();
+//                        Navigator.of(context).pop();
+//                      }
+//                    },
+//                  ),
+//                )
+//              ],
+//            ),
+//          ),
+//
+//        );
+//      },
+//    );
+//  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +122,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Padding(
-                    padding: EdgeInsets.all(8.0),
+                    padding: EdgeInsets.all(0.0),
                     child: Row(
                       children: <Widget>[
                         Expanded(
@@ -99,31 +135,30 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                             style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                             validator: (value){
                               if (value.isEmpty) {
-                                return 'Please enter question';
+                                return 'Please Enter Question';
                               }
                               return null;
                             },
                           ),
                           flex: 6,
                         )
-
                       ],
                     ),
                   ),
 
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 0.0),
                     child: Row(
                       children: <Widget>[
-                        Expanded(child: Text("Answer: "), flex: 1,),
-                        DropdownButton<String>(
+                        Expanded(child: Text("Answer Type: "), flex: 4,),
+                        Expanded(child: DropdownButton<String>(
                             value: dropdownValues,
                             onChanged: (String newValue) {
                               setState(() {
                                 dropdownValues = newValue;
                               });
                             },
-                            items: <String>['SingleSelect','MultipleSelect', 'FreeText']
+                            items: <String>['Select', 'Free Text', 'Single Selection','Multiple Selection']
                                 .map<DropdownMenuItem<String>>((String value) {
                               return DropdownMenuItem<String>(
                                 value: value,
@@ -132,166 +167,76 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                             })
                                 .toList(),
                           ),
+                          flex: 6,
+                        ),
                       ],
                     ),
                   ),
 
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 20.0),
-                    child: Column(
+                  (dropdownValues == 'Single Selection' || dropdownValues == 'Multiple Selection') ?
+                  Column(
+                    children: [
+                      Column(
                       children: <Widget>[
                         Padding(
                           padding: EdgeInsets.all(0.0),
                           child: Row(
                             children: <Widget>[
                               Expanded(
-                                child: Text("Choice",
+                                child: Text("Choice:",
                                   style: TextStyle(fontSize: 15.0),),
                                 flex: 1,
                               ),
                               Expanded(
-                                child: Text("Action",
-                                  style: TextStyle(fontSize: 15.0),),
+                                child: RaisedButton(
+                                  onPressed: (){
+                                    addChild();
+                                  },
+                                  child: Text(
+                                      'Add +',
+                                      style: TextStyle(fontSize: 20)
+                                  ),
+                                ),
                               ),
                             ],
                           ),
                         ),
                       ],
-                    ),
-                  ),
+                    )
+      ],
+                  )
+                  : Container(),
 
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+
+
+                  (dropdownValues == 'Single Selection' || dropdownValues == 'Multiple Selection') ? Container(
                     child: Column(
                       children: choices.map((Choice choice){
+                        int index = choices.indexOf(choice);
                         return Row(
                           children: <Widget>[
-                            Expanded( child: Text(choice.name,
-                              style: TextStyle(fontSize: 15.0),
+                            Expanded( child: TextFormField(
+                              controller: _multipleAnswerControllers[index],
+                              validator: (value) {
+                                if (value.isEmpty) {
+                                  return 'Please Enter Text';
+                                }
+                                return null;
+                              },
+                              decoration: InputDecoration(
+                                labelText: 'Answer',
+                                isDense: true,
+                              ),
                             ), flex: 1,),
                             GestureDetector(onTap: (){
                               removeChild(choice);
                             }, child: Icon(Icons.remove_circle_outline),),
-                            dropdownValues == 'MultipleSelect' ? GestureDetector(onTap: (){
-                              this.setState((){
-                                dropdownValues = 'MultipleSelect';
-                              });
-                            }, child: Icon(Icons.add),) : Container(),
                           ],
                         );
                       }).toList(),
                     ),
-                  ),
+                  ): Container(),
 
-                  dropdownValues == 'MultipleSelect' ? AlertDialog(
-                    title: Text(dropdownValues),
-                    content: Form(
-                      key: _formKey1,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          TextFormField(
-                            controller: _multipleAnswerController,
-                            decoration: InputDecoration(
-                              labelText: 'Answer',
-                              isDense: true,
-                            ),
-                            validator: (value) {
-                              if (value.isEmpty) {
-                                return 'Please answer';
-                              }
-                              return null;
-                            },
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: RaisedButton(
-                              child: Text("Submit"),
-                              onPressed: () {
-                                addChild();
-                                _formKey1.currentState.reset();
-                              },
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-
-                  ) : Container(),
-
-                  dropdownValues == 'SingleSelect' ? AlertDialog(
-                    title: Text(dropdownValues),
-                    content: Form(
-                      key: _formKey2,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          TextFormField(
-                            controller: _multipleAnswerController,
-                            validator: (value) {
-                              if (value.isEmpty) {
-                                return 'Please answer';
-                              }
-                              return null;
-                            },
-                            decoration: InputDecoration(
-                              labelText: 'Answer',
-                              isDense: true,
-
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: RaisedButton(
-                              child: Text("Submit"),
-                              onPressed: () {
-                                addChild();
-                                _formKey2.currentState.reset();
-                              },
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-
-                  ) : Container(),
-
-                  dropdownValues == 'FreeText' ? AlertDialog(
-                    title: Text(dropdownValues),
-                    content: Form(
-                      key: _formKey3,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          TextFormField(
-                            controller: _multipleAnswerController,
-                            validator: (value) {
-                              if (value.isEmpty) {
-                                return 'Please answer';
-                              }
-                              return null;
-                            },
-                            decoration: InputDecoration(
-                              labelText: 'Answer',
-                              isDense: true,
-
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: RaisedButton(
-                              child: Text("Submit"),
-                              onPressed: () {
-                                addChild();
-                                _formKey3.currentState.reset();
-                              },
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-
-                  ) : Container(),
 
                   Container(
                       child: Center(
@@ -300,10 +245,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 8.0),
-                                  child: Text("Submit"),
-                                ),
+                                Text("Submit"),
                                 SizedBox(
                                   child: CircularProgressIndicator(
                                     backgroundColor: Colors.white,
@@ -312,14 +254,19 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                                   width: 20.0,
                                 ),
                               ],
-                            ): Text("Submit"),
+                            ): Container(
+                              child: Text("Submit"),
+                            ),
                           onPressed: status == Status.PENDING? null: () async {
                             if (_formKey.currentState.validate()) {
                               this.setState((){
                                 status = Status.PENDING;
                               });
                               survey.question = _questionController.text;
-                              survey.choices = choices;
+                              survey.choices = _multipleAnswerControllers.map((controller){
+                                return Choice(answer: controller.text);
+                              }).toList();
+                              survey.questionType = dropdownValues;
 
                               var response = await surveyBloc.addSurvey(survey);
                               if(response["error"] != null){

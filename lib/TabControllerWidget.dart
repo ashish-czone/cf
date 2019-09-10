@@ -46,7 +46,7 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
             onPressed: () {
               Navigator.push(context, MaterialPageRoute(builder: (context) => CreateSurveyScreen()));
             },
-            child: Text("Create Survey", style: TextStyle(fontSize: 15.0),),
+            child: Text("Create Survey", style: TextStyle(fontSize: 17.0),),
             shape: CircleBorder(side: BorderSide(color: Colors.transparent)),
           ),
         ],

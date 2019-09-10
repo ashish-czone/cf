@@ -651,7 +651,6 @@ class _NewEventScreenState extends State<NewEventScreen> {
                             itemBuilder: (context, index){
                               return Row(
                                 children: <Widget>[
-
                                   Checkbox(
                                     value: event.neighborhoods.indexOf(Neighborhood.values[index]) != -1,
                                     onChanged: (bool value){
