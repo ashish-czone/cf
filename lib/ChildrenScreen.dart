@@ -51,8 +51,6 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
   int changedCount = 0;
   int savedCount = 0;
 
-  String error;
-
   bool isAddNew = true;
   final _formKey = GlobalKey<FormState>();
 
@@ -101,14 +99,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text(status == Status.ERROR ? error : '',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.red, fontSize: 16.0),),
-                ),
-              ),
+
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 15.0),
                 child: Column(
@@ -418,7 +409,6 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                       if(response['error'] != null){
                         setState(() {
                           status = Status.ERROR;
-                          error = response['error'];
                         });
                       }else{
                         Navigator.push(context, MaterialPageRoute(builder: (context) => LoginSuccessScreen()));

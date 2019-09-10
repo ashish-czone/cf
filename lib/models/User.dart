@@ -29,6 +29,7 @@ class Child{
 class User {
   String id;
   String username;
+  String firstname;
   String lastname;
   String spouseFirstName;
   String spouseLastName;
@@ -45,17 +46,17 @@ class User {
   String approximateAddress;
   String gender;
   DateTime dob;
-  String age;
   String url;
   List<Child> children = List();
 
 
-  User({this.children, this.spouseDob, this.spouseFirstName, this.spouseGender, this.spouseLastName,
+  User({this.children, this.firstname,this.spouseDob, this.spouseFirstName, this.spouseGender, this.spouseLastName,
     this.lastname, this.username, this.email, this.approximateAddress, this.state, this.city, this.zip,
-    this.neighborhood, this.gender, this.dob, this.age, this.url});
+    this.neighborhood, this.gender, this.dob, this.url});
 
   User.fromJson(Map<String, dynamic> json)
       : id = json['_id'],
+        firstname = json['firstname'],
         username = json['username'],
         lastname = json['lastname'],
         children = (json['children'] as List).map((value){
@@ -76,7 +77,6 @@ class User {
         approximateAddress = json['approximateAddress'],
         gender = json['gender'],
         dob = json['dob'] != null ? DateTime.parse(json['dob']):null,
-        age = json['age'],
         url = json['url'];
 
   Map<String, dynamic> toJson() =>
@@ -89,6 +89,7 @@ class User {
         'spouseGender': spouseGender,
         'spouseDob': spouseDob != null ? spouseDob.toString() : null,
         'username': username,
+        'firstname': firstname,
         'lastname': lastname,
         'email': email,
         'phone' : phone,
@@ -101,7 +102,6 @@ class User {
         'approximateAddress': approximateAddress,
         'gender': gender,
         'dob': dob != null ? dob.toString() : null,
-        'age': age,
         'url': url,
       };
 }

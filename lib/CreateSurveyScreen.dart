@@ -24,7 +24,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
 
 
   TextEditingController _questionController = TextEditingController();
-  List<TextEditingController> _multipleAnswerControllers = List();
+  List<TextEditingController> _multipleAndSingleAnswerControllers = List();
 
   Status status;
 
@@ -36,17 +36,17 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
   bool toggle = false;
 
   void addChild(){
-    _multipleAnswerControllers.add(TextEditingController());
+    _multipleAndSingleAnswerControllers.add(TextEditingController());
     this.setState((){
       choices.add(Choice(
-        answer: _multipleAnswerControllers.last.text
+        text: _multipleAndSingleAnswerControllers.last.text
       ));
     });
   }
 
 
   void removeChild(Choice choice){
-    _multipleAnswerControllers.removeAt(choices.indexOf(choice));
+    _multipleAndSingleAnswerControllers.removeAt(choices.indexOf(choice));
     this.setState((){
       choices.remove(choice);
     });
@@ -216,7 +216,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                         return Row(
                           children: <Widget>[
                             Expanded( child: TextFormField(
-                              controller: _multipleAnswerControllers[index],
+                              controller: _multipleAndSingleAnswerControllers[index],
                               validator: (value) {
                                 if (value.isEmpty) {
                                   return 'Please Enter Text';
@@ -263,8 +263,8 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                                 status = Status.PENDING;
                               });
                               survey.question = _questionController.text;
-                              survey.choices = _multipleAnswerControllers.map((controller){
-                                return Choice(answer: controller.text);
+                              survey.choices = _multipleAndSingleAnswerControllers.map((controller){
+                                return Choice(text: controller.text);
                               }).toList();
                               survey.questionType = dropdownValues;
 

@@ -39,16 +39,37 @@ class SurveyBloc{
 
   }
 
-  Future<Map> surveyAnswer(String answer, String id) async{
+  Future<Map> surveyFreeTextAnswer(String freeText, String id) async{
     var token = await authBloc.getToken();
-    Map jsonData = await ApiProvider.post("survey",
+    Map jsonData = await ApiProvider.post("surveyanswer",
         {
           "userId": token.userId,
           "surveyId": id,
-          "answer": answer
+          "freeText": freeText
         });
     return jsonData;
+  }
 
+  Future<Map> surveySingleAnswer(String singleSelection, String id) async{
+    var token = await authBloc.getToken();
+    Map jsonData = await ApiProvider.post("surveyanswer",
+        {
+          "userId": token.userId,
+          "surveyId": id,
+          "singleSelection": singleSelection
+        });
+    return jsonData;
+  }
+
+  Future<Map> surveyMultipleAnswer(List<String> multipleSelection, String id) async{
+    var token = await authBloc.getToken();
+    Map jsonData = await ApiProvider.post("surveyanswer",
+        {
+          "userId": token.userId,
+          "surveyId": id,
+          "multipleSelection": multipleSelection
+        });
+    return jsonData;
   }
 
 

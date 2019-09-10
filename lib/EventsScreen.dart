@@ -73,15 +73,17 @@ class _EventsScreenState extends State<EventsScreen> {
                     );
                   } else {
                     if(snapshot.hasData){
-                      return ListView.builder(
-                          itemCount: snapshot.data.data.length,
-                          itemBuilder: (BuildContext context, int index) {
-                            return EventTile(
+                      if(snapshot.data.data.length > 0){
+                        return ListView.builder(
+                            itemCount: snapshot.data.data.length,
+                            itemBuilder: (BuildContext context, int index) {
+                              return EventTile(
                                 event: snapshot.data.data[index],
-                            );
-                          });
-                    }else{
-                      return Text("No Events found!");
+                              );
+                            });
+                      } else {
+                        return Text("No Events found!", style: TextStyle(fontSize: 18.0, color: Colors.blue),);
+                      }
                     }
 
                   }

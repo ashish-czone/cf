@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'AddressScreen.dart';
 import 'RegisterContainer.dart';
 import 'models/User.dart';
 import 'bloc/AuthBloc.dart';
+
+enum Status {
+  PENDING,
+  SUCCESS,
+  ERROR
+}
 
 class RegisterScreen extends StatefulWidget {
 
@@ -19,10 +26,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   TextEditingController _phoneController = TextEditingController();
   TextEditingController _firstNameController = TextEditingController();
+  TextEditingController _userNameController = TextEditingController();
   TextEditingController _lastNameController = TextEditingController();
   TextEditingController _emailController = TextEditingController();
   TextEditingController _passwordController = TextEditingController();
   GlobalKey<FormState> _formKey2 = GlobalKey<FormState>();
+
+  Status status;
+  String error;
 
   bool _obscureText = true;
 
@@ -57,6 +68,26 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 30.0, left: 20.0, bottom: 10.0),
                   child: Text("Your name, ID and password", style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                  child: TextFormField(
+                    controller: _userNameController,
+                    style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                    validator: (value){
+                      if (value.isEmpty) {
+                        return 'Please enter some text';
+                      }
+                      return null;
+                    },
+                    decoration: InputDecoration(
+                      labelText: 'User Name',
+                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                      //hintText: 'Enter your First Name',
+                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                      isDense: true,
+                    ),
+                  ),
                 ),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -166,17 +197,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 Container(
                   margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
                   child: RaisedButton(
-                    onPressed: () {
+                    onPressed: () async{
                       if(_formKey2.currentState.validate()){
+                        this.setState((){
+                          status = Status.PENDING;
+                        });
+
                         final MyInheritedWidgetState state = MyInheritedWidget.of(context);
-                        state.user.username = _firstNameController.text;
+                        state.user.username = _userNameController.text;
+                        state.user.firstname = _firstNameController.text;
                         state.user.lastname = _lastNameController.text;
                         state.user.phone = _phoneController.text;
                         state.user.password = _passwordController.text;
                         state.user.email = _emailController.text;
 
-                        widget.pageController.animateToPage(1, duration: const Duration(milliseconds: 400),
-                            curve: Curves.easeInOut);
+                        var response = await authBloc.checkUserName(_userNameController.text);
+                        if(response["error"] != null){
+                          this.setState((){
+                            status = Status.ERROR;
+                          });
+                          Fluttertoast.showToast(msg: response['error']);
+                        }else{
+                          widget.pageController.animateToPage(1, duration: const Duration(milliseconds: 400),
+                              curve: Curves.easeInOut);
+                        }
                       }
                     },
                     elevation: 8.0,
@@ -201,12 +245,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         borderRadius: BorderRadius.circular(25.0),
                       ),
                       child: Center(
-                        child: Text("Next",
+                        child: status == Status.PENDING?
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8.0),
+                              child: Text("Next",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 20,
+                                ),),
+                            ),
+                            SizedBox(
+                              child: CircularProgressIndicator(
+//                            backgroundColor: Colors.white,
+                              ),
+                              height: 20.0,
+                              width: 20.0,
+                            ),
+                          ],
+                        ): Text("Next",
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 20,
-                          ),
-                        ),
+                          ),),
                       ),
                     ),
                   ),

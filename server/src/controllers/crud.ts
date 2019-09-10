@@ -81,7 +81,7 @@ export abstract class Crud<T extends mongoose.Document> {
             const coupons = await coupon.save();
             res.json(coupons);
         } catch(err) {
-            res.json(err);
+            res.json({error: err});
         }        
     };
 

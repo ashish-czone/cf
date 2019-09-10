@@ -3,6 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:cf/EventScreen.dart';
 import 'package:cf/models/Survey.dart';
 import 'package:cf/bloc/SurveyBloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+
+enum Status {
+  PENDING,
+  SUCCESS,
+  ERROR
+}
 
 class MessageTile extends StatefulWidget{
 
@@ -17,13 +24,19 @@ class MessageTile extends StatefulWidget{
 class _MessageTileState extends State<MessageTile> {
   final _formKey = GlobalKey<FormState>();
 
+  Status status;
+
   TextEditingController _freeTextController = TextEditingController();
 
-  bool monVal = false;
+//  bool monVal = false;
 
   List<Choice> choice = List();
 
+  Attempt attempt = Attempt();
+
   String radioSelection;
+
+
   List<String> checkboxSelections = List();
 
   Future<String> _asyncInputDialog(BuildContext context) async {
@@ -32,124 +45,155 @@ class _MessageTileState extends State<MessageTile> {
       context: context,
       barrierDismissible: true, // dialog is dismissible with a tap on the barrier
       builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text("Survey"),
-          content: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                widget.survey.questionType == 'Free Text' ? TextFormField(
-                  controller: _freeTextController,
-                  validator: (value) {
-                    if (value.isEmpty) {
-                      return 'Please Enter Text';
-                    }
-                    return null;
-                  },
-                  decoration: InputDecoration(
-                    labelText: 'Answer',
-                    isDense: true,
-
-                  ),
-                ) : Container(),
-
-                widget.survey.questionType == 'Single Selection' ? Container(
-                    padding: EdgeInsets.symmetric(horizontal: 0.0),
-                    child: Column(
-                      children: widget.survey.choices.map((Choice choice){
-                        return Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Container(
-                                padding: EdgeInsets.only(left: 10.0),
-                                child: Text(
-                                  choice.answer,
-                                  style: TextStyle(
-                                    fontSize: 16.0,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(right: 10.0),
-                              child: Radio(
-                                value: choice.answer,
-                                groupValue: radioSelection,
-                                onChanged: (String val){
-                                  setState(() {
-                                    radioSelection = val;
-                                  });
-                                },
-                              ),
-                            )
-                          ],
-                        );
-                      }).toList(),
-                    )) : Container(),
-
-                widget.survey.questionType == 'Multiple Selection' ?
-                Container(
-                    padding: EdgeInsets.symmetric(horizontal: 0.0),
-                    child: Column(
-                      children: widget.survey.choices.map((Choice choice){
-                        return Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Container(
-                                padding: EdgeInsets.only(left: 10.0),
-                                child: Text(
-                                  choice.answer,
-                                  style: TextStyle(
-                                    fontSize: 16.0,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(right: 10.0),
-                              child: Checkbox(
-                                value: true,
-                                onChanged: (value){
-                                  if(value){
-                                    checkboxSelections.add(choice.answer);
-                                  }else{
-                                    checkboxSelections.remove(choice.answer);
-                                  }
-                                },
-                              ),
-                            ),
-                          ],
-                        );
-                      }).toList(),
-                    ))
-                    : Container(),
-
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: RaisedButton(
-                    child: Text("Submit"),
-                    onPressed: () async{
-                      if (_formKey.currentState.validate()) {
-//                        addChild();
-                        if(widget.survey.questionType == 'Free Text'){
-                          Map<String, dynamic> response = await surveyBloc.surveyAnswer(_freeTextController.text, widget.survey.id);
-                        } else if(widget.survey.questionType == "Single Selection"){
-                          Map<String, dynamic> response = await surveyBloc.surveyAnswer(radioSelection, widget.survey.id);
-                        } else if(widget.survey.questionType == 'Multiple Selection'){
-//                          Map<String, dynamic> response = await surveyBloc.surveyAnswer(checkboxSelections, widget.survey.id);
-                        } else {
-                          return null;
+        return StatefulBuilder(
+          builder: (context, setDialogState){
+            return AlertDialog(
+              title: Text("Survey"),
+              content: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    widget.survey.questionType == 'Free Text' ? TextFormField(
+                      controller: _freeTextController,
+                      validator: (value) {
+                        if (value.isEmpty) {
+                          return 'Please Enter Text';
                         }
-                        _formKey.currentState.reset();
-                        Navigator.of(context).pop();
-                      }
-                    },
-                  ),
-                )
-              ],
-            ),
-          ),
+                        return null;
+                      },
+                      decoration: InputDecoration(
+                        labelText: 'Answer',
+                        isDense: true,
+
+                      ),
+                    ) : Container(),
+
+                    widget.survey.questionType == 'Single Selection' ? Container(
+                        padding: EdgeInsets.symmetric(horizontal: 0.0),
+                        child: Column(
+                          children: widget.survey.choices.map((Choice choice){
+                            return Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: Container(
+                                    padding: EdgeInsets.only(left: 10.0),
+                                    child: Text(
+                                      choice.text,
+                                      style: TextStyle(
+                                        fontSize: 16.0,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  padding: EdgeInsets.only(right: 10.0),
+                                  child: Radio(
+                                    value: choice.text,
+                                    groupValue: radioSelection,
+                                    onChanged: (String value){
+                                      setDialogState((){
+                                        radioSelection = value;
+                                      });
+                                    },
+                                  ),
+                                )
+                              ],
+                            );
+                          }).toList(),
+                        )) : Container(),
+
+                    widget.survey.questionType == 'Multiple Selection' ?
+                    Container(
+                        padding: EdgeInsets.symmetric(horizontal: 0.0),
+                        child: Column(
+                          children: widget.survey.choices.map((Choice choice){
+                            return Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: Container(
+                                    padding: EdgeInsets.only(left: 10.0),
+                                    child: Text(
+                                      choice.text,
+                                      style: TextStyle(
+                                        fontSize: 16.0,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  padding: EdgeInsets.only(right: 10.0),
+                                  child: Checkbox(
+                                    value: checkboxSelections.indexOf(choice.text) != -1,
+                                    onChanged: (value){
+                                      if(value){
+                                        setDialogState((){
+                                          checkboxSelections.add(choice.text);
+                                        });
+                                      }else{
+                                        setDialogState((){
+                                          checkboxSelections.remove(choice.text);
+                                        });
+                                      }
+                                    },
+                                  ),
+                                ),
+                              ],
+                            );
+                          }).toList(),
+                        ))
+                        : Container(),
+
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: RaisedButton(
+                        child: Text("Submit"),
+                        onPressed: () async{
+                          if (_formKey.currentState.validate()) {
+                            this.setState((){
+                              status = Status.PENDING;
+                            });
+                            if(widget.survey.questionType == 'Free Text'){
+                              Map<String, dynamic> response = await surveyBloc.surveyFreeTextAnswer(_freeTextController.text, widget.survey.id);
+                              if(response["error"] != null){
+                                this.setState((){
+                                  status = Status.ERROR;
+                                });
+                              } else {
+                                Fluttertoast.showToast(msg: "Success submit survey");
+                              }
+                            } else if(widget.survey.questionType == "Single Selection"){
+                              Map<String, dynamic> response = await surveyBloc.surveySingleAnswer(radioSelection, widget.survey.id);
+                              if(response["error"] != null){
+                                this.setState((){
+                                  status = Status.ERROR;
+                                });
+                              } else {
+                                Fluttertoast.showToast(msg: "Success Submit Survey");
+                              }
+                            } else if(widget.survey.questionType == 'Multiple Selection'){
+                              Map<String, dynamic> response = await surveyBloc.surveyMultipleAnswer(checkboxSelections, widget.survey.id);
+                              if(response["error"] != null){
+                                this.setState((){
+                                  status = Status.ERROR;
+                                });
+                              } else {
+                                Fluttertoast.showToast(msg: "Success Submit Survey");
+                              }
+                            } else {
+                              return null;
+                            }
+                            _formKey.currentState.reset();
+                            Navigator.of(context).pop();
+                          }
+                        },
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            );
+          }
         );
       },
     );

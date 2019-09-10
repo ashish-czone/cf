@@ -111,6 +111,28 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
 };
 
 /**
+ * check user name
+ */
+export const checkUserName = (req: Request, res: Response, next: NextFunction) => {
+
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.json(errors);        
+    }
+
+    User.findOne({ username: req.body.username }, (err, existingUser) => {
+        if (err) { return next(err); }
+        if (existingUser) {
+            res.json({ error: "Username already exists." });
+        }
+    })
+    .exec()
+    .then(response => res.status(200).json({sucess: true}))
+    .catch(error => res.status(400).json({error: error}));
+};
+
+/**
  * GET /account
  * Profile page.
  */

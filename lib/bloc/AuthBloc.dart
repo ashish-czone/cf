@@ -78,6 +78,13 @@ class AuthBloc{
     return response;
   }
 
+  Future<Map<String, dynamic>> checkUserName(String username) async{
+    var jsonData = {
+      "username": username
+    };
+    final response = await ApiProvider.post("checkusername", jsonData);
+    return response;
+  }
 
   void dispose(){
     _streamController.close();
