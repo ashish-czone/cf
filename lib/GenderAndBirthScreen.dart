@@ -133,6 +133,7 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
                             });
                             return genderAndBirthDob;
                           },
+                          validator: (date) => date == null ? 'Please Enter DOB' : null,
                         ),
                         flex: 6,
                       )

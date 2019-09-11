@@ -77,21 +77,20 @@ class _EventsScreenState extends State<EventsScreen> {
                         return ListView.builder(
                             itemCount: snapshot.data.data.length,
                             itemBuilder: (BuildContext context, int index) {
-                              return EventTile(
-                                event: snapshot.data.data[index],
-                              );
+
+                                return EventTile(
+                                  event: snapshot.data.data[index],
+                                  bgcolor: (index % 2) == 0 ? Colors.blueGrey[50] : Colors.white,
+                                );
                             });
                       } else {
                         return Text("No Events found!", style: TextStyle(fontSize: 18.0, color: Colors.blue),);
                       }
                     }
-
                   }
-
               }
               return Container();
             })),
-
       ],
     );
   }
@@ -100,7 +99,8 @@ class _EventsScreenState extends State<EventsScreen> {
 class EventTile extends StatefulWidget {
 
   final Event event;
-  EventTile({this.event});
+  final Color bgcolor;
+  EventTile({this.event, this.bgcolor});
 
   @override
   _EventTileState createState() => _EventTileState();
@@ -126,107 +126,114 @@ class _EventTileState extends State<EventTile> {
               context, MaterialPageRoute(builder: (context) => EventScreen(event: widget.event,))
           );
         },
-        child: Padding(
-          padding: EdgeInsets.all(15.0),
-          child: Column(
-            children: <Widget>[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Padding(
-                    padding: EdgeInsets.only(right: 10.0),
-                    child: Column(
+        child: Card(
+          //shape: Theme.of(context).cardTheme.shape,
+          elevation: 2.0,
+          color: widget.bgcolor,
+          child: Container(
+            padding: EdgeInsets.all(15.0),
+            child: Column(
+              children: <Widget>[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Container(
+                      width: 140,
+                      padding: EdgeInsets.only(right: 10.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 10.0),
+                            child: Text(DateFormat('EEEEE', 'en_US').format(widget.event.date),
+                              style: TextStyle(
+                              fontSize: 24.0,
+                              fontWeight: FontWeight.w600,
+                            ),),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8.0),
+                            child: Text(DateFormat('jm', 'en_US').format(widget.event.date), style: TextStyle(fontWeight: FontWeight.bold),),
+                          ),
+                          Text("8/5")
+                        ],
+                      ),
+                    ),
+                    Expanded(child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Padding(
-                          padding: EdgeInsets.only(top: 5.0, bottom: 10.0),
-                          child: Text(DateFormat('EEEEE', 'en_US').format(widget.event.date), style: TextStyle(
-                            fontSize: 24.0,
-                            fontWeight: FontWeight.w600,
+                          padding: const EdgeInsets.only(bottom: 6.0),
+                          child: Text("Play Time - Monday afternoons", style: TextStyle(
+                              fontSize: 17.0
                           ),),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
-                          child: Text(DateFormat('jm', 'en_US').format(widget.event.date), style: TextStyle(fontWeight: FontWeight.bold),),
+                          padding: const EdgeInsets.only(bottom: 4.0),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(child: Text(widget.event.organizer)),
+                              Padding(
+                                padding: const EdgeInsets.only(right:8.0),
+                                child: Text(widget.event.location),
+                              )
+                            ],
+                          ),
                         ),
-                        Text("8/5")
-                      ],
-                    ),
-                  ),
-                  Expanded(child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 6.0),
-                        child: Text("Play Time - Monday afternoons", style: TextStyle(
-                            fontSize: 17.0
-                        ),),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 4.0),
-                        child: Row(
+//                      Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
+                        Row(
+                          children: widget.event.publicInvitationConditions.map((PublicInviteCondition v){
+                            var age = "";
+                            if(v.range ==  Range.Between) {
+                              age = '${v.ages[0]} - ${v.ages[1]}';
+
+                            }else if(v.range == Range.Over){
+                              age = "Over ${v.ages[0]}";
+                            }else if(v.range == Range.Under){
+                              age = "Under ${v.ages[0]}";
+                            }
+
+                            return Text('${enumToString(v.userType)} ($age)'
+                              , textAlign: TextAlign.left,);
+                          }).toList(),
+                        ),
+                        Row(
                           children: <Widget>[
-                            Expanded(child: Text(widget.event.organizer)),
-                            Padding(
-                              padding: const EdgeInsets.only(right:8.0),
-                              child: Text(widget.event.location),
+                            Expanded(child: Text("Recurring")),
+                            Row(
+                              children: <Widget>[
+                                Text("RSVP:"),
+                                DropdownButtonHideUnderline(child: DropdownButton<String>(
+
+                                  value: dropdownValue,
+                                  onChanged: (String newValue) {
+                                    setState(() {
+                                      dropdownValue = newValue;
+                                    });
+                                    eventBloc.updateRSVP(widget.event.id, dropdownValue);
+                                  },
+                                  items: <String>['select','Going', 'Maybe', 'No']
+                                      .map<DropdownMenuItem<String>>((String value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value,
+                                      child: Text(value),
+                                    );
+                                  }).toList(),
+
+                                ),)
+
+                              ],
                             )
                           ],
-                        ),
-                      ),
-//                      Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
-                      Row(
-                        children: widget.event.publicInvitationConditions.map((PublicInviteCondition v){
-                        var age = "";
-                        if(v.range ==  Range.Between) {
-                          age = '${v.ages[0]} - ${v.ages[1]}';
-
-                        }else if(v.range == Range.Over){
-                          age = "Over ${v.ages[0]}";
-                        }else if(v.range == Range.Under){
-                          age = "Under ${v.ages[0]}";
-                        }
-
-                        return Text('${enumToString(v.userType)} ($age)'
-                              , textAlign: TextAlign.left,);
-                        }).toList(),
-                      ),
-                      Row(
-                        children: <Widget>[
-                          Expanded(child: Text("Recurring")),
-                          Row(
-                            children: <Widget>[
-                              Text("RSVP:"),
-                              DropdownButtonHideUnderline(child: DropdownButton<String>(
-
-                                value: dropdownValue,
-                                onChanged: (String newValue) {
-                                  setState(() {
-                                    dropdownValue = newValue;
-                                  });
-                                  eventBloc.updateRSVP(widget.event.id, dropdownValue);
-                                },
-                                items: <String>['select','Going', 'Maybe', 'No']
-                                    .map<DropdownMenuItem<String>>((String value) {
-                                  return DropdownMenuItem<String>(
-                                    value: value,
-                                    child: Text(value),
-                                  );
-                                }).toList(),
-
-                              ),)
-
-                            ],
-                          )
-                        ],
-                      )
-                    ],
-                  ))
-                ],
-              ),
-              Divider(height: 6,)
-            ],
-          ),
-        ));
+                        )
+                      ],
+                    ))
+                  ],
+                ),
+              ],
+            ),
+          )),
+    );
   }
 }
 

@@ -4,6 +4,9 @@ import 'dart:convert';
 import 'package:cf/bloc/EventBloc.dart';
 import 'package:intl/intl.dart';
 import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'resources/UserProvider.dart';
+import 'models/User.dart';
 
 enum Status{
   PENDING,
@@ -72,6 +75,8 @@ class _NewEventScreenState extends State<NewEventScreen> {
   int savedCount = 0;
 
   Status status;
+
+  List<User> users = List();
 
   @override
   void initState() {
@@ -146,6 +151,8 @@ class _NewEventScreenState extends State<NewEventScreen> {
     });
   }
 
+  String userType="Select";
+  String range="Select";
 
   TextEditingController _nameController = TextEditingController();
   TextEditingController _organizerController = TextEditingController();
@@ -155,6 +162,144 @@ class _NewEventScreenState extends State<NewEventScreen> {
   TextEditingController _age1Controller = TextEditingController();
   TextEditingController _age2Controller = TextEditingController();
   GlobalKey<FormState> _formKey2 = GlobalKey<FormState>();
+
+  Future<String> _asyncPublicInvite(BuildContext context) async {
+        return showDialog<String>(
+        context: context,
+            builder: (BuildContext context) {
+              return StatefulBuilder(builder: (context, setDialogState){
+                return AlertDialog(
+                  content: Form(
+                    key: _formKey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        DropdownButton<String>(
+                          value: userType,
+                          onChanged: (String newValue) {
+                            setDialogState(() {
+                              userType = newValue;
+                            });
+                          },
+                          items: <String>['Select','Everyone','Adults', 'Kids', 'Men','Women', 'Moms','Dads', 'Couples', 'Singles']
+                              .map<DropdownMenuItem<String>>((String value) {
+                            return DropdownMenuItem<String>(
+                              value: value,
+                              child: Text(value),
+                            );
+                          })
+                              .toList(),
+                        ),
+                        DropdownButton<String>(
+                          value: range,
+                          onChanged: (String newValue) {
+                            setDialogState(() {
+                              range = newValue;
+                            });
+                          },
+                          items: <String>['Select','Between','Over', 'Under']
+                              .map<DropdownMenuItem<String>>((String value) {
+                            return DropdownMenuItem<String>(
+                              value: value,
+                              child: Text(value),
+                            );
+                          })
+                              .toList(),
+                        ),
+                        range == 'Between' ?
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: TextFormField(
+                                controller: _age1Controller,
+                                style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
+                                validator: (value){
+                                  if (value.isEmpty) {
+                                    return 'Please enter';
+                                  }
+                                  return null;
+                                },
+                                decoration: InputDecoration(
+                                  labelText: 'min',
+                                  labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+
+                                  //hintText: 'Enter your First Name',
+                                  //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                  isDense: true,
+
+                                ),
+                              ),
+                              flex: 1,
+                            ),
+                            Expanded(
+                              child: TextFormField(
+                                controller: _age2Controller,
+                                style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
+                                validator: (value){
+                                  if (value.isEmpty) {
+                                    return 'Please enter';
+                                  }
+                                  return null;
+                                },
+                                decoration: InputDecoration(
+                                  labelText: 'max',
+                                  labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                                  //hintText: 'Enter your First Name',
+                                  //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                  isDense: true,
+
+                                ),
+                              ),
+                              flex: 1,
+                            ),
+                          ],
+                        ) : Container(),
+
+                      (range == 'Under' || range == 'Over') ? Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: TextFormField(
+                                controller: _age1Controller,
+                                style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
+                                validator: (value){
+                                  if (value.isEmpty) {
+                                    return 'Please enter';
+                                  }
+                                  return null;
+                                },
+                                decoration: InputDecoration(
+                                  labelText: range,
+                                  labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                                  //hintText: 'Enter your First Name',
+                                  //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                  isDense: true,
+
+                                ),
+                              ),
+                              flex: 1,
+                            ),
+                          ],
+                        ): Container(),
+
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: RaisedButton(
+                            child: Text("Submit"),
+                            onPressed: () {
+                              if (_formKey.currentState.validate()) {
+                                addChild(range, userType, _age1Controller.text, _age2Controller.text);
+                                _formKey.currentState.reset();
+                              }
+                            },
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                );
+              });
+            });
+  }
 
 
   @override
@@ -236,7 +381,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
                             }
                           },
                           autovalidate: autoValidate,
-                          validator: (date) => date == null ? 'Invalid date' : null,
+                          validator: (date) => date == null ? 'Please enter date' : null,
 //                          initialValue: initialValue,
                           onChanged: (date) => setState(() {
                             value = date;
@@ -339,7 +484,9 @@ class _NewEventScreenState extends State<NewEventScreen> {
                         children: <Widget>[
                           Row(
                             children: <Widget>[
-
+//                              Text(
+//                                'one time',
+//                              ),
                               GestureDetector(
                                 onTap: () => _eventOneTime(!isChecked),
                                 child: const Text(
@@ -415,10 +562,67 @@ class _NewEventScreenState extends State<NewEventScreen> {
                 ),
                 _radioValue == 'isPrivate' ? Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: isPrivate ? Row(
+                  child: isPrivate ? Column(
                     children: <Widget>[
-                      Expanded(child: Text("Private Invites:"), flex: 4),
-                      Expanded(child: Text("Manually invite people"), flex: 6),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Expanded(child: Text("Manually invite people:"), flex: 4),
+                          Expanded(child: Column(
+                            children: <Widget>[
+                              TypeAheadField(
+                                textFieldConfiguration: TextFieldConfiguration(
+                                  autofocus: true,
+//                                style: DefaultTextStyle.of(context).style.copyWith(
+//                                    fontStyle: FontStyle.italic
+//                                ),
+//                                decoration: InputDecoration(
+//                                    border: OutlineInputBorder()
+//                                )
+                                ),
+                                suggestionsCallback: (pattern) async {
+                                  Map response = await UserProvider.getUserSuggestions(pattern);
+                                  if(response != null && response['users'] != null){
+                                    List<User> users = (response["users"] as List).map((user){
+                                      return User.fromJson(user);
+                                    }).toList();
+                                    return users;
+                                  }
+                                  return null;
+                                },
+                                itemBuilder: (context, User suggestion) {
+                                  return ListTile(
+                                    //leading: Icon(Icons.shopping_cart),
+                                    title: Text("${suggestion.firstname} ${suggestion.lastname}"),
+                                    subtitle: Text(suggestion.username),
+                                  );
+                                },
+                                onSuggestionSelected: (suggestion) {
+                                  this.setState((){
+                                    users.add(suggestion);
+                                  });
+                                },
+                              ),
+
+                            ],
+                          ), flex: 6),
+                        ],
+                      ),
+                      Wrap(
+                        children: users.map((user){
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 2.0),
+                            child: Chip(
+                              label: Text("${user.firstname} ${user.lastname}"),
+                              onDeleted: (){
+                                this.setState((){
+                                  users.remove(user);
+                                });
+                              },
+                            ),
+                          );
+                        }).toList(),
+                      )
                     ],
                   ) : null,
                 )
@@ -431,141 +635,7 @@ class _NewEventScreenState extends State<NewEventScreen> {
                       Expanded(
                         child: RaisedButton(
                           onPressed: () {
-                            showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  String userType = 'Everyone';
-                                  String range = 'Between';
-                                  return StatefulBuilder(builder: (context, setDialogState){
-                                    return AlertDialog(
-                                      content: Form(
-                                        key: _formKey,
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: <Widget>[
-                                            DropdownButton<String>(
-                                              value: userType,
-                                              onChanged: (String newValue) {
-                                                setDialogState(() {
-                                                  userType = newValue;
-                                                });
-                                              },
-                                              items: <String>['Everyone', 'Adults All', 'Kids All', 'Men','Women', 'Moms','Dads', 'Couples', 'Singles']
-                                                  .map<DropdownMenuItem<String>>((String value) {
-                                                return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
-                                                );
-                                              })
-                                                  .toList(),
-                                            ),
-                                            DropdownButton<String>(
-                                              value: range,
-                                              onChanged: (String newValue) {
-                                                setDialogState(() {
-                                                  range = newValue;
-                                                });
-                                              },
-                                              items: <String>['Between', 'Over', 'Under']
-                                                  .map<DropdownMenuItem<String>>((String value) {
-                                                return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
-                                                );
-                                              })
-                                                  .toList(),
-                                            ),
-                                            range == 'Between' ?
-                                            Row(
-                                              children: <Widget>[
-                                                Expanded(
-                                                  child: TextFormField(
-                                                    controller: _age1Controller,
-                                                    style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
-                                                    validator: (value){
-                                                      if (value.isEmpty) {
-                                                        return 'Please enter';
-                                                      }
-                                                      return null;
-                                                    },
-                                                    decoration: InputDecoration(
-                                                      labelText: '30',
-                                                      labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-
-                                                      //hintText: 'Enter your First Name',
-                                                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                                      isDense: true,
-
-                                                    ),
-                                                  ),
-                                                  flex: 1,
-                                                ),
-                                                Expanded(
-                                                  child: TextFormField(
-                                                    controller: _age2Controller,
-                                                    style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
-                                                    validator: (value){
-                                                      if (value.isEmpty) {
-                                                        return 'Please enter';
-                                                      }
-                                                      return null;
-                                                    },
-                                                    decoration: InputDecoration(
-                                                      labelText: '60',
-                                                      labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                                      //hintText: 'Enter your First Name',
-                                                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                                      isDense: true,
-
-                                                    ),
-                                                  ),
-                                                  flex: 1,
-                                                ),
-                                              ],
-                                            ) : Row(
-                                              children: <Widget>[
-                                                Expanded(
-                                                  child: TextFormField(
-                                                    controller: _age1Controller,
-                                                    style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
-                                                    validator: (value){
-                                                      if (value.isEmpty) {
-                                                        return 'Please enter';
-                                                      }
-                                                      return null;
-                                                    },
-                                                    decoration: InputDecoration(
-                                                      labelText: range,
-                                                      labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                                      //hintText: 'Enter your First Name',
-                                                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                                      isDense: true,
-
-                                                    ),
-                                                  ),
-                                                  flex: 1,
-                                                ),
-                                              ],
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.all(8.0),
-                                              child: RaisedButton(
-
-                                                child: Text("Submit"),
-                                                onPressed: () {
-                                                  if (_formKey.currentState.validate()) {
-                                                    addChild(range, userType, _age1Controller.text, _age2Controller.text);
-                                                    _formKey.currentState.reset();
-                                                  }
-                                                },
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  });
-                                });
+                            _asyncPublicInvite(context);
                           },
                           child: Text("new+"),
 

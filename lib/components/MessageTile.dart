@@ -28,8 +28,6 @@ class _MessageTileState extends State<MessageTile> {
 
   TextEditingController _freeTextController = TextEditingController();
 
-//  bool monVal = false;
-
   List<Choice> choice = List();
 
   Attempt attempt = Attempt();
@@ -160,7 +158,7 @@ class _MessageTileState extends State<MessageTile> {
                                   status = Status.ERROR;
                                 });
                               } else {
-                                Fluttertoast.showToast(msg: "Success submit survey");
+                                Fluttertoast.showToast(msg: "Survey Submit Successful");
                               }
                             } else if(widget.survey.questionType == "Single Selection"){
                               Map<String, dynamic> response = await surveyBloc.surveySingleAnswer(radioSelection, widget.survey.id);
@@ -169,7 +167,7 @@ class _MessageTileState extends State<MessageTile> {
                                   status = Status.ERROR;
                                 });
                               } else {
-                                Fluttertoast.showToast(msg: "Success Submit Survey");
+                                Fluttertoast.showToast(msg: "Survey Submit Successful");
                               }
                             } else if(widget.survey.questionType == 'Multiple Selection'){
                               Map<String, dynamic> response = await surveyBloc.surveyMultipleAnswer(checkboxSelections, widget.survey.id);
@@ -178,7 +176,7 @@ class _MessageTileState extends State<MessageTile> {
                                   status = Status.ERROR;
                                 });
                               } else {
-                                Fluttertoast.showToast(msg: "Success Submit Survey");
+                                Fluttertoast.showToast(msg: "Survey Submit Successful");
                               }
                             } else {
                               return null;
@@ -203,77 +201,51 @@ class _MessageTileState extends State<MessageTile> {
   Widget build(BuildContext context) {
     // TODO: implement build
     return GestureDetector(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 25.0),
+      onTap: (){
+        _asyncInputDialog(context);
+      },
+      child: Container(
+        padding: EdgeInsets.all(10.0),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            Expanded(
-              flex: 1,
-              child: Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(image: NetworkImage("https://dummyimage.com/50/ffffff/000000"))
-                ),
+            Container(
+              width: 75,
+              height: 75,
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(image: NetworkImage("https://dummyimage.com/50/ffffff/000000"))
               ),
             ),
             Expanded(
-                flex: 4,
-                child: Column(
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Row(
-                        children: <Widget>[
-                          Padding(
-                            padding: const EdgeInsets.only(left: 8.0),
-                            child: Text('1 day', style: TextStyle(
+                child: Container(
+                  padding: EdgeInsets.only(left: 10.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Container(
+                        child: Text('1 day',
+                          style: TextStyle(
                               fontSize: 12.0
-                            ),),
-                          )
-                        ],
+                          ),
+                        ),
                       ),
-                    ),
-//                    Column(
-//                      children: survey.choices.map((Choice choice){
-//                        return Row(
-//                          children: <Widget>[
-//                            Expanded( child: Text(choice.answer,
-//                              style: TextStyle(fontSize: 15.0),
-//                            ), flex: 1,),
-//                          ],
-//                        );
-//                      }).toList(),
-//                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4.0),
-                      child: Text('Survey – ${widget.survey.question}?', style: TextStyle(
-                          color: Colors.blueGrey[500],
-                          fontStyle: FontStyle.italic
-                      ),),
-                    ),
-                    RaisedButton(
-                      onPressed: (){
-                        _asyncInputDialog(context);
-                      },
-                      child: Text(
-                          'click',
-                          style: TextStyle(fontSize: 20)
+                      Padding(padding: EdgeInsets.symmetric(vertical: 8.0),),
+                      Container(
+                        child: Text('Survey – ${widget.survey.question}?',
+                          style: TextStyle(
+                              color: Colors.blueGrey[500],
+                              fontStyle: FontStyle.italic
+                          ),
+                        ),
                       ),
-                    ),
-//                    Text('Would you like to join in some Kids Play Time gatherings?')
-                  ],
+                    ],
+                  ),
                 )
             ),
-
           ],
         ),
       ),
-      onTap: (){
-//        Navigator.push(context, MaterialPageRoute(builder: (context) => EventScreen()));
-      },
     );
   }
 }

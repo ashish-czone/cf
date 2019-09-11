@@ -76,7 +76,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                     validator: (value){
                       if (value.isEmpty) {
-                        return 'Please enter some text';
+                        return 'Please Enter User Name';
                       }
                       return null;
                     },
@@ -96,7 +96,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                     validator: (value){
                       if (value.isEmpty) {
-                        return 'Please enter some text';
+                        return 'Please Enter First Name';
                       }
                       return null;
                     },
@@ -117,7 +117,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                     validator: (value){
                       if (value.isEmpty) {
-                        return 'Please enter some text';
+                        return 'Please Enter Last Name';
                       }
                       return null;
                     },
@@ -138,7 +138,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                     validator: (value){
                       if (value.isEmpty) {
-                        return 'Please enter some text';
+                        return 'Please Enter Email Address';
                       }
                       return null;
                     },
@@ -159,7 +159,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                     validator: (value){
                       if (value.isEmpty) {
-                        return 'Please enter some text';
+                        return 'Please Enter Phone Number';
                       }
                       return null;
                     },
@@ -179,7 +179,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     controller: _passwordController,
                     validator: (value){
                       if (value.isEmpty) {
-                        return 'Please enter some text';
+                        return 'Please Enter Password';
                       }
                       return null;
                     },

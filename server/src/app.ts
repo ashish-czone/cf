@@ -138,6 +138,7 @@ app.use(
  */
 app.post("/login", userController.postLogin);
 app.get("/logout", userController.logout);
+app.get(`/user/suggestions/:term`, userController.getUserSuggestions);
 app.post("/signup",userController.postSignup);
 app.post("/checkusername",userController.checkUserName);
 app.post("/forgot", userController.postForgot);

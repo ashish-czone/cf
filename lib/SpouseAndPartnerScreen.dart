@@ -127,7 +127,7 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                               style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
-                                  return 'Please enter some text';
+                                  return 'Please Enter First Name';
                                 }
                                 return null;
                               },
@@ -149,7 +149,7 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                               style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
-                                  return 'Please enter some text';
+                                  return 'Please Enter Last Name';
                                 }
                                 return null;
                               },
@@ -228,6 +228,17 @@ class _SpouseAndPartnerScreenState extends State<SpouseAndPartnerScreen> {
                             });
                             return spouseAndParterDob;
                           },
+                          autovalidate: autoValidate,
+                          validator: (date) => date == null ? 'Please Enter DOB' : null,
+//                          initialValue: initialValue,
+                          onChanged: (date) => setState(() {
+                            value = date;
+                            changedCount++;
+                          }),
+                          onSaved: (date) => setState(() {
+                            value = date;
+                            savedCount++;
+                          }),
                         ),
                         flex: 6,
                       )

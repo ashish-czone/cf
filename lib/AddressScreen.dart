@@ -60,7 +60,7 @@ class _AddressScreenState extends State<AddressScreen> {
                   style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                   validator: (value){
                     if (value.isEmpty) {
-                      return 'Please enter some text';
+                      return 'Please Enter Address';
                     }
                     return null;
                   },
@@ -89,7 +89,7 @@ class _AddressScreenState extends State<AddressScreen> {
                               style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
-                                  return 'Please enter city';
+                                  return 'Please Enter City';
                                 }
                                 return null;
                               },
@@ -111,7 +111,7 @@ class _AddressScreenState extends State<AddressScreen> {
                               style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
-                                  return 'Please enter some text';
+                                  return 'Please Enter State';
                                 }
                                 return null;
                               },
@@ -132,7 +132,7 @@ class _AddressScreenState extends State<AddressScreen> {
                               style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
-                                  return 'Please enter some text';
+                                  return 'Please Enter Zip';
                                 }
                                 return null;
                               },
@@ -160,7 +160,7 @@ class _AddressScreenState extends State<AddressScreen> {
                   style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                   validator: (value){
                     if (value.isEmpty) {
-                      return 'Please enter some text';
+                      return 'Please Enter Neighborhood';
                     }
                     return null;
                   },
@@ -181,7 +181,7 @@ class _AddressScreenState extends State<AddressScreen> {
                   style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                   validator: (value){
                     if (value.isEmpty) {
-                      return 'Please enter some text';
+                      return 'Please Enter Approximate Address';
                     }
                     return null;
                   },

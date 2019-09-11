@@ -56,55 +56,6 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
   String dropdownValues;
 
 
-//  Future<String> _asyncInputDialog(BuildContext context) async {
-//
-//    return showDialog<String>(
-//      context: context,
-//      barrierDismissible: true, // dialog is dismissible with a tap on the barrier
-//      builder: (BuildContext context) {
-//        return AlertDialog(
-//          title: Text(dropdownValues),
-//          content: Form(
-//            key: _formKey2,
-//            child: Column(
-//              mainAxisSize: MainAxisSize.min,
-//              children: <Widget>[
-//                TextFormField(
-//                  controller: _multipleAnswerController,
-//                  validator: (value) {
-//                    if (value.isEmpty) {
-//                      return 'Please answer';
-//                    }
-//                    return null;
-//                  },
-//                  decoration: InputDecoration(
-//                    labelText: 'Answer',
-//                    isDense: true,
-//
-//                  ),
-//                ),
-//                Padding(
-//                  padding: const EdgeInsets.all(8.0),
-//                  child: RaisedButton(
-//                    child: Text("Submit"),
-//                    onPressed: () {
-//                      if (_formKey2.currentState.validate()) {
-//                        addChild();
-//                        _formKey2.currentState.reset();
-//                        Navigator.of(context).pop();
-//                      }
-//                    },
-//                  ),
-//                )
-//              ],
-//            ),
-//          ),
-//
-//        );
-//      },
-//    );
-//  }
-
   @override
   Widget build(BuildContext context) {
     // TODO: implement build

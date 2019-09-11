@@ -44,7 +44,7 @@ class _InviteSpouseAndPartnerScreenState extends State<InviteSpouseAndPartnerScr
                               style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
                               validator: (value){
                                 if (value.isEmpty) {
-                                  return 'Please enter some text';
+                                  return 'Please Enter Url';
                                 }
                                 return null;
                               },

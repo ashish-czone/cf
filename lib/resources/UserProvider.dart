@@ -12,4 +12,9 @@ class UserProvider{
 
     print(response);
   }
+
+  static Future<Map<String, dynamic>> getUserSuggestions(String term) async{
+    Map response = await ApiProvider.get("user/suggestions/$term");
+    return response;
+  }
 }

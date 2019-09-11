@@ -142,6 +142,26 @@ export const getAccount = (req: Request, res: Response) => {
     });
 };
 
+export const getUserSuggestions = (req: Request, res: Response, next: NextFunction) => {
+    const term = req.params.term;
+    User.find({
+        $or: [
+            {
+                username: {$regex: '.*' + term + '.*'}
+            },
+            {
+                firstname: {$regex: '.*' + term + '.*'}
+            },
+            {
+                lastname: {$regex: '.*' + term + '.*'}
+            }
+        ] }, (err, users) => {
+        if (err) { return next(err); }
+            return res.json({ users: users });
+            })
+    .exec();
+}
+
 /**
  * POST /account/profile
  * Update profile information.

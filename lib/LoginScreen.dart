@@ -132,7 +132,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         error = response['error'];
                       });
                     }else{
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => TabControllerWidget()));
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (context) => TabControllerWidget()),
+                          (Route route) => false
+                      );
                     }
 
                   }

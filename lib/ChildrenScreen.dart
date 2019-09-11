@@ -35,7 +35,6 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
   TextEditingController _firstNameController = TextEditingController();
   TextEditingController _lastNameController = TextEditingController();
   TextEditingController _ageController = TextEditingController();
-  TextEditingController _dobController = TextEditingController();
 
   GlobalKey<FormState> _formKey7 = GlobalKey<FormState>();
 
@@ -77,13 +76,190 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
           dob: value
       ));
     });
-    Navigator.of(context).pop();
   }
 
   void removeChild(Child child){
     this.setState((){
       children.remove(child);
     });
+  }
+
+  Future<String> _asyncChildren(BuildContext context) async {
+    return showDialog<String>(
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setDialogState){
+            return AlertDialog(
+              title: Text('Add New Children',
+                style: TextStyle(fontSize: 18.0,
+                    color: Colors.black),
+              ),
+              content: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    TextFormField(
+                      controller: _firstNameController,
+                      style: TextStyle(fontSize: 15.0,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w500),
+                      validator: (value){
+                        if (value.isEmpty) {
+                          return 'Please Enter First Name';
+                        }
+                        return null;
+                      },
+                      decoration: InputDecoration(
+                        labelText: 'First Name',
+                        labelStyle: TextStyle(fontSize: 15.0,
+                            color: Colors.black54,
+                            fontWeight: FontWeight.w700),
+
+                        //hintText: 'Enter your First Name',
+                        //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                        isDense: true,
+
+                      ),
+                    ),
+                    TextFormField(
+                      controller: _lastNameController,
+                      style: TextStyle(fontSize: 15.0,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w500),
+                      validator: (value){
+                        if (value.isEmpty) {
+                          return 'Please Enter Last Name';
+                        }
+                        return null;
+                      },
+                      decoration: InputDecoration(
+                        labelText: 'Last Name',
+                        labelStyle: TextStyle(fontSize: 15.0,
+                            color: Colors.black54,
+                            fontWeight: FontWeight.w700),
+                        //hintText: 'Enter your First Name',
+                        //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                        isDense: true,
+
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 0.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Padding(
+                            padding: EdgeInsets.all(0.0),
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: DropdownButton<String>(
+                                    value: dropdownValues,
+                                    onChanged: (String newValue) {
+                                      setDialogState(() {
+                                        dropdownValues = newValue;
+                                      });
+                                    },
+                                    items: <String>['Male', 'Female']
+                                        .map<DropdownMenuItem<String>>((
+                                        String value) {
+                                      return DropdownMenuItem<String>(
+                                        value: value,
+                                        child: Text(value),
+                                      );
+                                    })
+                                        .toList(),
+                                  ),
+                                  flex: 1,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    TextFormField(
+                      controller: _ageController,
+                      style: TextStyle(fontSize: 20.0,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w500),
+                      validator: (value){
+                        if (value.isEmpty) {
+                          return 'Please Enter Age';
+                        }
+                        return null;
+                      },
+                      decoration: InputDecoration(
+                        labelText: 'Age',
+                        labelStyle: TextStyle(fontSize: 15.0,
+                            color: Colors.black54,
+                            fontWeight: FontWeight.w700),
+                        //hintText: 'Enter your First Name',
+                        //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                        isDense: true,
+
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text("DOB:"),
+                            flex: 4,
+                          ),
+                          Expanded(
+                            child: DateTimeField(
+                              format: format,
+                              onShowPicker: (context, currentValue) async {
+                                final childrenDob = await showDatePicker(
+                                    context: context,
+                                    firstDate: DateTime(1900),
+                                    initialDate: currentValue ?? DateTime.now(),
+                                    lastDate: DateTime(2100));
+                                this.setState(() {
+                                  value = childrenDob;
+                                });
+                                return childrenDob;
+                              },
+                              autovalidate: autoValidate,
+                              validator: (date) => date == null ? 'Please Enter DOB' : null,
+//                          initialValue: initialValue,
+                              onChanged: (date) => setState(() {
+                                value = date;
+                                changedCount++;
+                              }),
+                              onSaved: (date) => setState(() {
+                                value = date;
+                                savedCount++;
+                              }),
+                            ),
+                            flex: 6,
+                          )
+
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: RaisedButton(
+                        child: Text("Submit"),
+                        onPressed: () {
+                          if (_formKey.currentState.validate()) {
+                          addChild();
+                          Navigator.of(context).pop();
+                          _formKey.currentState.reset();
+                          }
+                        },
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            );
+          });
+        });
   }
 
   @override
@@ -212,136 +388,7 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                     Expanded(
                       child: FlatButton(
                         onPressed: () {
-                          showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return AlertDialog(
-                                  title: Text('Add New Children',
-                                    style: TextStyle(fontSize: 18.0, color: Colors.black, fontWeight: FontWeight.w500),
-                                  ),
-                                  content: Form(
-                                    key: _formKey,
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: <Widget>[
-                                        TextFormField(
-                                            controller: _firstNameController,
-                                            style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
-
-                                            decoration: InputDecoration(
-                                              labelText: 'First Name',
-                                              labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-
-                                              //hintText: 'Enter your First Name',
-                                              //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                              isDense: true,
-
-                                            ),
-                                          ),
-                                        TextFormField(
-                                            controller: _lastNameController,
-                                            style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
-
-                                            decoration: InputDecoration(
-                                              labelText: 'Last Name',
-                                              labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                              //hintText: 'Enter your First Name',
-                                              //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                              isDense: true,
-
-                                            ),
-                                          ),
-                                        Container(
-                                          padding: EdgeInsets.symmetric(horizontal: 0.0),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                                            children: <Widget>[
-                                              Padding(
-                                                padding: EdgeInsets.all(0.0),
-                                                child: Row(
-                                                  children: <Widget>[
-                                                    Expanded(
-                                                      child: DropdownButton<String>(
-                                                        value: dropdownValues,
-                                                        onChanged: (String newValue) {
-                                                          setState(() {
-                                                            dropdownValues = newValue;
-                                                          });
-                                                        },
-                                                        items: <String>['Male','Female']
-                                                            .map<DropdownMenuItem<String>>((String value) {
-                                                          return DropdownMenuItem<String>(
-                                                            value: value,
-                                                            child: Text(value),
-                                                          );
-                                                        })
-                                                            .toList(),
-                                                      ),
-                                                      flex: 1,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        TextFormField(
-                                          controller: _ageController,
-                                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-
-                                          decoration: InputDecoration(
-                                            labelText: 'Age',
-                                            labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                            //hintText: 'Enter your First Name',
-                                            //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                            isDense: true,
-
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding: EdgeInsets.all(8.0),
-                                          child: Row(
-                                            children: <Widget>[
-                                              Expanded(
-                                                child: Text("DOB:"),
-                                                flex: 4,
-                                              ),
-                                              Expanded(
-                                                child: DateTimeField(
-                                                  format: format,
-                                                  onShowPicker: (context, currentValue) async {
-                                                    final childrenDob = await showDatePicker(
-                                                        context: context,
-                                                        firstDate: DateTime(1900),
-                                                        initialDate: currentValue ?? DateTime.now(),
-                                                        lastDate: DateTime(2100));
-                                                    this.setState((){
-                                                      value = childrenDob;
-                                                    });
-                                                    return childrenDob;
-                                                  },
-                                                ),
-                                                flex: 6,
-                                              )
-
-                                            ],
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: RaisedButton(
-                                            child: Text("Submit"),
-                                            onPressed: () {
-                                                addChild();
-                                                _formKey.currentState.reset();
-                                            },
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              });
+                          _asyncChildren(context);
                         },
                         child: Row(
                           children: <Widget>[
