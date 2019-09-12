@@ -65,7 +65,7 @@ class _AddressScreenState extends State<AddressScreen> {
                     return null;
                   },
                   decoration: InputDecoration(
-                    labelText: 'address',
+                    labelText: 'Address',
                     labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
                     //hintText: 'Enter your First Name',
                     //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
@@ -84,44 +84,50 @@ class _AddressScreenState extends State<AddressScreen> {
                       child: Row(
                         children: <Widget>[
                           Expanded(
-                            child: TextFormField(
-                              controller: _cityController,
-                              style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                              validator: (value){
-                                if (value.isEmpty) {
-                                  return 'Please Enter City';
-                                }
-                                return null;
-                              },
-                              decoration: InputDecoration(
-                                labelText: 'City',
-                                labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                            child: Container(
+                              margin: EdgeInsets.only(right: 5.0),
+                              child: TextFormField(
+                                controller: _cityController,
+                                style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                                validator: (value){
+                                  if (value.isEmpty) {
+                                    return 'Please Enter City';
+                                  }
+                                  return null;
+                                },
+                                decoration: InputDecoration(
+                                  labelText: 'City',
+                                  labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
 
-                                //hintText: 'Enter your First Name',
-                                //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                isDense: true,
+                                  //hintText: 'Enter your First Name',
+                                  //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                  isDense: true,
 
+                                ),
                               ),
                             ),
                             flex: 2,
                           ),
                           Expanded(
-                            child: TextFormField(
-                              controller: _stateController,
-                              style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                              validator: (value){
-                                if (value.isEmpty) {
-                                  return 'Please Enter State';
-                                }
-                                return null;
-                              },
-                              decoration: InputDecoration(
-                                labelText: 'State',
-                                labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                //hintText: 'Enter your First Name',
-                                //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                isDense: true,
+                            child: Container(
+                              margin: EdgeInsets.only(right: 5.0),
+                              child: TextFormField(
+                                controller: _stateController,
+                                style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                                validator: (value){
+                                  if (value.isEmpty) {
+                                    return 'Please Enter State';
+                                  }
+                                  return null;
+                                },
+                                decoration: InputDecoration(
+                                  labelText: 'State',
+                                  labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                                  //hintText: 'Enter your First Name',
+                                  //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                  isDense: true,
 
+                                ),
                               ),
                             ),
                             flex: 1,
@@ -196,7 +202,7 @@ class _AddressScreenState extends State<AddressScreen> {
                 ),
               ),
               Container(
-//                padding: EdgeInsets.symmetric(horizontal: 0.0),
+                margin: EdgeInsets.only(bottom: 30.0 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
@@ -204,13 +210,9 @@ class _AddressScreenState extends State<AddressScreen> {
                         padding: const EdgeInsets.only(top:50.0, right: 15.0),
                         child: Row(
                           children: <Widget>[
-                            Expanded(
-                              flex: 1,
-                              child: Column( // Replace with a Row for horizontal icon + text
-                                  children: <Widget>[
-                                    Icon(Icons.wb_incandescent),
-                                  ],
-                                ),
+                            Container(
+                              padding: EdgeInsets.symmetric(horizontal: 20.0),
+                              child: Icon(Icons.wb_incandescent, size: 24.0,),
                             ),
                             Expanded(
                               child: Text(
@@ -219,7 +221,6 @@ class _AddressScreenState extends State<AddressScreen> {
                                 style: TextStyle(fontSize: 14.0, height: 1.6),
                                 maxLines: 5,
                               ),
-                              flex: 4,
                             ),
                           ],
                         ),
@@ -228,7 +229,8 @@ class _AddressScreenState extends State<AddressScreen> {
                 ),
               ),
               Container(
-                margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
+                alignment: Alignment.centerRight,
+                margin: EdgeInsets.only(right: 20.0, bottom: 30.0),
                 child: RaisedButton(
                   onPressed: () {
                     if(_formKey3.currentState.validate()){

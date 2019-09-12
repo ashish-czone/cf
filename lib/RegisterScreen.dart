@@ -66,7 +66,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Padding(
-                  padding: const EdgeInsets.only(top: 30.0, left: 20.0, bottom: 10.0),
+                  padding: EdgeInsets.only(top: 30.0, left: 20.0, bottom: 10.0),
                   child: Text("Your name, ID and password", style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),),
                 ),
                 Container(
@@ -174,7 +174,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
                 Container(
-                  padding: EdgeInsets.only(left: 20.0, right: 20.0),
+                  padding: EdgeInsets.only(left: 20.0, right: 20.0, bottom: 30.0),
                   child: TextFormField(
                     controller: _passwordController,
                     validator: (value){
@@ -195,7 +195,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
                 Container(
-                  margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
+                  alignment: Alignment.centerRight,
+                  margin: EdgeInsets.only(bottom: 30.0, right: 20.0),
                   child: RaisedButton(
                     onPressed: () async{
                       if(_formKey2.currentState.validate()){

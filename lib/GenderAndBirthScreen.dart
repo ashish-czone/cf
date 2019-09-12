@@ -76,7 +76,7 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 30.0),
+                padding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 20.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
@@ -111,71 +111,62 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 30.0),
-                child: Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text("DOB:"),
-                        flex: 4,
+                child: Row(
+                  children: <Widget>[
+                    Container(
+                      padding: EdgeInsets.only(right: 20.0),
+                      child: Text("DOB:", style: TextStyle(fontSize: 16.0),),
+                    ),
+                    Expanded(
+                      child: DateTimeField(
+                        format: format,
+                        onShowPicker: (context, currentValue) async {
+                          final genderAndBirthDob = await showDatePicker(
+                              context: context,
+                              firstDate: DateTime(1900),
+                              initialDate: currentValue ?? DateTime.now(),
+                              lastDate: DateTime(2100));
+                          this.setState((){
+                            value = genderAndBirthDob;
+                          });
+                          return genderAndBirthDob;
+                        },
+                        validator: (date) => date == null ? 'Please Enter DOB' : null,
                       ),
-                      Expanded(
-                        child: DateTimeField(
-                          format: format,
-                          onShowPicker: (context, currentValue) async {
-                            final genderAndBirthDob = await showDatePicker(
-                                context: context,
-                                firstDate: DateTime(1900),
-                                initialDate: currentValue ?? DateTime.now(),
-                                lastDate: DateTime(2100));
-                            this.setState((){
-                              value = genderAndBirthDob;
-                            });
-                            return genderAndBirthDob;
-                          },
-                          validator: (date) => date == null ? 'Please Enter DOB' : null,
-                        ),
-                        flex: 6,
-                      )
+                      flex: 6,
+                    )
 
-                    ],
-                  ),
+                  ],
                 ),
 
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 30.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 30.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            flex: 1,
-                            child: Column( // Replace with a Row for horizontal icon + text
-                                children: <Widget>[
-                                  Icon(Icons.wb_incandescent),
-                                ],
-                              ),
+                    Row(
+                      children: <Widget>[
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 20.0),
+                          child: Icon(Icons.wb_incandescent, size: 24.0,),
+                        ),
+                        Expanded(
+                          child: Text(
+                            "We need basic info about your spouse/partner so that lorem ipsum lorem ipsum",
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 14.0, height: 1.6),
+                            maxLines: 5,
                           ),
-                          Expanded(
-                            child: Text(
-                              "We need basic info about your spouse/partner so that lorem ipsum lorem ipsum",
-                              maxLines: 2,
-                              style: TextStyle(fontSize: 14.0, height: 1.6),
-                            ),
-                            flex: 4,
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
               Container(
-                margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
+                alignment: Alignment.centerRight,
+                margin: EdgeInsets.only(right: 20.0, bottom: 30.0),
                 child: RaisedButton(
                   onPressed: () {
                     if(_formKey4.currentState.validate()){
