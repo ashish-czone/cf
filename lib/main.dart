@@ -45,13 +45,16 @@ class _MyHomePageState extends State<MyHomePage> {
         title: StreamBuilder(
           stream: authBloc.stream,
           builder: (context, snapshot){
-            return authBloc.user != null? Text("CF Chat: ${authBloc.user.username}"): Text("Welcome to CF Chat");
+            return authBloc.user != null
+                ? Text("CF Chat: ${authBloc.user.username}")
+                : Text("Welcome to CF Chat");
           },
         ),
+        centerTitle: true,
       ),
-      body: authBloc.getToken() != null?
-              LoginScreen()
-            :TabControllerWidget()
+      body: authBloc.getToken() != null
+          ? LoginScreen()
+          : TabControllerWidget()
 
     );
   }
