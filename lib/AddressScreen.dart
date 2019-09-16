@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'GenderAndBirthScreen.dart';
 import 'RegisterContainer.dart';
 
 class AddressScreen extends StatefulWidget {
@@ -24,20 +23,10 @@ class _AddressScreenState extends State<AddressScreen> {
 
   GlobalKey<FormState> _formKey3 = GlobalKey<FormState>();
 
-  bool _obscureText = true;
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-//    User user = MyInheritedWidget.of(context).user;
-//    _phoneController.text = user.phone;
-  }
-
-  void _toggle() {
-    setState(() {
-      _obscureText = !_obscureText;
-    });
   }
 
   @override
@@ -45,19 +34,18 @@ class _AddressScreenState extends State<AddressScreen> {
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
-        title: Text("Your home address"),
+        title: Text("Address"),
       ),
       body: SingleChildScrollView(
         child: Form(
           key: _formKey3,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
                   controller: _addressController,
-                  style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 20.0, color: Colors.black),
                   validator: (value){
                     if (value.isEmpty) {
                       return 'Please Enter Address';
@@ -66,96 +54,72 @@ class _AddressScreenState extends State<AddressScreen> {
                   },
                   decoration: InputDecoration(
                     labelText: 'Address',
-                    labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                    //hintText: 'Enter your First Name',
-                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                    isDense: true,
-
+                    labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
                   ),
                 ),
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                child: Row(
                   children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.all(0.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Container(
-                              margin: EdgeInsets.only(right: 5.0),
-                              child: TextFormField(
-                                controller: _cityController,
-                                style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                                validator: (value){
-                                  if (value.isEmpty) {
-                                    return 'Please Enter City';
-                                  }
-                                  return null;
-                                },
-                                decoration: InputDecoration(
-                                  labelText: 'City',
-                                  labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-
-                                  //hintText: 'Enter your First Name',
-                                  //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                  isDense: true,
-
-                                ),
-                              ),
-                            ),
-                            flex: 2,
+                    Expanded(
+                      child: Container(
+                        margin: EdgeInsets.only(right: 5.0),
+                        child: TextFormField(
+                          controller: _cityController,
+                          style: TextStyle(fontSize: 20.0, color: Colors.black,),
+                          validator: (value){
+                            if (value.isEmpty) {
+                              return 'Please Enter City';
+                            }
+                            return null;
+                          },
+                          decoration: InputDecoration(
+                            labelText: 'City',
+                            labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54,),
                           ),
-                          Expanded(
-                            child: Container(
-                              margin: EdgeInsets.only(right: 5.0),
-                              child: TextFormField(
-                                controller: _stateController,
-                                style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                                validator: (value){
-                                  if (value.isEmpty) {
-                                    return 'Please Enter State';
-                                  }
-                                  return null;
-                                },
-                                decoration: InputDecoration(
-                                  labelText: 'State',
-                                  labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                  //hintText: 'Enter your First Name',
-                                  //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                  isDense: true,
-
-                                ),
-                              ),
-                            ),
-                            flex: 1,
-                          ),
-                          Expanded(
-                            child: TextFormField(
-                              controller: _zipController,
-                              style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                              validator: (value){
-                                if (value.isEmpty) {
-                                  return 'Please Enter Zip';
-                                }
-                                return null;
-                              },
-                              decoration: InputDecoration(
-                                labelText: 'Zip',
-                                labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                //hintText: 'Enter your First Name',
-                                //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                isDense: true,
-
-                              ),
-                            ),
-                            flex: 1,
-                          )
-                        ],
+                        ),
                       ),
+                      flex: 2,
                     ),
+                    Expanded(
+                      child: Container(
+                        margin: EdgeInsets.only(right: 5.0),
+                        child: TextFormField(
+                          controller: _stateController,
+                          style: TextStyle(fontSize: 20.0, color: Colors.black),
+                          validator: (value){
+                            if (value.isEmpty) {
+                              return 'Please Enter State';
+                            }
+                            return null;
+                          },
+                          decoration: InputDecoration(
+                            labelText: 'State',
+                            labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54,),
+                          ),
+                        ),
+                      ),
+                      flex: 2,
+                    ),
+                    Expanded(
+                      child: TextFormField(
+                        keyboardType: TextInputType.number,
+                        controller: _zipController,
+                        style: TextStyle(fontSize: 20.0, color: Colors.black,),
+                        validator: (value){
+                          if (value.isEmpty) {
+                            return 'Please Enter Zip';
+                          }
+                          return null;
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Zip',
+                          labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54,),
+                        ),
+                      ),
+                      flex: 2,
+                    )
                   ],
                 ),
               ),
@@ -163,20 +127,16 @@ class _AddressScreenState extends State<AddressScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
                   controller: _neighborhoodController,
-                  style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 20.0, color: Colors.black,),
                   validator: (value){
                     if (value.isEmpty) {
-                      return 'Please Enter Neighborhood';
+                      return 'Please Enter Neighbourhood';
                     }
                     return null;
                   },
                   decoration: InputDecoration(
-                    labelText: 'Neighborhood',
-                    labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                    //hintText: 'Enter your First Name',
-                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                    isDense: true,
-
+                    labelText: 'Neighbourhood',
+                    labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54,),
                   ),
                 ),
               ),
@@ -184,7 +144,7 @@ class _AddressScreenState extends State<AddressScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
                   controller: _approximateAddressController,
-                  style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 20.0, color: Colors.black,),
                   validator: (value){
                     if (value.isEmpty) {
                       return 'Please Enter Approximate Address';
@@ -193,38 +153,26 @@ class _AddressScreenState extends State<AddressScreen> {
                   },
                   decoration: InputDecoration(
                     labelText: 'Approximate Address',
-                    labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                    //hintText: 'Enter your First Name',
-                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                    isDense: true,
-
+                    labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54,),
                   ),
                 ),
               ),
               Container(
-                margin: EdgeInsets.only(bottom: 30.0 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                margin: EdgeInsets.symmetric(vertical: 30.0, horizontal: 20.0 ),
+                child: Row(
                   children: <Widget>[
-                      Padding(
-                        padding: const EdgeInsets.only(top:50.0, right: 15.0),
-                        child: Row(
-                          children: <Widget>[
-                            Container(
-                              padding: EdgeInsets.symmetric(horizontal: 20.0),
-                              child: Icon(Icons.wb_incandescent, size: 24.0,),
-                            ),
-                            Expanded(
-                              child: Text(
-                                "We need your address, of course, because verything is based on connecting with people near you. However, your exact address will not be seen by others (unless you host an event), but instead we’ll use the approximate address.",
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 14.0, height: 1.6),
-                                maxLines: 5,
-                              ),
-                            ),
-                          ],
-                        ),
+                    Container(
+                      padding: EdgeInsets.only(right: 20.0),
+                      child: Icon(Icons.wb_incandescent, size: 50.0, color: Colors.blueAccent,),
+                    ),
+                    Expanded(
+                      child: Text(
+                        "We need your address, of course, because verything is based on connecting with people near you. However, your exact address will not be seen by others (unless you host an event), but instead we’ll use the approximate address.",
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 18.0),
+                        maxLines: 5,
                       ),
+                    ),
                   ],
                 ),
               ),

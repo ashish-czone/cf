@@ -57,85 +57,82 @@ class _RegisterScreenState extends State<RegisterScreen> {
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
-        title: Text("My Profile Setup"),
+        title: Text("Basic Details"),
       ),
       body: SingleChildScrollView(
         child: Form(
           key: _formKey2,
           child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.only(top: 30.0, left: 20.0, bottom: 10.0),
-                  child: Text("Your name, ID and password", style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),),
-                ),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
                   child: TextFormField(
                     controller: _userNameController,
-                    style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                    style: TextStyle(fontSize: 20.0, color: Colors.black),
                     validator: (value){
                       if (value.isEmpty) {
-                        return 'Please Enter User Name';
+                        return 'Please Enter Username';
                       }
                       return null;
                     },
                     decoration: InputDecoration(
-                      labelText: 'User Name',
-                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                      //hintText: 'Enter your First Name',
-                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                      isDense: true,
+                      labelText: 'Username',
+                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
                     ),
                   ),
                 ),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: TextFormField(
-                    controller: _firstNameController,
-                    style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                    validator: (value){
-                      if (value.isEmpty) {
-                        return 'Please Enter First Name';
-                      }
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      labelText: 'First Name',
-                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                      //hintText: 'Enter your First Name',
-                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                      isDense: true,
-
-                    ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Expanded(
+                        child: Container(
+                          margin: EdgeInsets.only(right: 10.0),
+                          child: TextFormField(
+                            controller: _firstNameController,
+                            style: TextStyle(fontSize: 20.0, color: Colors.black),
+                            validator: (value){
+                              if (value.isEmpty) {
+                                return 'Please Enter First Name';
+                              }
+                              return null;
+                            },
+                            decoration: InputDecoration(
+                              labelText: 'First Name',
+                              labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Container(
+                          margin: EdgeInsets.only(left: 10.0),
+                          child: TextFormField(
+                            controller: _lastNameController,
+                            style: TextStyle(fontSize: 20.0, color: Colors.black),
+                            validator: (value){
+                              if (value.isEmpty) {
+                                return 'Please Enter Last Name';
+                              }
+                              return null;
+                            },
+                            decoration: InputDecoration(
+                              labelText: 'Last Name',
+                              labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
                   child: TextFormField(
-                    controller: _lastNameController,
-                    style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                    validator: (value){
-                      if (value.isEmpty) {
-                        return 'Please Enter Last Name';
-                      }
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      labelText: 'Last Name',
-                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                      //hintText: 'Enter your First Name',
-                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                      isDense: true,
-
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: TextFormField(
+                    keyboardType: TextInputType.emailAddress,
                     controller: _emailController,
-                    style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                    style: TextStyle(fontSize: 20.0, color: Colors.black),
                     validator: (value){
                       if (value.isEmpty) {
                         return 'Please Enter Email Address';
@@ -144,19 +141,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     },
                     decoration: InputDecoration(
                       labelText: 'Email',
-                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                      //hintText: 'Enter your First Name',
-                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                      isDense: true,
-
+                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
                     ),
                   ),
                 ),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
                   child: TextFormField(
+                    keyboardType: TextInputType.phone,
                     controller: _phoneController,
-                    style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                    style: TextStyle(fontSize: 20.0, color: Colors.black,),
                     validator: (value){
                       if (value.isEmpty) {
                         return 'Please Enter Phone Number';
@@ -165,11 +159,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     },
                     decoration: InputDecoration(
                       labelText: 'Phone Number',
-                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                      //hintText: 'Enter your First Name',
-                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                      isDense: true,
-
+                      labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54,),
                     ),
                   ),
                 ),
@@ -183,14 +173,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       }
                       return null;
                     },
-                    style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
+                    style: TextStyle(fontSize: 20.0, color: Colors.black),
                     obscureText: _obscureText,
                     decoration: InputDecoration(
                         labelText: 'Password',
-                        labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                        isDense: true,
+                        labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
                         suffixIcon: IconButton(
-                          icon: Icon(Icons.remove_red_eye), color: Colors.black38, onPressed: _toggle,)
+                          icon: Icon(Icons.remove_red_eye),
+                          color: Colors.black38,
+                          onPressed: _toggle,)
                     ),
                   ),
                 ),
@@ -227,50 +218,42 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     elevation: 8.0,
                     textColor: Colors.white,
                     padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25.0)),
+                    shape: StadiumBorder(),
                     child: Container(
-                      width: 100.0,
-                      padding: EdgeInsets.symmetric(vertical: 10.0),
+                      padding: EdgeInsets.symmetric(vertical: 10.0, horizontal: 25.0),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          // Add one stop for each color. Stops should increase from 0 to 1
-                          stops: [0.1, 0.7],
-                          colors: [
-                            // Colors are easy thanks to Flutter's Colors class.
-                            Colors.grey,
-                            Colors.grey,
-                          ],
-                        ),
+                        color: Colors.grey,
                         borderRadius: BorderRadius.circular(25.0),
                       ),
-                      child: Center(
-                        child: status == Status.PENDING?
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Padding(
-                              padding: const EdgeInsets.only(right: 8.0),
-                              child: Text("Next",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                ),),
+                      child: status == Status.PENDING
+                          ? Row(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Container(
+                            padding: EdgeInsets.only(right: 8.0),
+                            child: Text("Next",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 20.0,
+                              ),),
+                          ),
+                          SizedBox(
+                            child: CircularProgressIndicator(
+                              backgroundColor: Colors.white,
+                              strokeWidth: 2.0,
                             ),
-                            SizedBox(
-                              child: CircularProgressIndicator(
-//                            backgroundColor: Colors.white,
-                              ),
-                              height: 20.0,
-                              width: 20.0,
-                            ),
-                          ],
-                        ): Text("Next",
+                            height: 20.0,
+                            width: 20.0,
+                          ),
+                        ],
+                      )
+                            : Text("Next",
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 20,
-                          ),),
+                            fontSize: 20.0,
+                          ),
                       ),
                     ),
                   ),
