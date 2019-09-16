@@ -42,44 +42,40 @@ class _LoginScreenState extends State<LoginScreen> {
         body: SingleChildScrollView(
           child: Form(
           key: _formKey1,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
             children: <Widget>[
-              Center(
-                child: Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Text(status == Status.ERROR ? error : '',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.red, fontSize: 16.0),),
+              status == Status.ERROR
+              ? Center(
+              child: Container(
+              padding: EdgeInsets.all(8.0),
+              child: Text(error,
+                style: TextStyle(color: Colors.red, fontSize: 16.0),),
                 ),
-              ),
+              )
+              : Container(),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
                   controller: _usernameController,
-                  style: TextStyle(fontSize: 20.0,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w500),
                   validator: (value) {
                     if (value.isEmpty) {
                       return 'Please enter Username';
                     }
                     return null;
                   },
+                  style: TextStyle(fontSize: 20.0,
+                      color: Colors.black,
+                      ),
                   decoration: InputDecoration(
                     labelText: 'Username',
                     labelStyle: TextStyle(fontSize: 20.0,
-                        color: Colors.black54,
-                        fontWeight: FontWeight.w700),
-                    //hintText: 'Enter your First Name',
-                    //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                    isDense: true,
-
+                        color: Colors.black54,),
                   ),
                 ),
               ),
               Container(
-                padding: EdgeInsets.only(top: 20.0, left: 20.0, right: 20.0),
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                margin: EdgeInsets.only(bottom: 10.0),
                 child: TextFormField(
                   controller: _passwordController,
                   validator: (value) {
@@ -89,14 +85,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     return null;
                   },
                   style: TextStyle(fontSize: 20.0,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w500),
+                      color: Colors.black,),
                   obscureText: _obscureText,
                   decoration: InputDecoration(
                       labelText: 'Password',
                       labelStyle: TextStyle(fontSize: 20.0,
-                          color: Colors.black54,
-                          fontWeight: FontWeight.w700),
+                          color: Colors.black54,),
                       isDense: true,
                       suffixIcon: IconButton(
                         icon: Icon(Icons.remove_red_eye),
@@ -106,117 +100,113 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               Container(
-                padding: EdgeInsets.only(top: 40.0, left: 20.0, right: 20.0),
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                margin: EdgeInsets.only(bottom: 20.0),
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: Text("Forgot Password?",
                     style: TextStyle(
-                      fontSize: 18.0,
-                      color: Color(0xff9ca0b6),
+                      fontSize: 16.0,
+                      color: Colors.grey[600],
                     ),
                   ),
                 ),
               ),
               Container(
-                margin: EdgeInsets.only(top: 50.0, left: 20.0, right: 20.0),
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: RaisedButton(
-                  onPressed: status == Status.PENDING? null: () async {
-                    if (_formKey1.currentState.validate()) {
-                      this.setState((){
-                        status = Status.PENDING;
-                      });
-                      var response = await authBloc.login(_usernameController.text, _passwordController.text);
-                      if(response["error"] != null){
-                        this.setState((){
-                          status = Status.ERROR;
-                          error = response['error'];
-                        });
-                      }else{
-                        Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(builder: (context) => TabControllerWidget()),
-                            (Route route) => false
-                        );
-                      }
-
-                    }
+                  onPressed: status == Status.PENDING
+                      ? null
+                      : () async {
+                        if (_formKey1.currentState.validate()) {
+                          this.setState((){
+                            status = Status.PENDING;
+                          });
+                          var response = await authBloc.login(_usernameController.text, _passwordController.text);
+                          if(response["error"] != null){
+                            this.setState((){
+                              status = Status.ERROR;
+                              error = response['error'];
+                            });
+                          }else{
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(builder: (context) => TabControllerWidget()),
+                                (Route route) => false
+                            );
+                          }
+                        }
                   },
                   elevation: 8.0,
                   textColor: Colors.white,
                   padding: EdgeInsets.zero,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(25.0)),
+                  shape: StadiumBorder(),
                   child: Container(
                     width: double.infinity,
-                    padding: EdgeInsets.symmetric(vertical: 10.0),
+                    padding: EdgeInsets.symmetric(vertical: 15.0),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        // Add one stop for each color. Stops should increase from 0 to 1
-                        stops: [0.1, 0.7],
-                        colors: [
-                          // Colors are easy thanks to Flutter's Colors class.
-                          Colors.black12,
-                          Colors.black12,
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(25.0),
-                    ),
-                    child: Center(
-                      child: status == Status.PENDING?
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Padding(
-                            padding: const EdgeInsets.only(right: 8.0),
-                            child: Text("Login",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                              ),),
-                          ),
-                          SizedBox(
-                            child: CircularProgressIndicator(
-  //                            backgroundColor: Colors.white,
+                        color: Colors.black12,
+                        borderRadius: BorderRadius.circular(25.0)),
+                    child: status == Status.PENDING
+                        ? Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Container(
+                              padding: EdgeInsets.only(right: 8.0),
+                              child: Text("Login",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 20.0,
+                                ),),
                             ),
-                            height: 20.0,
-                            width: 20.0,
+                            SizedBox(
+                              child: CircularProgressIndicator(
+                                backgroundColor: Colors.white,
+                                strokeWidth: 2.0,
+                              ),
+                              height: 20.0,
+                              width: 20.0,
+                            ),
+                          ],
+                        )
+                        : Text("Login",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20.0,
                           ),
-                        ],
-                      ): Text("Login",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                        ),),
                     ),
                   ),
                 ),
               ),
               Container(
+                padding: EdgeInsets.symmetric(horizontal: 100.0),
                 margin: EdgeInsets.symmetric(vertical: 20.0),
-                child: Row(children: <Widget>[
-                  Expanded(
-                    child: Container(
-                        margin: EdgeInsets.only(left: 100.0, right: 20.0),
-                        child: Divider(
-                          color: Colors.black,
-                          height: 30,
-                        )),
-                  ),
-                  Text("OR"),
-                  Expanded(
-                    child: Container(
-                        margin: EdgeInsets.only(left: 20.0, right: 100.0),
-                        child: Divider(
-                          color: Colors.black,
-                          height: 30,
-                        )),
-                  ),
-                ]),
+                child: Row(
+                    children: <Widget>[
+                        Expanded(
+                          child: Container(
+                              margin: EdgeInsets.only(right: 20.0),
+                              child: Divider(
+                                color: Colors.black,
+                                height: 30,
+                              )),
+                        ),
+                        Text("OR"),
+                        Expanded(
+                          child: Container(
+                              margin: EdgeInsets.only(left: 20.0),
+                              child: Divider(
+                                color: Colors.black,
+                                height: 30,
+                              )),
+                        ),
+                  ]),
               ),
               Container(
-                margin: EdgeInsets.only(top: 50.0, left: 20.0, right: 20.0, bottom: 50.0),
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                margin: EdgeInsets.only(bottom: 20.0),
                 child: RaisedButton(
                   onPressed: () {
                     Navigator.push(context, MaterialPageRoute(
@@ -225,31 +215,19 @@ class _LoginScreenState extends State<LoginScreen> {
                   elevation: 8.0,
                   textColor: Colors.white,
                   padding: EdgeInsets.zero,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(25.0)),
+                  shape: StadiumBorder(),
                   child: Container(
                     width: double.infinity,
-                    padding: EdgeInsets.symmetric(vertical: 10.0),
+                    padding: EdgeInsets.symmetric(vertical: 15.0),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        // Add one stop for each color. Stops should increase from 0 to 1
-                        stops: [0.1, 0.7],
-                        colors: [
-                          // Colors are easy thanks to Flutter's Colors class.
-                          Colors.grey,
-                          Colors.grey,
-                        ],
-                      ),
+                      color: Colors.grey,
                       borderRadius: BorderRadius.circular(25.0),
                     ),
-                    child: Center(
-                      child: Text("Register",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                        ),
+                    child: Text("Register",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20.0,
                       ),
                     ),
                   ),
