@@ -206,8 +206,8 @@ class _NewEventScreenState extends State<NewEventScreen> {
                           })
                               .toList(),
                         ),
-                        range == 'Between' ?
-                        Row(
+                        range == 'Between'
+                            ? Row(
                           children: <Widget>[
                             Expanded(
                               child: TextFormField(
@@ -253,33 +253,36 @@ class _NewEventScreenState extends State<NewEventScreen> {
                               flex: 1,
                             ),
                           ],
-                        ) : Container(),
+                        )
+                            : Container(),
 
-                      (range == 'Under' || range == 'Over') ? Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: TextFormField(
-                                controller: _age1Controller,
-                                style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
-                                validator: (value){
-                                  if (value.isEmpty) {
-                                    return 'Please enter';
-                                  }
-                                  return null;
-                                },
-                                decoration: InputDecoration(
-                                  labelText: range,
-                                  labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
-                                  //hintText: 'Enter your First Name',
-                                  //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-                                  isDense: true,
+                        (range == 'Under' || range == 'Over')
+                            ? Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: TextFormField(
+                                    controller: _age1Controller,
+                                    style: TextStyle(fontSize: 15.0, color: Colors.black, fontWeight: FontWeight.w500),
+                                    validator: (value){
+                                      if (value.isEmpty) {
+                                        return 'Please enter';
+                                      }
+                                      return null;
+                                    },
+                                    decoration: InputDecoration(
+                                      labelText: range,
+                                      labelStyle: TextStyle(fontSize: 15.0, color: Colors.black54, fontWeight: FontWeight.w700),
+                                      //hintText: 'Enter your First Name',
+                                      //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
+                                      isDense: true,
 
+                                    ),
+                                  ),
+                                  flex: 1,
                                 ),
-                              ),
-                              flex: 1,
-                            ),
-                          ],
-                        ): Container(),
+                              ],
+                            )
+                            : Container(),
 
                         Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -308,496 +311,468 @@ class _NewEventScreenState extends State<NewEventScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Setup a New Event"),
+        title: Text("Create Event"),
       ),
       body: SingleChildScrollView(
-        child: status == Status.SUCCESS ? Container(
+        child: status == Status.SUCCESS
+            ? Container(
           padding: EdgeInsets.all(20.0),
           child: Center(
             child: Text('Successful Add Event',
               style: TextStyle(fontSize: 20.0, color: Colors.blue),),
           ),
-        ) : Form(
-          key: _formKey2,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text("Name:"),
-                        flex: 4,
+        )
+            : Form(
+              key: _formKey2,
+              child: Column(
+                children: <Widget>[
+                  Container(
+                    margin: EdgeInsets.only(top: 20.0),
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: TextFormField(
+                      controller: _hostController,
+                      validator: (value){
+                        if (value.isEmpty) {
+                          return 'Please enter Name of the Event';
+                        }
+                        return null;
+                      },
+                      style: TextStyle(fontSize: 20.0, color: Colors.black,),
+                      decoration: InputDecoration(
+                        labelText: 'Event\'s Name',
+                        labelStyle: TextStyle(fontSize: 20.0,
+                          color: Colors.black54,),
                       ),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _nameController,
-                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                          validator: (value){
-                            if (value.isEmpty) {
-                              return 'Please enter name';
-                            }
-                            return null;
-                          },
-                        ),
-                        flex: 6,
-                      )
-
-                    ],
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text("Date:"),
-                        flex: 4,
+                  Container(
+                    margin: EdgeInsets.only(top: 10.0),
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: DateTimeField(
+                      format: format,
+                      onShowPicker: (context, currentValue) async {
+                        final date = await showDatePicker(
+                            context: context,
+                            firstDate: DateTime(1900),
+                            initialDate: currentValue ?? DateTime.now(),
+                            lastDate: DateTime(2100));
+                        if (date != null) {
+                          final time = await showTimePicker(
+                            context: context,
+                            initialTime:
+                            TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
+                          );
+                          return DateTimeField.combine(date, time);
+                        } else {
+                          return currentValue;
+                        }
+                      },
+                      autovalidate: autoValidate,
+                      validator: (date) => date == null ? 'Please enter date' : null,
+                      //                          initialValue: initialValue,
+                      onChanged: (date) => setState(() {
+                        value = date;
+                        changedCount++;
+                      }),
+                      onSaved: (date) => setState(() {
+                        value = date;
+                        savedCount++;
+                      }),
+                      decoration: InputDecoration(
+                        labelText: 'Date & Time of Event',
+                        labelStyle: TextStyle(fontSize: 20.0,
+                          color: Colors.black54,),
                       ),
-                      Expanded(
-                        child: DateTimeField(
-                          format: format,
-                          onShowPicker: (context, currentValue) async {
-                            final date = await showDatePicker(
-                                context: context,
-                                firstDate: DateTime(1900),
-                                initialDate: currentValue ?? DateTime.now(),
-                                lastDate: DateTime(2100));
-                            if (date != null) {
-                              final time = await showTimePicker(
-                                context: context,
-                                initialTime:
-                                TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
-                              );
-                              return DateTimeField.combine(date, time);
-                            } else {
-//                              this.setState((){
-//                                initialValue = currentValue;
-//                              });
-                              return currentValue;
-                            }
-                          },
-                          autovalidate: autoValidate,
-                          validator: (date) => date == null ? 'Please enter date' : null,
-//                          initialValue: initialValue,
-                          onChanged: (date) => setState(() {
-                            value = date;
-                            changedCount++;
-                          }),
-                          onSaved: (date) => setState(() {
-                            value = date;
-                            savedCount++;
-                          }),
-                        ),
-                        flex: 6,
-                      )
-
-                    ],
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text("Organizer:"),
-                        flex: 4,
+                  Container(
+                    margin: EdgeInsets.only(top: 10.0),
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: TextFormField(
+                      controller: _organizerController,
+                      validator: (value){
+                        if (value.isEmpty) {
+                          return 'Please enter Organizer of the Event';
+                        }
+                        return null;
+                      },
+                      style: TextStyle(fontSize: 20.0, color: Colors.black,),
+                      decoration: InputDecoration(
+                        labelText: 'Organizer\'s Name',
+                        labelStyle: TextStyle(fontSize: 20.0,
+                          color: Colors.black54,),
                       ),
-                      Expanded(child: TextFormField(
-                        controller: _organizerController,
-                        style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                        validator: (value){
-                          if (value.isEmpty) {
-                            return 'Please enter organizer';
-                          }
-                          return null;
-                        },
-                      ),
-                        flex: 6,
-                      )
-
-                    ],
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text("Host:"),
-                        flex: 4,
+                  Container(
+                    margin: EdgeInsets.only(top: 10.0),
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: TextFormField(
+                      controller: _organizerController,
+                      validator: (value){
+                        if (value.isEmpty) {
+                          return 'Please enter Host of the Event';
+                        }
+                        return null;
+                      },
+                      style: TextStyle(fontSize: 20.0, color: Colors.black,),
+                      decoration: InputDecoration(
+                        labelText: 'Host\'s Name',
+                        labelStyle: TextStyle(fontSize: 20.0,
+                          color: Colors.black54,),
                       ),
-                      Expanded(child: TextFormField(
-                        controller: _hostController,
-                        style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                        validator: (value){
-                          if (value.isEmpty) {
-                            return 'Please enter host';
-                          }
-                          return null;
-                        },
-                      ),
-                        flex: 6,
-                      )
-
-                    ],
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text("Location:"),
-                        flex: 4,
+                  Container(
+                    margin: EdgeInsets.only(top: 10.0),
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: TextFormField(
+                      controller: _locationController,
+                      style: TextStyle(fontSize: 20.0, color: Colors.black),
+                      validator: (value){
+                        if (value.isEmpty) {
+                          return 'Please enter location';
+                        }
+                        return null;
+                      },
+                      decoration: InputDecoration(
+                        labelText: 'Location of Event',
+                        labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
                       ),
-                      Expanded(child: TextFormField(
-                        controller: _locationController,
-                        style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                        validator: (value){
-                          if (value.isEmpty) {
-                            return 'Please enter location';
-                          }
-                          return null;
-                        },
-                      ),
-                        flex: 6,
-                      )
-
-                    ],
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 50.0, left: 8.0, right: 8.0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Expanded(child: Padding(
-                        padding: const EdgeInsets.only(top: 16.0),
-                        child: Text("Event is:"),
-                      ),
-                        flex: 4,),
-                      Expanded(child: Column(
-                        children: <Widget>[
-                          Row(
-                            children: <Widget>[
-//                              Text(
-//                                'one time',
-//                              ),
-                              GestureDetector(
-                                onTap: () => _eventOneTime(!isChecked),
-                                child: const Text(
-                                  'Recurring',
-                                ),
+                  Container(
+                    margin: EdgeInsets.only(top: 10.0),
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: Column(
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                'Recurring Event?',
+                                style: TextStyle(fontSize: 20.0, color: Colors.black54),
                               ),
-                              Checkbox(
+                            ),
+                            Switch(
                                 value: isChecked,
-                                onChanged: _eventOneTime,
+                                onChanged: _eventOneTime
+                            )
+                          ],
+                        ),
+                        isChecked
+                            ? Container(
+                              margin: EdgeInsets.only(bottom: 10.0),
+                              child: Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Text("Recurring every",
+                                      style: TextStyle(fontSize: 20.0, color: Colors.black54),),
+                                  ),
+                                  Container(
+                                    width: 75.0,
+                                    child: TextFormField(
+                                      keyboardType: TextInputType.number,
+                                      maxLength: 3,
+                                      controller: _recurringEveryController,
+                                      style: TextStyle(fontSize: 20.0, color: Colors.black),
+                                      validator: (value){
+                                        if (value.isEmpty) {
+                                          return 'Please enter Recurring';
+                                        }
+                                        return null;
+                                      },
+                                      decoration: InputDecoration(
+                                          counterText: "",
+                                          suffix: Text("days",style: TextStyle(color: Colors.black54, fontSize: 18.0),)
+                                      ),
+                                    ),
+                                  )
+                                ],
                               ),
-                            ],
-                          ),
-                          isChecked?Row(
-                            children: <Widget>[
-                              Text("Recurring Every: "),
-                              Expanded(child: TextFormField(
-                                controller: _recurringEveryController,
-                                style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-                                validator: (value){
-                                  if (value.isEmpty) {
-                                    return 'Please enter Recurring';
-                                  }
-                                  return null;
-                                },
-                              ),)
-                            ],
-                          ):Container()
-                        ],
-                      ),
-                          flex: 6
-                      ),
-
-                    ],
+                            )
+                            : Container()
+                      ],
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Row(
-
-                    children: <Widget>[
-                      Expanded(child: Text("Event is:"), flex: 4,),
-                      Expanded(child: Row(
-                        children: <Widget>[
-                          GestureDetector(
-                            onTap: () => _eventPrivate(!isPrivate),
-                            child: const Text(
-                              'Private',
+                  Container(
+                    margin: EdgeInsets.only(top: 10.0),
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text("Event is:", style: TextStyle(fontSize: 20.0, color: Colors.black54),),
+                        Row(
+                          children: <Widget>[
+                            GestureDetector(
+                              onTap: () => _eventPrivate(!isPrivate),
+                              child: Text(
+                                'Private',
+                                style: TextStyle(fontSize: 20.0, color: Colors.black),
+                              ),
                             ),
-                          ),
-                          Radio(
-                            value: 'isPrivate',
-                            groupValue: _radioValue,
-                            onChanged: radioButtonChanges,
-                          ),
-
-                          GestureDetector(
-                            onTap: () => _eventPublic(!isPublic),
-                            child: const Text(
-                              'Public',
+                            Radio(
+                              value: 'isPrivate',
+                              groupValue: _radioValue,
+                              onChanged: radioButtonChanges,
                             ),
-                          ),
-                          Radio(
-                            value: 'isPublic',
-                            groupValue: _radioValue,
-                            onChanged: radioButtonChanges,
-                          ),
-                        ],
-                      ),
-                        flex: 6,
-                      )
-                    ],
+                            GestureDetector(
+                              onTap: () => _eventPublic(!isPublic),
+                              child: Text(
+                                'Public',
+                                style: TextStyle(fontSize: 20.0, color: Colors.black),
+                              ),
+                            ),
+                            Radio(
+                              value: 'isPublic',
+                              groupValue: _radioValue,
+                              onChanged: radioButtonChanges,
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
                   ),
-                ),
-                _radioValue == 'isPrivate' ? Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: isPrivate ? Column(
-                    children: <Widget>[
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Expanded(child: Text("Manually invite people:"), flex: 4),
-                          Expanded(child: Column(
-                            children: <Widget>[
-                              TypeAheadField(
-                                textFieldConfiguration: TextFieldConfiguration(
-                                  autofocus: true,
-//                                style: DefaultTextStyle.of(context).style.copyWith(
-//                                    fontStyle: FontStyle.italic
-//                                ),
-//                                decoration: InputDecoration(
-//                                    border: OutlineInputBorder()
-//                                )
+                  _radioValue == 'isPrivate'
+                      ? Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: isPrivate
+                        ? Column(
+                      children: <Widget>[
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Expanded(child: Text("Manually invite people:"), flex: 4),
+                            Expanded(child: Column(
+                              children: <Widget>[
+                                TypeAheadField(
+                                  textFieldConfiguration: TextFieldConfiguration(
+                                    autofocus: true,
+                                    //                                style: DefaultTextStyle.of(context).style.copyWith(
+                                    //                                    fontStyle: FontStyle.italic
+                                    //                                ),
+                                    //                                decoration: InputDecoration(
+                                    //                                    border: OutlineInputBorder()
+                                    //                                )
+                                  ),
+                                  suggestionsCallback: (pattern) async {
+                                    Map response = await UserProvider.getUserSuggestions(pattern);
+                                    if(response != null && response['users'] != null){
+                                      List<User> users = (response["users"] as List).map((user){
+                                        return User.fromJson(user);
+                                      }).toList();
+                                      return users;
+                                    }
+                                    return null;
+                                  },
+                                  itemBuilder: (context, User suggestion) {
+                                    return ListTile(
+                                      //leading: Icon(Icons.shopping_cart),
+                                      title: Text("${suggestion.firstname} ${suggestion.lastname}"),
+                                      subtitle: Text(suggestion.username),
+                                    );
+                                  },
+                                  onSuggestionSelected: (suggestion) {
+                                    this.setState((){
+                                      users.add(suggestion);
+                                    });
+                                  },
                                 ),
-                                suggestionsCallback: (pattern) async {
-                                  Map response = await UserProvider.getUserSuggestions(pattern);
-                                  if(response != null && response['users'] != null){
-                                    List<User> users = (response["users"] as List).map((user){
-                                      return User.fromJson(user);
-                                    }).toList();
-                                    return users;
-                                  }
-                                  return null;
-                                },
-                                itemBuilder: (context, User suggestion) {
-                                  return ListTile(
-                                    //leading: Icon(Icons.shopping_cart),
-                                    title: Text("${suggestion.firstname} ${suggestion.lastname}"),
-                                    subtitle: Text(suggestion.username),
-                                  );
-                                },
-                                onSuggestionSelected: (suggestion) {
+
+                              ],
+                            ), flex: 6),
+                          ],
+                        ),
+                        Wrap(
+                          children: users.map((user){
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 2.0),
+                              child: Chip(
+                                label: Text("${user.firstname} ${user.lastname}"),
+                                onDeleted: (){
                                   this.setState((){
-                                    users.add(suggestion);
+                                    users.remove(user);
                                   });
                                 },
                               ),
-
-                            ],
-                          ), flex: 6),
-                        ],
-                      ),
-                      Wrap(
-                        children: users.map((user){
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 2.0),
-                            child: Chip(
-                              label: Text("${user.firstname} ${user.lastname}"),
-                              onDeleted: (){
-                                this.setState((){
-                                  users.remove(user);
-                                });
-                              },
-                            ),
-                          );
-                        }).toList(),
+                            );
+                          }).toList(),
+                        )
+                      ],
+                    ) : null,
                       )
-                    ],
-                  ) : null,
-                )
-                    :
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: isPublic ? Row (
-                    children: <Widget>[
-                      Expanded(child: Text("Public Invites:"), flex: 4),
-                      Expanded(
-                        child: RaisedButton(
-                          onPressed: () {
-                            _asyncPublicInvite(context);
-                          },
-                          child: Text("new+"),
+                      : Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: isPublic ? Row (
+                      children: <Widget>[
+                        Expanded(child: Text("Public Invites:"), flex: 4),
+                        Expanded(
+                          child: RaisedButton(
+                            onPressed: () {
+                              _asyncPublicInvite(context);
+                            },
+                            child: Text("new+"),
 
-                        ),
-                        flex: 6,
-                      )
-                    ],
-                  )
-                      : null,
-                ),
-                conditions.length>0 ? Container(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Column(
-                    children: <Widget>[
-                      Padding(
-                        padding: EdgeInsets.all(0.0),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Text("User",
-                                style: TextStyle(fontSize: 15.0),),
-                              flex: 1,
-                            ),
-                            Expanded(
-                              child: Text("Range",
-                                style: TextStyle(fontSize: 15.0),),
-                              flex:2,
-                            ),
-                            Expanded(
-                              child: Text("Action",
-                                style: TextStyle(fontSize: 15.0),),
-                              flex:1,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ): Container(),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Column(
-                    children: conditions.map((PublicInviteCondition publicInviteCondition){
-                      var age = "";
-                      if(publicInviteCondition.range ==  Range.Between) {
-                        age = '${publicInviteCondition.ages[0]} - ${publicInviteCondition.ages[1]}';
-                      }else if(publicInviteCondition.range == Range.Over){
-                        age = "Over ${publicInviteCondition.ages[0]}";
-                      }else if(publicInviteCondition.range == Range.Under){
-                        age = "Under ${publicInviteCondition.ages[0]}";
-                      }
-                      return Row(
-                        children: <Widget>[
-                          Expanded( child: Text(enumToString(publicInviteCondition.userType),
-                            style: TextStyle(fontSize: 15.0),
-                          ), flex: 1,),
-                          Expanded( child:Text('${enumToString(publicInviteCondition.range)} ($age)',
-                            style: TextStyle(fontSize: 15.0),
-                          ), flex: 2,),
-                          Expanded( child: GestureDetector(onTap: (){
-                            removeChild(publicInviteCondition);
-                          }, child: Icon(Icons.remove_circle_outline),
-                          ), flex: 1,),
-
-                        ],
-                      );
-                    }).toList(),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Expanded(child: Padding(
-                          padding: EdgeInsets.only(top: 16.0),
-                          child: Text("Neighborhoods:")
-                      ), flex: 4),
-                      Expanded(child: Container(
-                        height: 200,
-                        child: ListView.builder(
-                            itemCount: Neighborhood.values.length,
-                            itemBuilder: (context, index){
-                              return Row(
-                                children: <Widget>[
-                                  Checkbox(
-                                    value: event.neighborhoods.indexOf(Neighborhood.values[index]) != -1,
-                                    onChanged: (bool value){
-                                      setState(() {
-                                        if(value){
-                                          event.neighborhoods.add(Neighborhood.values[index]);
-                                        }else{
-                                          event.neighborhoods.remove(Neighborhood.values[index]);
-                                        }
-
-                                      });
-                                    },),
-                                  Text(enumToString(Neighborhood.values[index]))
-                                ],
-                              );
-                            }),
-                      ), flex: 6,)
-
-                    ],
-                  ),
-                ),
-                Container(
-                    child: Center(
-                      child: RaisedButton(
-                          child: status == Status.PENDING?
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Padding(
-                                padding: const EdgeInsets.only(right: 8.0),
-                                child: Text("Submit"),
-                              ),
-                              SizedBox(
-                                child: CircularProgressIndicator(
-                                  backgroundColor: Colors.white,
-                                ),
-                                height: 20.0,
-                                width: 20.0,
-                              ),
-                            ],
-                          ): Text("Submit"),
-                          onPressed:  status == Status.PENDING? null: () async{
-//                      print(jsonEncode(event));
-                            if(_formKey2.currentState.validate()){
-                              event.name = _nameController.text;
-                              event.organizer = _organizerController.text;
-                              event.date = value;
-                              event.host = _hostController.text;
-                              event.location = _locationController.text;
-                              event.isRecurring = isChecked;
-                              event.recurringEvery = _recurringEveryController.text;
-                              event.publicInvitationConditions = conditions;
-
-                              this.setState((){
-                                status = Status.PENDING;
-                              });
-
-                              Map response = await eventBloc.addEvent(event);
-                              if(response["error"] != null){
-                                this.setState((){
-                                  status = Status.ERROR;
-                                });
-                              } else {
-                                this.setState((){
-                                  status = Status.SUCCESS;
-                                });
-                              }
-
-                            }
-                          }
-                      ),
+                          ),
+                          flex: 6,
+                        )
+                      ],
                     )
-                )
-              ],
+                        : null,
+                  ),
+                  conditions.length>0
+                      ? Container(
+                    padding: EdgeInsets.symmetric(horizontal: 10.0),
+                    child: Column(
+                      children: <Widget>[
+                        Padding(
+                          padding: EdgeInsets.all(0.0),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Text("User",
+                                  style: TextStyle(fontSize: 15.0),),
+                                flex: 1,
+                              ),
+                              Expanded(
+                                child: Text("Range",
+                                  style: TextStyle(fontSize: 15.0),),
+                                flex:2,
+                              ),
+                              Expanded(
+                                child: Text("Action",
+                                  style: TextStyle(fontSize: 15.0),),
+                                flex:1,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                      : Container(),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 10.0),
+                    child: Column(
+                      children: conditions.map((PublicInviteCondition publicInviteCondition){
+                        var age = "";
+                        if(publicInviteCondition.range ==  Range.Between) {
+                          age = '${publicInviteCondition.ages[0]} - ${publicInviteCondition.ages[1]}';
+                        }else if(publicInviteCondition.range == Range.Over){
+                          age = "Over ${publicInviteCondition.ages[0]}";
+                        }else if(publicInviteCondition.range == Range.Under){
+                          age = "Under ${publicInviteCondition.ages[0]}";
+                        }
+                        return Row(
+                          children: <Widget>[
+                            Expanded( child: Text(enumToString(publicInviteCondition.userType),
+                              style: TextStyle(fontSize: 15.0),
+                            ), flex: 1,),
+                            Expanded( child:Text('${enumToString(publicInviteCondition.range)} ($age)',
+                              style: TextStyle(fontSize: 15.0),
+                            ), flex: 2,),
+                            Expanded( child: GestureDetector(onTap: (){
+                              removeChild(publicInviteCondition);
+                            }, child: Icon(Icons.remove_circle_outline),
+                            ), flex: 1,),
+
+                          ],
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Expanded(child: Padding(
+                            padding: EdgeInsets.only(top: 16.0),
+                            child: Text("Neighborhoods:")
+                        ), flex: 4),
+                        Expanded(child: Container(
+                          height: 200,
+                          child: ListView.builder(
+                              itemCount: Neighborhood.values.length,
+                              itemBuilder: (context, index){
+                                return Row(
+                                  children: <Widget>[
+                                    Checkbox(
+                                      value: event.neighborhoods.indexOf(Neighborhood.values[index]) != -1,
+                                      onChanged: (bool value){
+                                        setState(() {
+                                          if(value){
+                                            event.neighborhoods.add(Neighborhood.values[index]);
+                                          }else{
+                                            event.neighborhoods.remove(Neighborhood.values[index]);
+                                          }
+
+                                        });
+                                      },),
+                                    Text(enumToString(Neighborhood.values[index]))
+                                  ],
+                                );
+                              }),
+                        ), flex: 6,)
+
+                      ],
+                    ),
+                  ),
+                  Container(
+                      child: Center(
+                        child: RaisedButton(
+                            child: status == Status.PENDING?
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 8.0),
+                                  child: Text("Submit"),
+                                ),
+                                SizedBox(
+                                  child: CircularProgressIndicator(
+                                    backgroundColor: Colors.white,
+                                  ),
+                                  height: 20.0,
+                                  width: 20.0,
+                                ),
+                              ],
+                            ): Text("Submit"),
+                            onPressed:  status == Status.PENDING? null: () async{
+                              //                      print(jsonEncode(event));
+                              if(_formKey2.currentState.validate()){
+                                event.name = _nameController.text;
+                                event.organizer = _organizerController.text;
+                                event.date = value;
+                                event.host = _hostController.text;
+                                event.location = _locationController.text;
+                                event.isRecurring = isChecked;
+                                event.recurringEvery = _recurringEveryController.text;
+                                event.publicInvitationConditions = conditions;
+
+                                this.setState((){
+                                  status = Status.PENDING;
+                                });
+
+                                Map response = await eventBloc.addEvent(event);
+                                if(response["error"] != null){
+                                  this.setState((){
+                                    status = Status.ERROR;
+                                  });
+                                } else {
+                                  this.setState((){
+                                    status = Status.SUCCESS;
+                                  });
+                                }
+
+                              }
+                            }
+                        ),
+                      )
+                  )
+                ],
+              ),
             ),
-          ),
-        ),
 
       )
     );
