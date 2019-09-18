@@ -49,7 +49,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Container(
               padding: EdgeInsets.all(8.0),
               child: Text(error,
-                style: TextStyle(color: Colors.red, fontSize: 16.0),),
+                style: TextStyle(color: Colors.red, fontSize: 20.0),),
                 ),
               )
               : Container(),

@@ -57,7 +57,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
               ),
             ),
           ),
-
           FutureBuilder<DataList<Survey>>(
             future: surveyBloc.getSurveys(),
               builder: (BuildContext context,
@@ -97,8 +96,6 @@ class _MessagesScreenState extends State<MessagesScreen> {
               }
               return Container();
           }),
-
-
           SliverToBoxAdapter(
             child: Divider(),
           ),
