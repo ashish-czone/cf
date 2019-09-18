@@ -42,6 +42,7 @@ class _AddressScreenState extends State<AddressScreen> {
           child: Column(
             children: <Widget>[
               Container(
+                margin: EdgeInsets.only(top: 20.0),
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
                   controller: _addressController,
@@ -198,30 +199,17 @@ class _AddressScreenState extends State<AddressScreen> {
                   elevation: 8.0,
                   textColor: Colors.white,
                   padding: EdgeInsets.zero,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25.0)),
+                  shape: StadiumBorder(),
                   child: Container(
-                    width: 100.0,
-                    padding: EdgeInsets.symmetric(vertical: 10.0),
+                    padding: EdgeInsets.symmetric(vertical: 10.0, horizontal: 25.0),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        // Add one stop for each color. Stops should increase from 0 to 1
-                        stops: [0.1, 0.7],
-                        colors: [
-                          // Colors are easy thanks to Flutter's Colors class.
-                          Colors.grey,
-                          Colors.grey,
-                        ],
-                      ),
+                      color: Colors.grey,
                       borderRadius: BorderRadius.circular(25.0),
                     ),
-                    child: Center(
-                      child: Text("Next",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                        ),
+                    child: Text("Next",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
                       ),
                     ),
                   ),

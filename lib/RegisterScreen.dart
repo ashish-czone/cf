@@ -65,6 +65,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Column(
               children: <Widget>[
                 Container(
+                  margin: EdgeInsets.only(top: 20.0),
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
                   child: TextFormField(
                     controller: _userNameController,

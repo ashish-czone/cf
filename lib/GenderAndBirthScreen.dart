@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'SpouseAndPartnerScreen.dart';
 import 'RegisterContainer.dart';
 import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 
@@ -51,15 +50,8 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
 
 
   bool isChecked = true;
-  String dropdownValues = 'Male';
-  String dropdownValues2 = 'Male';
+  String genderValue = 'Male';
 
-
-  void _eventOneTime(bool newValue) {
-    setState(() {
-      isChecked = newValue;
-    });
-  }
 
 
   @override
@@ -67,7 +59,7 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
-        title: Text('Your gender and birthday'),
+        title: Text('Gender and Birthday'),
       ),
       body: SingleChildScrollView(
         child: Form(
@@ -76,90 +68,78 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.all(0.0),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: DropdownButton<String>(
-                              value: dropdownValues,
-                              onChanged: (String newValue) {
-                                setState(() {
-                                  dropdownValues = newValue;
-                                });
-                              },
-                              items: <String>['Male','Female']
-                                  .map<DropdownMenuItem<String>>((String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
-                                );
-                              })
-                                  .toList(),
-                            ),
-                            flex: 1,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                margin: EdgeInsets.only(top: 20.0, left: 20.0, right: 20.0),
+                decoration: BoxDecoration(
+                  border: Border(bottom: BorderSide(color: Colors.grey, width: 1.0))
                 ),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<String>(
+                          isExpanded: true,
+                          hint: Text("Select Gender"),
+                          icon: Icon(Icons.arrow_drop_down, size: 35.0,),
+                          value: genderValue,
+                          onChanged: (String newValue) {
+                            setState(() {
+                              genderValue = newValue;
+                            });
+                          },
+                          items: <String>['Male','Female'].map<DropdownMenuItem<String>>((String value) {
+                            return DropdownMenuItem<String>(
+                                value: value,
+                                child: Container(
+                                  child: Text(value, style: TextStyle(fontSize: 20.0),),
+                                )
+                            );
+                          })
+                              .toList(),
+                        ),
+                      ),
+                    )
+                  ],
+                )
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 30.0),
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: DateTimeField(
+                  format: format,
+                  onShowPicker: (context, currentValue) async {
+                    final genderAndBirthDob = await showDatePicker(
+                        context: context,
+                        firstDate: DateTime(1900),
+                        initialDate: currentValue ?? DateTime.now(),
+                        lastDate: DateTime(2100));
+                    this.setState((){
+                      value = genderAndBirthDob;
+                    });
+                    return genderAndBirthDob;
+                  },
+                  validator: (date) => date == null ? 'Please Enter DOB' : null,
+                  style: TextStyle(fontSize: 20.0, color: Colors.black,),
+                  decoration: InputDecoration(
+                    labelText: 'Date of Birth',
+                    labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
+                  ),
+                ),
+
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(vertical: 30.0, horizontal: 20.0 ),
                 child: Row(
                   children: <Widget>[
                     Container(
                       padding: EdgeInsets.only(right: 20.0),
-                      child: Text("DOB:", style: TextStyle(fontSize: 16.0),),
+                      child: Icon(Icons.wb_incandescent, size: 50.0, color: Colors.blueAccent,),
                     ),
                     Expanded(
-                      child: DateTimeField(
-                        format: format,
-                        onShowPicker: (context, currentValue) async {
-                          final genderAndBirthDob = await showDatePicker(
-                              context: context,
-                              firstDate: DateTime(1900),
-                              initialDate: currentValue ?? DateTime.now(),
-                              lastDate: DateTime(2100));
-                          this.setState((){
-                            value = genderAndBirthDob;
-                          });
-                          return genderAndBirthDob;
-                        },
-                        validator: (date) => date == null ? 'Please Enter DOB' : null,
+                      child: Text(
+                        "We need basic info about your spouse/partner so that lorem ipsum lorem ipsum",
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 18.0),
+                        maxLines: 5,
                       ),
-                      flex: 6,
-                    )
-
-                  ],
-                ),
-
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 30.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 20.0),
-                          child: Icon(Icons.wb_incandescent, size: 24.0,),
-                        ),
-                        Expanded(
-                          child: Text(
-                            "We need basic info about your spouse/partner so that lorem ipsum lorem ipsum",
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 14.0, height: 1.6),
-                            maxLines: 5,
-                          ),
-                        ),
-                      ],
                     ),
                   ],
                 ),
@@ -172,7 +152,7 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
                     if(_formKey4.currentState.validate()){
                       final MyInheritedWidgetState state = MyInheritedWidget.of(context);
                       state.user.dob = value;
-                      state.user.gender = dropdownValues;
+                      state.user.gender = genderValue;
 
                       widget.pageController.animateToPage(3, duration: const Duration(milliseconds: 400),
                           curve: Curves.easeInOut);
@@ -181,30 +161,17 @@ class _GenderAndBirthScreenState extends State<GenderAndBirthScreen> {
                   elevation: 8.0,
                   textColor: Colors.white,
                   padding: EdgeInsets.zero,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25.0)),
+                  shape: StadiumBorder(),
                   child: Container(
-                    width: 100.0,
-                    padding: EdgeInsets.symmetric(vertical: 10.0),
+                    padding: EdgeInsets.symmetric(vertical: 10.0, horizontal: 25.0),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        // Add one stop for each color. Stops should increase from 0 to 1
-                        stops: [0.1, 0.7],
-                        colors: [
-                          // Colors are easy thanks to Flutter's Colors class.
-                          Colors.grey,
-                          Colors.grey,
-                        ],
-                      ),
+                      color: Colors.grey,
                       borderRadius: BorderRadius.circular(25.0),
                     ),
-                    child: Center(
-                      child: Text("Next",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                        ),
+                    child: Text("Next",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
                       ),
                     ),
                   ),
