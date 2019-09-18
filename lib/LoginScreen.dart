@@ -75,7 +75,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
-                margin: EdgeInsets.only(bottom: 10.0),
                 child: TextFormField(
                   controller: _passwordController,
                   validator: (value) {
@@ -100,15 +99,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
-                margin: EdgeInsets.only(bottom: 20.0),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text("Forgot Password?",
-                    style: TextStyle(
-                      fontSize: 16.0,
-                      color: Colors.grey[600],
-                    ),
+                alignment: Alignment.centerRight,
+                margin: EdgeInsets.symmetric(vertical: 20.0),
+                padding: EdgeInsets.only(right: 20.0),
+                child: Text("Forgot Password?",
+                  style: TextStyle(
+                    fontSize: 16.0,
+                    color: Colors.grey[600],
                   ),
                 ),
               ),
