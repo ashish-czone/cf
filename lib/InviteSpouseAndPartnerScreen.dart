@@ -38,12 +38,6 @@ class _InviteSpouseAndPartnerScreenState extends State<InviteSpouseAndPartnerScr
                   readOnly: true,
                   controller: _urlController,
                   style: TextStyle(fontSize: 20.0, color: Colors.black,),
-                  validator: (value){
-                    if (value.isEmpty) {
-                      return 'Please Enter Url';
-                    }
-                    return null;
-                  },
                   decoration: InputDecoration(
                     hintText: 'URL',
                     hintStyle: TextStyle(fontSize: 20.0, color: Colors.black54),
@@ -77,7 +71,8 @@ class _InviteSpouseAndPartnerScreenState extends State<InviteSpouseAndPartnerScr
                 ),
               ),
               Container(
-                margin: EdgeInsets.only(top: 50.0, left: 250.0, right: 20.0),
+                alignment: Alignment.centerRight,
+                margin: EdgeInsets.only(right: 20.0, bottom: 30.0),
                 child: RaisedButton(
                   onPressed: () {
                     if(_formKey6.currentState.validate()){
@@ -91,30 +86,17 @@ class _InviteSpouseAndPartnerScreenState extends State<InviteSpouseAndPartnerScr
                   elevation: 8.0,
                   textColor: Colors.white,
                   padding: EdgeInsets.zero,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25.0)),
+                  shape: StadiumBorder(),
                   child: Container(
-                    width: 100.0,
-                    padding: EdgeInsets.symmetric(vertical: 10.0),
+                    padding: EdgeInsets.symmetric(vertical: 10.0, horizontal: 25.0),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        // Add one stop for each color. Stops should increase from 0 to 1
-                        stops: [0.1, 0.7],
-                        colors: [
-                          // Colors are easy thanks to Flutter's Colors class.
-                          Colors.grey,
-                          Colors.grey,
-                        ],
-                      ),
+                      color: Colors.grey,
                       borderRadius: BorderRadius.circular(25.0),
                     ),
-                    child: Center(
-                      child: Text("Next",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                        ),
+                    child: Text("Next",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20.0,
                       ),
                     ),
                   ),

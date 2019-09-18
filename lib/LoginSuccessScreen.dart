@@ -13,50 +13,45 @@ class _LoginSuccessScreenState extends State<LoginSuccessScreen> {
   Widget build(BuildContext context) {
     // TODO: implement build
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text("Login Success"),
-      ),
-      body: SingleChildScrollView(
-        child: Container(
-          margin: EdgeInsets.only(left: 100.0, top: 20.0),
-          child: Column(
-
-            children: <Widget>[
-              Container(
-                child: Text("Register Successfull",
-                  style: TextStyle(color: Colors.blue,fontSize: 22.0),
-
-                ),
-              ),
-              Container(
-                child: RawMaterialButton(
-                  onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => MyHomePage()));
-                  },
-                  child:Container(
-
-                    decoration: BoxDecoration(
-                      color: Colors.blue,
-
-
-                    ),
-
-                    padding: EdgeInsets.symmetric(horizontal: 3.2,vertical: 4.0),
-
-                    child: Text(
-                      "Click To Login",
-
-                      style: TextStyle(color: Colors.white,fontSize: 20.0),
-                    ),
+      body: SafeArea(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Container(
+                  child: Text("Registration Successful!",
+                    style: TextStyle(color: Colors.green, fontSize: 30.0),
                   ),
                 ),
-              )
-            ],
+                Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+                Container(
+                  child: RawMaterialButton(
+                    onPressed: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => MyHomePage()));
+                    },
+                    child:Container(
+                      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15.0),
+                      decoration: BoxDecoration(
+                        color: Colors.green,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(
+                            "Click To Login",
+                            style: TextStyle(color: Colors.white,fontSize: 30.0),
+                          ),
+                          Padding(padding: EdgeInsets.symmetric(horizontal: 4.0),),
+                          Icon(Icons.arrow_forward, color: Colors.white,size: 30.0,)
+                        ],
+                      )
+                    ),
+                  ),
+                )
+              ],
 
-          ),
-        ),
-      ),
+            ),
+          ),)
     );
   }
 }
