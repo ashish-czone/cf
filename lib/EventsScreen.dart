@@ -126,113 +126,139 @@ class _EventTileState extends State<EventTile> {
               context, MaterialPageRoute(builder: (context) => EventScreen(event: widget.event,))
           );
         },
-        child: Card(
-          //shape: Theme.of(context).cardTheme.shape,
-          elevation: 2.0,
-          color: widget.bgcolor,
-          child: Container(
-            padding: EdgeInsets.all(15.0),
-            child: Column(
-              children: <Widget>[
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Container(
-                      width: 140,
-                      padding: EdgeInsets.only(right: 10.0),
+        child: Container(
+          color: Colors.black12,
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.all(10.0),
+          child: Column(
+            children: <Widget>[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Container(
+                    width: 100.0,
+                    height: 120.0,
+                    color: Colors.blueGrey,
+                    padding: EdgeInsets.all(5.0),
+                    child: Column(
+                      children: <Widget>[
+                        Text(DateFormat('MMMM', 'en_US').format(widget.event.date).toUpperCase(),
+                          style: TextStyle(fontSize: 14.0, letterSpacing: 1.5, color: Colors.white),),
+                        Expanded(
+                          child: Center(
+                            child: Text(DateFormat('d', 'en_US').format(widget.event.date),
+                              style: TextStyle(fontSize: 40.0, color: Colors.white),),
+                          ),
+                        ),
+                        Text(DateFormat('EEEEE', 'en_US').format(widget.event.date),
+                          style: TextStyle(color: Colors.white, fontSize: 12.0),),
+                        Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                        Text(DateFormat('jm', 'en_US').format(widget.event.date),
+                          style: TextStyle(color: Colors.white, fontSize: 12.0),),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.only(left: 10.0, right: 10.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Padding(
-                            padding: EdgeInsets.only(bottom: 10.0),
-                            child: Text(DateFormat('EEEEE', 'en_US').format(widget.event.date),
+                          Container(
+                            padding: EdgeInsets.only(bottom: 5.0),
+                            child: Text("Women in Tech-Sebu Meetup",
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                              fontSize: 24.0,
-                              fontWeight: FontWeight.w600,
-                            ),),
+                                  fontSize: 16.0,
+                                  fontWeight: FontWeight.bold
+                              ),
+                            ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8.0),
-                            child: Text(DateFormat('jm', 'en_US').format(widget.event.date), style: TextStyle(fontWeight: FontWeight.bold),),
+                          Container(
+                            child: Row(
+                              children: <Widget>[
+                                Icon(Icons.location_on, size: 16.0,),
+                                Text(widget.event.location)
+                              ],
+                            ),
                           ),
-                          Text("8/5")
+                          Container(
+                            child: Row(
+                              children: <Widget>[
+                                Icon(Icons.perm_identity, size: 16.0,),
+                                Text(widget.event.organizer)
+                              ],
+                            ),
+                          ),
+                          Container(
+                            child: Row(
+                              children: <Widget>[
+                                Icon(Icons.repeat, size: 16.0,),
+                                Text('Recurring - 14 days')
+                              ],
+                            ),
+                          ),
+                          Container(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Icon(Icons.group, size: 16.0,),
+                                Expanded(
+                                  child: Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)"),
+                                )
+                              ],
+                            ),
+                          ),
+                          Row(
+                            children: widget.event.publicInvitationConditions.map((PublicInviteCondition v){
+                              var age = "";
+                              if(v.range ==  Range.Between) {
+                                age = '${v.ages[0]} - ${v.ages[1]}';
+                              }else if(v.range == Range.Over){
+                                age = "Over ${v.ages[0]}";
+                              }else if(v.range == Range.Under){
+                                age = "Under ${v.ages[0]}";
+                              }
+                              return Text('${enumToString(v.userType)} ($age)'
+                                , textAlign: TextAlign.left,);
+                            }).toList(),
+                          ),
+                          Row(
+                            children: <Widget>[
+                              Text("RSVP:"),
+                              DropdownButtonHideUnderline(child: DropdownButton<String>(
+                                value: dropdownValue,
+                                onChanged: (String newValue) {
+                                  setState(() {
+                                    dropdownValue = newValue;
+                                  });
+                                  eventBloc.updateRSVP(widget.event.id, dropdownValue);
+                                },
+                                items: <String>['select','Going', 'Maybe', 'No']
+                                    .map<DropdownMenuItem<String>>((String value) {
+                                  return DropdownMenuItem<String>(
+                                    value: value,
+                                    child: Text(value),
+                                  );
+                                }).toList(),
+
+                              ),)
+
+                            ],
+                          )
                         ],
                       ),
                     ),
-                    Expanded(child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 6.0),
-                          child: Text("Play Time - Monday afternoons", style: TextStyle(
-                              fontSize: 17.0
-                          ),),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 4.0),
-                          child: Row(
-                            children: <Widget>[
-                              Expanded(child: Text(widget.event.organizer)),
-                              Padding(
-                                padding: const EdgeInsets.only(right:8.0),
-                                child: Text(widget.event.location),
-                              )
-                            ],
-                          ),
-                        ),
-//                      Text("Kids 0-5 (6 of 8), Moms (5), Kids All (8)", textAlign: TextAlign.left,),
-                        Row(
-                          children: widget.event.publicInvitationConditions.map((PublicInviteCondition v){
-                            var age = "";
-                            if(v.range ==  Range.Between) {
-                              age = '${v.ages[0]} - ${v.ages[1]}';
-
-                            }else if(v.range == Range.Over){
-                              age = "Over ${v.ages[0]}";
-                            }else if(v.range == Range.Under){
-                              age = "Under ${v.ages[0]}";
-                            }
-
-                            return Text('${enumToString(v.userType)} ($age)'
-                              , textAlign: TextAlign.left,);
-                          }).toList(),
-                        ),
-                        Row(
-                          children: <Widget>[
-                            Expanded(child: Text("Recurring")),
-                            Row(
-                              children: <Widget>[
-                                Text("RSVP:"),
-                                DropdownButtonHideUnderline(child: DropdownButton<String>(
-
-                                  value: dropdownValue,
-                                  onChanged: (String newValue) {
-                                    setState(() {
-                                      dropdownValue = newValue;
-                                    });
-                                    eventBloc.updateRSVP(widget.event.id, dropdownValue);
-                                  },
-                                  items: <String>['select','Going', 'Maybe', 'No']
-                                      .map<DropdownMenuItem<String>>((String value) {
-                                    return DropdownMenuItem<String>(
-                                      value: value,
-                                      child: Text(value),
-                                    );
-                                  }).toList(),
-
-                                ),)
-
-                              ],
-                            )
-                          ],
-                        )
-                      ],
-                    ))
-                  ],
-                ),
-              ],
-            ),
-          )),
+                  ),
+                ],
+              ),
+              Row(
+                //button group for rsvp
+              ),
+            ],
+          ),
+        ),
     );
   }
 }
