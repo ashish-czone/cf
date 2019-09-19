@@ -83,12 +83,12 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                           }
                           return null;
                         },
-                        style: TextStyle(fontSize: 20.0,
+                        style: TextStyle(fontSize: 18.0,
                           color: Colors.black,
                         ),
                         decoration: InputDecoration(
                           labelText: 'Question',
-                          labelStyle: TextStyle(fontSize: 20.0,
+                          labelStyle: TextStyle(fontSize: 18.0,
                             color: Colors.black54,),
                         ),
                       ),
@@ -107,7 +107,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                                   isExpanded: true,
                                   hint: Text("Answer type",
                                     style: TextStyle(
-                                      fontSize: 20.0,
+                                      fontSize: 18.0,
                                       color: Colors.black54,
                                     ),
                                   ),
@@ -121,7 +121,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                                   items: <String>['Free Text', 'Single Selection', 'Multiple Selection'].map<DropdownMenuItem<String>>((String value) {
                                     return DropdownMenuItem<String>(
                                         value: value,
-                                        child: Text(value, style: TextStyle(fontSize: 20.0),),
+                                        child: Text(value, style: TextStyle(fontSize: 18.0),),
                                     );
                                   })
                                       .toList(),
@@ -138,7 +138,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: <Widget>[
                                 Container(
-                                  child: Text("Choice/s", style: TextStyle(fontSize: 20.0)),
+                                  child: Text("Choice/s", style: TextStyle(fontSize: 18.0)),
                                 ),
                                 Container(
                                   child: MaterialButton(
@@ -176,10 +176,10 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                                       }
                                       return null;
                                     },
-                                    style: TextStyle(fontSize: 20.0),
+                                    style: TextStyle(fontSize: 18.0),
                                     decoration: InputDecoration(
                                       labelText: 'Option',
-                                      labelStyle: TextStyle(fontSize: 20.0),
+                                      labelStyle: TextStyle(fontSize: 18.0),
                                       isDense: true,
                                       suffixIcon: IconButton(
                                           icon: Icon(Icons.delete_forever, color: Colors.red, size: 30.0,),
@@ -236,8 +236,9 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
                               Text("Submit", style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 20,
+                                ),
                               ),
-                              ),
+                              Padding(padding: EdgeInsets.only(right: 5.0),),
                               SizedBox(
                                 child: CircularProgressIndicator(
                                   backgroundColor: Colors.white,

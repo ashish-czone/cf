@@ -420,24 +420,8 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                   return ListView.builder(
                       itemCount: snapshot.data.documents.length,
                       itemBuilder: (BuildContext context, int index) {
-
                         var document = snapshot.data.documents[index];
-
                         return buildItem(index, document);
-
-                        return ListTile(
-                          leading: Container(
-                            width: 50,
-                            height: 50,
-                            decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                image: DecorationImage(
-                                    image: NetworkImage(
-                                        "https://dummyimage.com/50/ffffff/000000"))),
-                          ),
-                          title: Text(document["idFrom"]),
-                          subtitle: Text(document["content"]),
-                        );
                       });
                 },
               )
@@ -452,38 +436,7 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
               key: _formKey1,
                 child: Row(
                   children: <Widget>[
-//                    Expanded(
-//                        child: TextFormField(
-//                          controller: _msgController,
-//                          style: TextStyle(fontSize: 20.0, color: Colors.black, fontWeight: FontWeight.w500),
-//                          validator: (value){
-//                            if (value.isEmpty) {
-//                              final snackBar = SnackBar(content: Text('Please enter a message'));
-//
-//                            // Find the Scaffold in the widget tree and use it to show a SnackBar.
-//                              Scaffold.of(context).showSnackBar(snackBar);
-//                              return null;
-//                            }
-//                            return null;
-//                          },
-//                          decoration: InputDecoration(
-//                            labelStyle: TextStyle(fontSize: 20.0, color: Colors.black54, fontWeight: FontWeight.w700),
-//                            hintText: 'Enter your message',
-//                            //hintStyle: TextStyle(fontSize: 14.0, color: Colors.black54),
-//                            isDense: true,
-//
-//                          ),
-//                        )
-//                    ),
                   Expanded(child: buildInput()),
-                    /*RaisedButton(
-                      child: Text("Send"),
-                        onPressed: (){
-                          if(_msgController.text.isNotEmpty){
-                            sendMessage(_msgController.text, 0);
-                          }
-                        }
-                    )*/
                   ],
                 )
             )
