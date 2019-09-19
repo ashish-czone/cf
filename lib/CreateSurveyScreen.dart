@@ -66,7 +66,7 @@ class _CreateSurveyScreenState extends State<CreateSurveyScreen> {
         ),
         body: SingleChildScrollView(
           child: status == Status.SUCCESS
-              ? Text('Successful Added Survey')
+              ? Center( child: Text('Successful Added Survey', style: TextStyle(color: Colors.green),),)
               : Form(
                 key: _formKey,
                 child: Column(

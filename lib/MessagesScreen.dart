@@ -22,32 +22,32 @@ class _MessagesScreenState extends State<MessagesScreen> {
           SliverToBoxAdapter(
             child: Container(
               color: Colors.blueGrey[200],
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(8.0),
               child: Row(
                 children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
+                  Container(
+                    padding: EdgeInsets.all(8.0),
                     child: Text("ALL", style: TextStyle(
                         fontSize: 16.0,
                         fontWeight: FontWeight.bold
                     ),),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
+                  Container(
+                    padding: EdgeInsets.all(8.0),
                     child: Text("UNREAD", style: TextStyle(
                         fontSize: 16.0,
                         color: Colors.white
                     )),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
+                  Container(
+                    padding: EdgeInsets.all(8.0),
                     child: Text("DIRECT", style: TextStyle(
                         fontSize: 16.0,
                         color: Colors.white
                     )),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
+                  Container(
+                    padding: EdgeInsets.all(8.0),
                     child: Text("GROUP", style: TextStyle(
                         fontSize: 16.0,
                         color: Colors.white
@@ -57,6 +57,14 @@ class _MessagesScreenState extends State<MessagesScreen> {
               ),
             ),
           ),
+          SliverToBoxAdapter(
+              child: Container(
+                padding: EdgeInsets.all(16.0),
+                child: Text("ALL SURVEYS", style: TextStyle(
+                    fontSize: 18.0
+                ),),
+              )
+          ),
           FutureBuilder<DataList<Survey>>(
             future: surveyBloc.getSurveys(),
               builder: (BuildContext context,
@@ -65,7 +73,11 @@ class _MessagesScreenState extends State<MessagesScreen> {
                 case ConnectionState.none:
                   return SliverToBoxAdapter(child: Text('Input a URL to start'));
                 case ConnectionState.waiting:
-                  return SliverToBoxAdapter(child: Center(child: new CircularProgressIndicator()));
+                  return SliverToBoxAdapter(
+                      child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 10.0),
+                          child: Center(
+                            child: CircularProgressIndicator(),)));
                 case ConnectionState.active:
                   return SliverToBoxAdapter(child: Text(''));
                 case ConnectionState.done:
@@ -87,10 +99,10 @@ class _MessagesScreenState extends State<MessagesScreen> {
                         },
                         childCount: snapshot.data.data.length
                     ),
-
                   );
                     }else{
-                      return SliverToBoxAdapter(child: Text("No Events found!"));
+                      return SliverToBoxAdapter(
+                          child: Text("No Events found!"));
                     }
                 }
               }
@@ -100,8 +112,8 @@ class _MessagesScreenState extends State<MessagesScreen> {
             child: Divider(),
           ),
           SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
+              child: Container(
+                padding: EdgeInsets.all(16.0),
                 child: Text("ALL MESSAGES", style: TextStyle(
                     fontSize: 18.0
                 ),),

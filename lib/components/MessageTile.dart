@@ -46,63 +46,74 @@ class _MessageTileState extends State<MessageTile> {
         return StatefulBuilder(
           builder: (context, setDialogState){
             return AlertDialog(
-              title: Text("Survey"),
+              title: Text(widget.survey.question,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: Colors.black87,
+                    fontSize: 16.0
+                ),
+              ),
               content: Form(
                 key: _formKey,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    widget.survey.questionType == 'Free Text' ? TextFormField(
-                      controller: _freeTextController,
-                      validator: (value) {
-                        if (value.isEmpty) {
-                          return 'Please Enter Text';
-                        }
-                        return null;
-                      },
-                      decoration: InputDecoration(
-                        labelText: 'Answer',
-                        isDense: true,
+                    widget.survey.questionType == 'Free Text'
+                        ? TextFormField(
+                          controller: _freeTextController,
+                          validator: (value) {
+                            if (value.isEmpty) {
+                              return 'Please Enter Text';
+                            }
+                            return null;
+                          },
+                          decoration: InputDecoration(
+                            labelText: 'Answer',
+                            labelStyle: TextStyle(color: Colors.black54),
+                            isDense: true,
 
-                      ),
-                    ) : Container(),
-
-                    widget.survey.questionType == 'Single Selection' ? Container(
+                          ),
+                        )
+                        : Container(),
+                    widget.survey.questionType == 'Single Selection'
+                        ? Container(
                         padding: EdgeInsets.symmetric(horizontal: 0.0),
                         child: Column(
                           children: widget.survey.choices.map((Choice choice){
-                            return Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: Container(
-                                    padding: EdgeInsets.only(left: 10.0),
-                                    child: Text(
-                                      choice.text,
-                                      style: TextStyle(
-                                        fontSize: 16.0,
+                            return Container(
+                              padding: EdgeInsets.symmetric(horizontal: 10.0),
+                              child: Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Container(
+                                      child: Text(
+                                        choice.text,
+                                        style: TextStyle(
+                                          fontSize: 16.0,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                Container(
-                                  padding: EdgeInsets.only(right: 10.0),
-                                  child: Radio(
-                                    value: choice.text,
-                                    groupValue: radioSelection,
-                                    onChanged: (String value){
-                                      setDialogState((){
-                                        radioSelection = value;
-                                      });
-                                    },
-                                  ),
-                                )
-                              ],
+                                  Container(
+                                    child: Radio(
+                                      activeColor: Colors.black54,
+                                      value: choice.text,
+                                      groupValue: radioSelection,
+                                      onChanged: (String value){
+                                        setDialogState((){
+                                          radioSelection = value;
+                                        });
+                                      },
+                                    ),
+                                  )
+                                ],
+                              ),
                             );
                           }).toList(),
-                        )) : Container(),
-
-                    widget.survey.questionType == 'Multiple Selection' ?
-                    Container(
+                        ))
+                        : Container(),
+                    widget.survey.questionType == 'Multiple Selection'
+                        ? Container(
                         padding: EdgeInsets.symmetric(horizontal: 0.0),
                         child: Column(
                           children: widget.survey.choices.map((Choice choice){
@@ -136,16 +147,37 @@ class _MessageTileState extends State<MessageTile> {
                                     },
                                   ),
                                 ),
+//                                Container(
+//                                    child: Wrap(
+//                                      spacing: 10.0,
+//                                      children: List<Widget>.generate(Neighborhood.values.length,(int index) {
+//                                        return ChoiceChip(
+//                                          label: Text(enumToString(Neighborhood.values[index])),
+//                                          selected: event.neighborhoods.indexOf(Neighborhood.values[index]) != -1,
+//                                          onSelected: (bool value) {
+//                                            setState(() {
+//                                              if(value){
+//                                                event.neighborhoods.add(Neighborhood.values[index]);
+//                                              }else{
+//                                                event.neighborhoods.remove(Neighborhood.values[index]);
+//                                              }
+//                                            });
+//                                          },
+//                                        );
+//                                      },
+//                                      ).toList(),
+//                                    )
+//                                ),
                               ],
                             );
                           }).toList(),
+
                         ))
                         : Container(),
-
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: RaisedButton(
-                        child: Text("Submit"),
+                    Container(
+                      margin: EdgeInsets.only(top: 20.0),
+                      alignment: Alignment.center,
+                      child: MaterialButton(
                         onPressed: () async{
                           if (_formKey.currentState.validate()) {
                             this.setState((){
@@ -185,8 +217,11 @@ class _MessageTileState extends State<MessageTile> {
                             Navigator.of(context).pop();
                           }
                         },
+                        color: Colors.blueGrey,
+                        child: Text('Submit',
+                          style: TextStyle(fontSize: 18.0, color: Colors.white,),),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -205,40 +240,73 @@ class _MessageTileState extends State<MessageTile> {
         _asyncInputDialog(context);
       },
       child: Container(
-        padding: EdgeInsets.all(10.0),
+        margin: EdgeInsets.all(5.0),
+        //box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        decoration: BoxDecoration(
+          color: Colors.white70,
+          borderRadius: BorderRadius.circular(10.0),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0x1a000000),
+              offset: Offset(0.0, 10.0),
+              blurRadius: 15.0,
+              spreadRadius: -3.0
+            ),
+            BoxShadow(
+                color: Color(0x0d000000),
+                offset: Offset(0.0, 4.0),
+                blurRadius: 6.0,
+                spreadRadius: -2.0
+            ),
+          ],
+        ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Container(
-              width: 75,
-              height: 75,
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  image: DecorationImage(image: NetworkImage("https://dummyimage.com/50/ffffff/000000"))
-              ),
+              width: 100,
+              height: 100,
+              padding: EdgeInsets.all(10.0),
+              child: ClipRRect(
+              borderRadius: BorderRadius.circular(10.0),
+                child: Image(
+                  image: NetworkImage('https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg'),
+                ),
+              )
             ),
+
             Expanded(
                 child: Container(
-                  padding: EdgeInsets.only(left: 10.0),
+                  padding: EdgeInsets.only(top: 10.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Container(
-                        child: Text('1 day',
+                        margin: EdgeInsets.only(bottom: 10.0, right: 10.0),
+                        child: Text(widget.survey.question,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                              fontSize: 12.0
+                              color: Colors.black87,
+                              fontSize: 16.0
                           ),
                         ),
                       ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 8.0),),
                       Container(
-                        child: Text('Survey – ${widget.survey.question}?',
-                          style: TextStyle(
-                              color: Colors.blueGrey[500],
-                              fontStyle: FontStyle.italic
-                          ),
+                        padding: EdgeInsets.symmetric(vertical:5.0, horizontal: 10.0),
+                        decoration: BoxDecoration(
+                          color: Colors.grey,
+                          borderRadius: BorderRadius.circular(25.0)
                         ),
-                      ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Icon(Icons.calendar_today, size: 14.0,color: Colors.white,),
+                            Padding(padding: EdgeInsets.only(left: 5.0),),
+                            Text("1 day ago", style: TextStyle(fontSize: 12.0, color: Colors.white),)
+                          ],
+                        ),
+                      )
                     ],
                   ),
                 )
