@@ -41,13 +41,14 @@ class _TabControllerWidgetState extends State<TabControllerWidget> {
         title: Text("Messages"),
         automaticallyImplyLeading: false,
         actions: <Widget>[
-          FlatButton(
-            textColor: Colors.white,
+          IconButton(
             onPressed: () {
               Navigator.push(context, MaterialPageRoute(builder: (context) => CreateSurveyScreen()));
             },
-            child: Text("Create Survey", style: TextStyle(fontSize: 17.0),),
-            shape: CircleBorder(side: BorderSide(color: Colors.transparent)),
+            icon: Icon(Icons.playlist_add),
+            color: Colors.white,
+            tooltip: 'Create Survey',
+            iconSize: 30,
           ),
         ],
 
