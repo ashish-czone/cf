@@ -161,13 +161,13 @@ class _EventTileState extends State<EventTile> {
                   Container(
                     padding: EdgeInsets.only(bottom: 5.0),
                     child: Text(
-                      "Women in Tech-Sebu Meetup",
+                      widget.event.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: Colors.black87,
                         fontWeight: FontWeight.bold,
-                        fontSize: 17.0,),
+                        fontSize: 18.0,),
                     ),
                   ),
                   Container(
@@ -188,6 +188,9 @@ class _EventTileState extends State<EventTile> {
                           style: TextStyle(
                             color: Colors.black54,
                             fontSize: 14.0,),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 3.0),
                         ),
                         Text(DateFormat('d', 'en_US')
                             .format(widget.event.date)

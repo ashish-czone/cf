@@ -83,7 +83,6 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
     setState(() {});
   }
 
-
   Future getImage() async {
     imageFile = await ImagePicker.pickImage(source: ImageSource.gallery);
 
@@ -124,241 +123,232 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
 
   Widget buildInput() {
     return Container(
+      width: double.maxFinite,
+      height: 48.0,
+      decoration: BoxDecoration(
+          border: Border(
+              top: BorderSide(color: Colors.grey, width: 0.5)), color: Colors.white),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          // Button send image
-          Material(
-            child: new Container(
-              margin: new EdgeInsets.symmetric(horizontal: 1.0),
-              child: new IconButton(
-                icon: new Icon(Icons.image),
-                onPressed: getImage,
-                color: primaryColor,
-              ),
+          Container(
+            child: IconButton(
+              icon: Icon(Icons.image),
+              onPressed: getImage,
+              color: Colors.black54,
             ),
-            color: Colors.white,
           ),
-          Material(
-            child: new Container(
-              margin: new EdgeInsets.symmetric(horizontal: 1.0),
-              child: new IconButton(
-                icon: new Icon(Icons.face),
-                onPressed: getSticker,
-                color: primaryColor,
-              ),
-            ),
-            color: Colors.white,
-          ),
-
-          // Edit text
-          Flexible(
+          Expanded(
             child: Container(
               child: TextField(
+                textAlignVertical: TextAlignVertical.center,
                 maxLines: 6,
-                //maxLength: 1000,
-                style: TextStyle(color: Colors.black, fontSize: 15.0),
+                style: TextStyle(color: Colors.black87, fontSize: 15.0),
                 controller: _msgController,
-                decoration: InputDecoration.collapsed(
+                decoration: InputDecoration(
+                  border: InputBorder.none,
                   hintText: 'Type your message...',
-                  hintStyle: TextStyle(color: Colors.grey),
+                  hintStyle: TextStyle(color: Colors.black54, fontSize: 15.0),
+                  prefixIcon: IconButton(
+                    icon: Icon(Icons.insert_emoticon),
+                    onPressed: getSticker,
+                    color: Colors.black54,
+                  ),
+                  suffixIcon: IconButton(
+                    icon: Icon(Icons.send),
+                    onPressed: () => sendMessage(_msgController.text, 0),
+                    color: Colors.black54,
+                  ),
                 ),
                 focusNode: focusNode,
               ),
             ),
           ),
-
-          // Button send message
-          Material(
-            child: new Container(
-              margin: new EdgeInsets.symmetric(horizontal: 8.0),
-              child: new IconButton(
-                icon: new Icon(Icons.send),
-                onPressed: () => sendMessage(_msgController.text, 0),
-                color: primaryColor,
-              ),
-            ),
-            color: Colors.white,
-          ),
         ],
       ),
-      width: double.infinity,
-      height: 50.0,
-      decoration: new BoxDecoration(
-          border: new Border(
-              top: new BorderSide(color: Colors.grey, width: 0.5)), color: Colors.white),
     );
   }
 
   Widget buildItem(int index, DocumentSnapshot document) {
     if (document['idFrom'] == authBloc.user.username) {
       // Right (my message)
-      return Row(
-        children: <Widget>[
-          document['type'] == 0
-          // Text
-              ? Container(
-            child: Text(
-              document['content'],
-            ),
-            padding: EdgeInsets.fromLTRB(15.0, 10.0, 15.0, 10.0),
-            width: 200.0,
-            decoration: BoxDecoration(color: Colors.grey, borderRadius: BorderRadius.circular(8.0)),
-            margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
-          )
-              : document['type'] == 1
-          // Image
-              ? Container(
-            child: Material(
-              child: CachedNetworkImage(
-                placeholder: (context, url) => Container(
-                  child: CircularProgressIndicator(
+      return Container(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: <Widget>[
+            document['type'] == 0
+            // Text
+                ? Flexible(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 10.0),
+                    decoration: BoxDecoration(
+                        color: Colors.blueAccent,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(10.0),
+                          bottomLeft: Radius.circular(10.0),
+                          bottomRight: Radius.circular(10.0),
+                        )),
+                    margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0, left: 45.0),
+                    child: Text(
+                      document['content'],
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
-                  width: 200.0,
-                  height: 200.0,
-                  padding: EdgeInsets.all(70.0),
-                  decoration: BoxDecoration(
-                    color: Colors.grey,
+                )
+                : document['type'] == 1
+            // Image
+                ? Container(
+              child: Material(
+                child: CachedNetworkImage(
+                  placeholder: (context, url) => Container(
+                    child: CircularProgressIndicator(
+                    ),
+                    width: 200.0,
+                    height: 200.0,
+                    padding: EdgeInsets.all(70.0),
+                    decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(8.0),
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) => Material(
+                    child: Image.asset(
+                      'images/img_not_available.jpeg',
+                      width: 200.0,
+                      height: 200.0,
+                      fit: BoxFit.cover,
+                    ),
                     borderRadius: BorderRadius.all(
                       Radius.circular(8.0),
                     ),
+                    clipBehavior: Clip.hardEdge,
                   ),
+                  imageUrl: document['content'],
+                  width: 200.0,
+                  height: 200.0,
+                  fit: BoxFit.cover,
                 ),
-                errorWidget: (context, url, error) => Material(
-                  child: Image.asset(
-                    'images/img_not_available.jpeg',
-                    width: 200.0,
-                    height: 200.0,
-                    fit: BoxFit.cover,
-                  ),
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(8.0),
-                  ),
-                  clipBehavior: Clip.hardEdge,
-                ),
-                imageUrl: document['content'],
-                width: 200.0,
-                height: 200.0,
+                borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                clipBehavior: Clip.hardEdge,
+              ),
+              margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
+            )
+            // Sticker
+                : Container(
+              child: new Image.asset(
+                'images/${document['content']}.gif',
+                width: 100.0,
+                height: 100.0,
                 fit: BoxFit.cover,
               ),
-              borderRadius: BorderRadius.all(Radius.circular(8.0)),
-              clipBehavior: Clip.hardEdge,
+              margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
             ),
-            margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
-          )
-          // Sticker
-              : Container(
-            child: new Image.asset(
-              'images/${document['content']}.gif',
-              width: 100.0,
-              height: 100.0,
-              fit: BoxFit.cover,
-            ),
-            margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
-          ),
-        ],
-        mainAxisAlignment: MainAxisAlignment.end,
+          ],
+        ),
       );
     } else {
       // Left (peer message)
       return Container(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(
-              children: <Widget>[
-                isLastMessageLeft(index)
-                    ? Material(
+            isLastMessageLeft(index)
+            ? Container(
+          child: CachedNetworkImage(
+            placeholder: (context, url) => Container(
+              child: CircularProgressIndicator(
+                strokeWidth: 1.0,
+              ),
+              width: 50.0,
+              height: 50.0,
+              padding: EdgeInsets.all(10.0),
+            ),
+            imageUrl: peerAvatar,
+            width: 50.0,
+            height: 50.0,
+            fit: BoxFit.cover,
+          ),
+        )
+            : Container(width: 50.0),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Padding(
+                padding: EdgeInsets.only(left: 12.0, top: 8.0, bottom: 2.0),
+                child: Text(document["idFrom"],
+                  style: TextStyle(
+                      fontSize: 14.0,
+                      color: Colors.blueGrey
+                  ),
+                ),
+              ),
+              document['type'] == 0
+                  ? Container(
+                padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 10.0),
+                decoration: BoxDecoration(
+                    color: Colors.blueGrey,
+                    borderRadius: BorderRadius.only(
+                      topRight: Radius.circular(10.0),
+                      bottomLeft: Radius.circular(10.0),
+                      bottomRight: Radius.circular(10.0),
+                    )),
+                margin: EdgeInsets.symmetric(horizontal: 10.0),
+                child: Text(
+                  document['content'], style: TextStyle(color: Colors.white),
+                ),
+              )
+                  : document['type'] == 1
+                  ? Container(
+                child: Material(
                   child: CachedNetworkImage(
                     placeholder: (context, url) => Container(
                       child: CircularProgressIndicator(
-                        strokeWidth: 1.0,
                       ),
-                      width: 35.0,
-                      height: 35.0,
-                      padding: EdgeInsets.all(10.0),
-                    ),
-                    imageUrl: peerAvatar,
-                    width: 35.0,
-                    height: 35.0,
-                    fit: BoxFit.cover,
-                  ),
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(18.0),
-                  ),
-                  clipBehavior: Clip.hardEdge,
-                )
-                    : Container(width: 35.0),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(left: 12.0, top: 8.0, bottom: 2.0),
-                      child: Text(document["idFrom"], style: TextStyle(
-                        fontSize: 12.0,
-                        color: Colors.grey
-                      ),),
-                    ),
-                    document['type'] == 0
-                        ? Container(
-                      child: Text(
-                          document['content']
-                      ),
-                      padding: EdgeInsets.fromLTRB(15.0, 10.0, 15.0, 10.0),
                       width: 200.0,
-                      decoration: BoxDecoration(color: primaryColor, borderRadius: BorderRadius.circular(8.0)),
-                      margin: EdgeInsets.only(left: 10.0),
-                    )
-                        : document['type'] == 1
-                        ? Container(
-                      child: Material(
-                        child: CachedNetworkImage(
-                          placeholder: (context, url) => Container(
-                            child: CircularProgressIndicator(
-                            ),
-                            width: 200.0,
-                            height: 200.0,
-                            padding: EdgeInsets.all(70.0),
-                            decoration: BoxDecoration(
-                              color: Colors.grey,
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(8.0),
-                              ),
-                            ),
-                          ),
-                          errorWidget: (context, url, error) => Material(
-                            child: Image.asset(
-                              'images/img_not_available.jpeg',
-                              width: 200.0,
-                              height: 200.0,
-                              fit: BoxFit.cover,
-                            ),
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(8.0),
-                            ),
-                            clipBehavior: Clip.hardEdge,
-                          ),
-                          imageUrl: document['content'],
-                          width: 200.0,
-                          height: 200.0,
-                          fit: BoxFit.cover,
+                      height: 200.0,
+                      padding: EdgeInsets.all(70.0),
+                      decoration: BoxDecoration(
+                        color: Colors.grey,
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(8.0),
                         ),
-                        borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                        clipBehavior: Clip.hardEdge,
                       ),
-                      margin: EdgeInsets.only(left: 10.0),
-                    )
-                        : Container(
-                      child: new Image.asset(
-                        'images/${document['content']}.gif',
-                        width: 100.0,
-                        height: 100.0,
+                    ),
+                    errorWidget: (context, url, error) => Material(
+                      child: Image.asset(
+                        'images/img_not_available.jpeg',
+                        width: 200.0,
+                        height: 200.0,
                         fit: BoxFit.cover,
                       ),
-                      margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(8.0),
+                      ),
+                      clipBehavior: Clip.hardEdge,
                     ),
-                  ],
-                )
-              ],
-            ),
+                    imageUrl: document['content'],
+                    width: 200.0,
+                    height: 200.0,
+                    fit: BoxFit.cover,
+                  ),
+                  borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                  clipBehavior: Clip.hardEdge,
+                ),
+                margin: EdgeInsets.only(left: 10.0),
+              )
+                  : Container(
+                child: new Image.asset(
+                  'images/${document['content']}.gif',
+                  width: 100.0,
+                  height: 100.0,
+                  fit: BoxFit.cover,
+                ),
+                margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0),
+              ),
+            ],
+          ),
 
             // Time
             isLastMessageLeft(index)
@@ -372,7 +362,6 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
             )
                 : Container()
           ],
-          crossAxisAlignment: CrossAxisAlignment.start,
         ),
         margin: EdgeInsets.only(bottom: 10.0),
       );

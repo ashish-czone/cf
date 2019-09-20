@@ -31,13 +31,17 @@ class _EventScreenState extends State<EventScreen> with TickerProviderStateMixin
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
-        title: Text("Event: "+widget.event.name),
+        title: Text(
+          widget.event.name,
+          overflow: TextOverflow.ellipsis,
+          maxLines: 1,
+        ),
         bottom: TabBar(
           controller: _tabController,
           tabs: [
-            Tab(icon: Icon(Icons.calendar_today), text: "Messages",),
-            Tab(icon: Icon(Icons.directions_transit), text: "Event Details",),
-            Tab(icon: Icon(Icons.directions_bike), text: "Participants",),
+            Tab(icon: Icon(Icons.message)),
+            Tab(icon: Icon(Icons.event_note)),
+            Tab(icon: Icon(Icons.group)),
           ],
         ),
       ),
