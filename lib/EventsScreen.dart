@@ -117,6 +117,8 @@ class _EventTileState extends State<EventTile> {
     dropdownValue = widget.event.participant != null?widget.event.participant.rsvp:"select";
   }
 
+  bool isSelected = true;
+
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
@@ -129,7 +131,6 @@ class _EventTileState extends State<EventTile> {
         child: Container(
           color: Colors.black12,
           margin: EdgeInsets.all(10.0),
-          padding: EdgeInsets.all(10.0),
           child: Column(
             children: <Widget>[
               Row(
@@ -224,37 +225,11 @@ class _EventTileState extends State<EventTile> {
                                 , textAlign: TextAlign.left,);
                             }).toList(),
                           ),
-                          Row(
-                            children: <Widget>[
-                              Text("RSVP:"),
-                              DropdownButtonHideUnderline(child: DropdownButton<String>(
-                                value: dropdownValue,
-                                onChanged: (String newValue) {
-                                  setState(() {
-                                    dropdownValue = newValue;
-                                  });
-                                  eventBloc.updateRSVP(widget.event.id, dropdownValue);
-                                },
-                                items: <String>['select','Going', 'Maybe', 'No']
-                                    .map<DropdownMenuItem<String>>((String value) {
-                                  return DropdownMenuItem<String>(
-                                    value: value,
-                                    child: Text(value),
-                                  );
-                                }).toList(),
-
-                              ),)
-
-                            ],
-                          )
                         ],
                       ),
                     ),
                   ),
                 ],
-              ),
-              Row(
-                //button group for rsvp
               ),
             ],
           ),
