@@ -211,20 +211,6 @@ class _EventTileState extends State<EventTile> {
                               ],
                             ),
                           ),
-                          Row(
-                            children: widget.event.publicInvitationConditions.map((PublicInviteCondition v){
-                              var age = "";
-                              if(v.range ==  Range.Between) {
-                                age = '${v.ages[0]} - ${v.ages[1]}';
-                              }else if(v.range == Range.Over){
-                                age = "Over ${v.ages[0]}";
-                              }else if(v.range == Range.Under){
-                                age = "Under ${v.ages[0]}";
-                              }
-                              return Text('${enumToString(v.userType)} ($age)'
-                                , textAlign: TextAlign.left,);
-                            }).toList(),
-                          ),
                         ],
                       ),
                     ),
