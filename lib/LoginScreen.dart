@@ -142,7 +142,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: double.infinity,
                     padding: EdgeInsets.symmetric(vertical: 15.0),
                     decoration: BoxDecoration(
-                        color: Colors.black12,
+                        gradient: LinearGradient(
+                            colors: [Color(0xff457fca), Color(0xff5691c8)],
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            stops: [0.3,0.7],
+                        ),
                         borderRadius: BorderRadius.circular(25.0)),
                     child: status == Status.PENDING
                         ? Row(
@@ -217,7 +222,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: double.infinity,
                     padding: EdgeInsets.symmetric(vertical: 15.0),
                     decoration: BoxDecoration(
-                      color: Colors.grey,
+                      gradient: LinearGradient(
+                        colors: [Color(0xff2193b0), Color(0xff6dd5ed)],
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        stops: [0.3,0.7],
+                      ),
                       borderRadius: BorderRadius.circular(25.0),
                     ),
                     child: Text("Register",
