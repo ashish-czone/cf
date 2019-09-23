@@ -54,6 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
               )
               : Container(),
               Container(
+                margin: EdgeInsets.only(top: 20.0),
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
                   controller: _usernameController,
@@ -69,11 +70,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   decoration: InputDecoration(
                     labelText: 'Username',
                     labelStyle: TextStyle(fontSize: 20.0,
-                        color: Colors.black54,),
+                        color: Colors.black54,
+                    ),
+                    border: OutlineInputBorder(),
+                    contentPadding: EdgeInsets.all(16.0),
                   ),
                 ),
               ),
               Container(
+                margin: EdgeInsets.only(top: 20.0),
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: TextFormField(
                   controller: _passwordController,
@@ -87,6 +92,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: Colors.black,),
                   obscureText: _obscureText,
                   decoration: InputDecoration(
+                      border: OutlineInputBorder(),
+                      contentPadding: EdgeInsets.all(16.0),
                       labelText: 'Password',
                       labelStyle: TextStyle(fontSize: 20.0,
                           color: Colors.black54,),
@@ -96,6 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: Colors.black38,
                         onPressed: _toggle,)
                   ),
+
                 ),
               ),
               Container(
