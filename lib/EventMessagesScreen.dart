@@ -131,13 +131,6 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          Container(
-            child: IconButton(
-              icon: Icon(Icons.image),
-              onPressed: getImage,
-              color: Colors.black54,
-            ),
-          ),
           Expanded(
             child: Container(
               child: TextField(
@@ -150,8 +143,8 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                   hintText: 'Type your message...',
                   hintStyle: TextStyle(color: Colors.black54, fontSize: 15.0),
                   prefixIcon: IconButton(
-                    icon: Icon(Icons.insert_emoticon),
-                    onPressed: getSticker,
+                    icon: Icon(Icons.image),
+                    onPressed: getImage,
                     color: Colors.black54,
                   ),
                   suffixIcon: IconButton(
@@ -173,6 +166,7 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
     if (document['idFrom'] == authBloc.user.username) {
       // Right (my message)
       return Container(
+
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: <Widget>[
@@ -180,7 +174,7 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
             // Text
                 ? Flexible(
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 10.0),
+                    padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
                     decoration: BoxDecoration(
                         color: Colors.blueAccent,
                         borderRadius: BorderRadius.only(
@@ -188,11 +182,28 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                           bottomLeft: Radius.circular(10.0),
                           bottomRight: Radius.circular(10.0),
                         )),
-                    margin: EdgeInsets.only(bottom: isLastMessageRight(index) ? 20.0 : 10.0, right: 10.0, left: 45.0),
-                    child: Text(
-                      document['content'],
-                      style: TextStyle(color: Colors.white),
-                    ),
+                    margin: EdgeInsets.only(bottom: 10.0, right: 10.0, left: 10.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: <Widget>[
+                        Container(
+                          padding: EdgeInsets.only(right: 10.0),
+                          child: Text(
+                            document['content'],
+                            textAlign: TextAlign.right,
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsets.only(top: 5.0 ,left: 10.0, right: 25.0),
+                          child: Text(
+                            DateFormat('dd MMM kk:mm')
+                                .format(DateTime.fromMillisecondsSinceEpoch(int.parse(document['timestamp']))),
+                            style: TextStyle(color: Colors.white70, fontSize: 10.0, fontStyle: FontStyle.italic),
+                          ),
+                        )
+                      ],
+                    )
                   ),
                 )
                 : document['type'] == 1
@@ -256,37 +267,38 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
           children: <Widget>[
             isLastMessageLeft(index)
             ? Container(
-          child: CachedNetworkImage(
-            placeholder: (context, url) => Container(
-              child: CircularProgressIndicator(
-                strokeWidth: 1.0,
+              child: CachedNetworkImage(
+                placeholder: (context, url) => Container(
+                  child: CircularProgressIndicator(
+                    strokeWidth: 1.0,
+                  ),
+                  width: 50.0,
+                  height: 50.0,
+                  padding: EdgeInsets.all(10.0),
+                ),
+                imageUrl: peerAvatar,
+                width: 50.0,
+                height: 50.0,
+                fit: BoxFit.cover,
               ),
-              width: 50.0,
-              height: 50.0,
-              padding: EdgeInsets.all(10.0),
-            ),
-            imageUrl: peerAvatar,
-            width: 50.0,
-            height: 50.0,
-            fit: BoxFit.cover,
-          ),
-        )
+            )
             : Container(width: 50.0),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Padding(
+              Container(
                 padding: EdgeInsets.only(left: 12.0, top: 8.0, bottom: 2.0),
                 child: Text(document["idFrom"],
                   style: TextStyle(
-                      fontSize: 14.0,
+                      fontSize: 12.0,
                       color: Colors.blueGrey
                   ),
                 ),
               ),
               document['type'] == 0
-                  ? Container(
-                padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 10.0),
+              ? Container(
+                margin: EdgeInsets.only(left: 10.0),
+                padding: EdgeInsets.symmetric(vertical: 10.0),
                 decoration: BoxDecoration(
                     color: Colors.blueGrey,
                     borderRadius: BorderRadius.only(
@@ -294,52 +306,81 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                       bottomLeft: Radius.circular(10.0),
                       bottomRight: Radius.circular(10.0),
                     )),
-                margin: EdgeInsets.symmetric(horizontal: 10.0),
-                child: Text(
-                  document['content'], style: TextStyle(color: Colors.white),
-                ),
-              )
-                  : document['type'] == 1
-                  ? Container(
-                child: Material(
-                  child: CachedNetworkImage(
-                    placeholder: (context, url) => Container(
-                      child: CircularProgressIndicator(
-                      ),
-                      width: 200.0,
-                      height: 200.0,
-                      padding: EdgeInsets.all(70.0),
-                      decoration: BoxDecoration(
-                        color: Colors.grey,
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(8.0),
-                        ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Container(
+                      padding: EdgeInsets.only(left: 10.0),
+                      child: Text(
+                        document['content'],
+                        textAlign: TextAlign.left,
+                        style: TextStyle(color: Colors.white),
                       ),
                     ),
-                    errorWidget: (context, url, error) => Material(
-                      child: Image.asset(
-                        'images/img_not_available.jpeg',
+                    // Time
+                    Container(
+                      padding: EdgeInsets.only(top: 5.0 ,left: 25.0, right: 10.0),
+                      child: Text(
+                        DateFormat('dd MMM kk:mm')
+                            .format(DateTime.fromMillisecondsSinceEpoch(int.parse(document['timestamp']))),
+                        style: TextStyle(color: Colors.white70, fontSize: 10.0, fontStyle: FontStyle.italic),
+                      ),
+                    )
+                  ],
+                )
+              )
+              : document['type'] == 1
+              ? Container(
+                margin: EdgeInsets.only(left: 10.0),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.0)
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10.0),
+                      child: CachedNetworkImage(
+                        placeholder: (context, url) => Container(
+                          child: CircularProgressIndicator(),
+                          width: 200.0,
+                          height: 200.0,
+                          decoration: BoxDecoration(
+                            color: Colors.grey,
+                          ),
+                        ),
+                        errorWidget: (context, url, error) => Material(
+                          child: Image.asset(
+                            'images/img_not_available.jpeg',
+                            width: 200.0,
+                            height: 200.0,
+                            fit: BoxFit.cover,
+                          ),
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(8.0),
+                          ),
+                          clipBehavior: Clip.hardEdge,
+                        ),
+                        imageUrl: document['content'],
                         width: 200.0,
                         height: 200.0,
                         fit: BoxFit.cover,
                       ),
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(8.0),
-                      ),
-                      clipBehavior: Clip.hardEdge,
                     ),
-                    imageUrl: document['content'],
-                    width: 200.0,
-                    height: 200.0,
-                    fit: BoxFit.cover,
-                  ),
-                  borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                  clipBehavior: Clip.hardEdge,
-                ),
-                margin: EdgeInsets.only(left: 10.0),
+                    // Time
+                    Container(
+                      padding: EdgeInsets.only(top: 5.0 ,left: 130.0),
+                      child: Text(
+                        DateFormat('dd MMM kk:mm')
+                            .format(DateTime.fromMillisecondsSinceEpoch(int.parse(document['timestamp']))),
+                        style: TextStyle(color: Colors.black87, fontSize: 10.0, fontStyle: FontStyle.italic),
+                      ),
+                    )
+                  ],
+                )
               )
-                  : Container(
-                child: new Image.asset(
+              : Container(
+                child: Image.asset(
                   'images/${document['content']}.gif',
                   width: 100.0,
                   height: 100.0,
@@ -349,21 +390,8 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
               ),
             ],
           ),
-
-            // Time
-            isLastMessageLeft(index)
-                ? Container(
-              child: Text(
-                DateFormat('dd MMM kk:mm')
-                    .format(DateTime.fromMillisecondsSinceEpoch(int.parse(document['timestamp']))),
-                style: TextStyle(color: Colors.black87, fontSize: 12.0, fontStyle: FontStyle.italic),
-              ),
-              margin: EdgeInsets.only(left: 50.0, top: 5.0, bottom: 5.0),
-            )
-                : Container()
           ],
         ),
-        margin: EdgeInsets.only(bottom: 10.0),
       );
     }
   }
@@ -408,6 +436,7 @@ class _EventMessagesScreenState extends State<EventMessagesScreen> {
                   }
 
                   return ListView.builder(
+                    reverse: true,
                       itemCount: snapshot.data.documents.length,
                       itemBuilder: (BuildContext context, int index) {
                         var document = snapshot.data.documents[index];
