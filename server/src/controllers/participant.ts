@@ -1,7 +1,7 @@
 import { Participant, ParticipantDocument } from "../models/Participant";
 import { Request, Response, NextFunction, Router } from "express";
 import "../config/passport";
-import { DocumentQuery, DeepPartial } from "mongoose";
+import { DocumentQuery } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
 
@@ -12,14 +12,6 @@ export default class ParticipantsController extends Crud<ParticipantDocument>{
         super(Participant, "participants");
     }
 
-    
-    _create = (req: Request): DeepPartial<ParticipantDocument> => {
-        return req.body;
-    }
-
-    _update = (req: Request): DeepPartial<ParticipantDocument> => {
-        return req.body;
-    }
 
     public intializeRoutes() {
         

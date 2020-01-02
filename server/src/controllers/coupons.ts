@@ -1,7 +1,7 @@
 import { Coupon, CouponDocument } from "../models/Coupon";
 import { Request, Response, NextFunction, Router } from "express";
 import "../config/passport";
-import { DocumentQuery, DeepPartial } from "mongoose";
+import { DocumentQuery } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
 
@@ -13,25 +13,7 @@ export default class CouponsController extends Crud<CouponDocument>{
         super(Coupon, "coupons");
     }
     
-    _create = (req: Request): DeepPartial<CouponDocument> => {
-        return {
-            amount: req.body.amount, 
-            validUntil: req.body.validUntil,
-            select: req.body.select,
-            dateRange: req.body.dateRange,
-            file: req.body.file,
-        };
-    }
-
-    _update = (req: Request): DeepPartial<CouponDocument> => {
-        return {
-            amount: req.body.amount, 
-            validUntil: req.body.validUntil,
-            select: req.body.select,
-            dateRange: req.body.dateRange,
-            file: req.body.file,
-        };
-    }
+  
 
     public intializeRoutes() {
         //  console.log('coupons*****************'+this._path);

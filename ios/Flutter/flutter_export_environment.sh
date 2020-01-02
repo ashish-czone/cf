@@ -1,7 +1,7 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
 export "FLUTTER_ROOT=/home/admin1/flutter"
-export "FLUTTER_APPLICATION_PATH=/var/www/html/cf"
+export "FLUTTER_APPLICATION_PATH=/home/admin1/AndroidStudioProjects/cf"
 export "FLUTTER_TARGET=lib/main.dart"
 export "FLUTTER_BUILD_DIR=build"
 export "SYMROOT=${SOURCE_ROOT}/../build/ios"

@@ -48,7 +48,7 @@ export const postLogin = (req: Request, res: Response, next: NextFunction) => {
             // return res.redirect("/login");
             return res.json({error: info.message});
         }
-        req.logIn(user, (err) => {
+        req.logIn(user, (err: any) => {
             if (err) { return next(err); }
             //req.flash("success", { msg: "Success! You are logged in." });
             //res.redirect(req.session.returnTo || "/");
